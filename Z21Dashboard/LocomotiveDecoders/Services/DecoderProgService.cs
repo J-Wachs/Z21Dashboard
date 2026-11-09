@@ -197,7 +197,7 @@ internal class DecoderProgService(
             await z21Client.SetCVValueOnPOMAsync(locoAddress, new(item.Cv, item.Value));
 
             // Status must be Success here
-            await Task.Delay(100);
+            await Task.Delay(500);
         }
 
         return Result.Success();
@@ -235,7 +235,7 @@ internal class DecoderProgService(
                 }
 
                 // Status must be Success here
-                await Task.Delay(100);
+                await Task.Delay(500);
             }
             return Result.Success();
         }

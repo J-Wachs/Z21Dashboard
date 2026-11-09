@@ -175,7 +175,6 @@
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
         StateHasChanged();
 
-        var batchSize = 1;
         var cvKeys = DecoderSettings.CvValues.Keys;
         var index = 0;
         var lastCV = cvKeys.LastOrDefault();
@@ -187,13 +186,10 @@
                 break;
             }
 
-            var batch = cvKeys.Skip(index).Take(batchSize);
-            var queue = new Queue<ushort>(batch);
-
             var result = await DecoderProgHelperService.ReadCVValuesAsync(
                 ProgTargetAddr.ProgTarget,
                 (ushort?)ProgTargetAddr.LocoAddress,
-                queue,
+                new Queue<ushort>([cv]),
                 cv == lastCV); // When reading the last CV, turn on the track power after read.
 
             if (result.IsSuccess is false)
@@ -231,12 +227,12 @@
                 }
             }
 
-            index += batchSize;
+            index++;
             _currentProgress = Math.Min(index, cvCount);
             UpdateAverageSecondsPerCv();
             StateHasChanged();
 
-            if (ErrorMessages.Count > 0 || index >= cvCount)
+            if (ErrorMessages.Count > 0)
             {
                 break;
             }
@@ -402,7 +398,6 @@
         _averageSecondsPerCv = null;
         _operationInProgress = true;
 
-        var batchSize = 1;
         // The 'rec.Value.ReadOnly is not true' is due to the fact that ReadOnly has three states: null, false and true.
         // In this case, false and null means the CV is writable, while true means it is read-only.
         var cvKeys = DecoderSettings.CvMetadata.Where(rec => rec.Value.ReadOnly is not true).Select(rec => rec.Key);
@@ -414,6 +409,11 @@
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
         StateHasChanged();
 
+        // Do not allow CVs involved in decoder address when we are in POM mode,
+        // And CV 29 must be handled carefully, so we will write each bit supported by the decoder, except
+        // the short/long address flag.
+        List<ushort> cvsNotAllowedInPOMMode = [Cvs.ShortAddress, Cvs.LongAddressHighByte, Cvs.LongAddressLowByte];
+
         var index = 0;
         foreach (var cv in cvKeys)
         {
@@ -422,22 +422,18 @@
                 break;
             }
 
-            IEnumerable<CVValue> batch;
             if (ProgTargetAddr.ProgTarget is ProgrammingTarget.POM)
             {
-                // Do not allow CVs involved in decoder address when we are in POM mode,
-                // And CV 29 must be handled carefully, so we will write each bit supported by the decoder, except
-                // the short/long address flag.
-                List<ushort> cvsNotAllowedInPOMMode = [Cvs.ShortAddress, Cvs.LongAddressHighByte, Cvs.LongAddressLowByte];
+                if (cvsNotAllowedInPOMMode.Contains(cv))
+                {
+                    index++;
+                    _currentProgress = Math.Min(index, cvCount);
+                    UpdateAverageSecondsPerCv();
+                    StateHasChanged();
+                    continue;
+                }
 
-                batch = cvKeys.Skip(index).Take(batchSize).Where(entry => ProgTargetAddr.ProgTarget is ProgrammingTarget.POM &&
-                    (cvsNotAllowedInPOMMode.Contains(entry) is false) ||
-                    ProgTargetAddr.ProgTarget is ProgrammingTarget.ProgTrack)
-                    .Select(cv => new CVValue(cv, DecoderSettings.CvValues[cv].GetWholeValue() ?? 0));
-
-                // Is CV 29 in the batch? Then special handling is needed to clear the short/long address bit (bit 5) for writing.
-                var cv29 = batch.FirstOrDefault(cv => cv.Cv == 29);
-                if (cv29 is not null)
+                if (cv is Cvs.ConfigurationData1)
                 {
                     Queue<CVBitValue> cvBitQueue = [];
 
@@ -450,7 +446,7 @@
                             var bitToSet = new CVBitValue(
                                 Cvs.ConfigurationData1,
                                 (Bits)entry.Key.Bit,
-                                DecoderSettings.CvValues[cv29.Cv]!.Bits[key] ?? false
+                                DecoderSettings.CvValues[Cvs.ConfigurationData1]!.Bits[key] ?? false
                                 );
                             cvBitQueue.Enqueue(bitToSet);
                         }
@@ -475,19 +471,16 @@
                         break;
                     }
 
-                    // Remove CV 29 from the batch.
-                    batch = batch.Where(cv => cv.Cv != 29);
-                    // As CV 29 has been removed from the batch, we need to decrement the count of CVs to be written for the progress bar.
+                    index++;
+                    _currentProgress = Math.Min(index, cvCount);
+                    UpdateAverageSecondsPerCv();
                     StateHasChanged();
+
+                    continue;
                 }
             }
-            else
-            {
-                batch = cvKeys.Skip(index).Take(batchSize)
-                    .Select(cv => new CVValue(cv, DecoderSettings.CvValues[cv].GetWholeValue() ?? 0));
-            }
 
-            var queue = new Queue<CVValue>(batch);
+            var queue = new Queue<CVValue>([new CVValue(cv, DecoderSettings.CvValues[cv].GetWholeValue() ?? 0)]);
 
             var result = await DecoderProgHelperService.WriteCVValuesAsync(
                 ProgTargetAddr.ProgTarget,
@@ -508,12 +501,12 @@
                 break;
             }
 
-            index += batchSize;
+            index++;
             _currentProgress = Math.Min(index, cvCount);
             UpdateAverageSecondsPerCv();
             StateHasChanged();
 
-            if (ErrorMessages.Count > 0 || index >= cvCount)
+            if (ErrorMessages.Count > 0)
             {
                 break;
             }

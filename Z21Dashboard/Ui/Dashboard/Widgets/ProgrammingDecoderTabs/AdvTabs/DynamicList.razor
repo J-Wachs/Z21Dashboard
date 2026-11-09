@@ -10,6 +10,7 @@
 @using Z21Dashboard.LocomotiveDecoders.Interfaces
 @using Z21Dashboard.LocomotiveDecoders.Models
 @using Z21Dashboard.Ui.Components
+@using Z21Dashboard.Ui.Dashboard.Components
 @using Z21Dashboard.Ui.Models
 @inject IDecoderProgHelperService DecoderProgHelperService
 @inject IStringLocalizer<DynamicListResources> Localizer
@@ -46,6 +47,65 @@ else
 {
     <div class="alert alert-warning">@Localizer["PageNotFound"]: @TabId</div>
 }
+
+@if (_showProgDialog)
+{
+    @* 
+    <DraggableModal IsOpen="_showProgDialog"
+                    Title="@Localizer[progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
+                    Size="DraggableModal.ModalSize.Default"
+                    OnClose="() => ValidateClose()">
+        <Content>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6">
+                    <div class="progress border border-secondary" style="height: 30px;">
+                        <div class="progress-bar bg-primary"
+                             role="progressbar"
+                             style="@( $"width: {GetProgressPercentage():F0}%" )"
+                             aria-valuenow="@_currentProgress"
+                             aria-valuemin="0"
+                             aria-valuemax="@_maxProgress">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-center">
+                    @if (_maxProgress > 0)
+                    {
+                        <text>@_currentProgress @Localizer[_actionText] / @_maxProgress @Localizer["CvsTotal"]</text>
+                    }
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-sm-center text-muted" style="font-size: 0.85rem;">
+                    @GetEstimatedTimeRemaining()
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+
+        </Content>
+        <FooterContent>
+            <button type="button" class="btn btn-sm btn-warning"
+                    @onclick="CancelOperation" aria-label="Cancel">
+                @Localizer["Cancel"]
+            </button>
+        </FooterContent>
+    </DraggableModal>
+    *@
+}
+
 
 @code {
     [CascadingParameter]
@@ -93,6 +153,7 @@ else
     private Dictionary<ushort, CvState> CvValuesProxy => DecoderSettings.CvValues;
 
     private bool _hasUpdatedErrorMessages = false;
+    private bool _showProgDialog; 
 
     /// <summary>
     /// As the DynamicList component is used for all the different pages defined in
