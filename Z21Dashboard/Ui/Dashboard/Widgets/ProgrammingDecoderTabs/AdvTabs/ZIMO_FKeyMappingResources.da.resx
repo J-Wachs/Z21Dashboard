@@ -174,4 +174,43 @@
   <data name="WriteToLocoDecoder" xml:space="preserve">
     <value>Skriv til lok. dekoder</value>
   </data>
+  <data name="ContentMissing" xml:space="preserve">
+    <value>Indhold til siden mangler</value>
+  </data>
+  <data name="CVRead" xml:space="preserve">
+    <value>CV-værdier læst fra dekoder</value>
+  </data>
+  <data name="CVReading" xml:space="preserve">
+    <value>Læser CV-værdier fra dekoder</value>
+  </data>
+  <data name="CVWriting" xml:space="preserve">
+    <value>CV-værdier skrives til dekoder</value>
+  </data>
+  <data name="CVWritten" xml:space="preserve">
+    <value>CV-værdier skrevet til dekoder</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="CvsTotal" xml:space="preserve">
+    <value>CVer ialt</value>
+  </data>
+  <data name="CvsRead" xml:space="preserve">
+    <value>CVer læst</value>
+  </data>
+  <data name="CvsWritten" xml:space="preserve">
+    <value>CVer skrevet</value>
+  </data>
+  <data name="LessThanSecondRemaining" xml:space="preserve">
+    <value>Mindre end et sekund tilbage</value>
+  </data>
+  <data name="SecondsRemaining" xml:space="preserve">
+    <value>Ca. {0} sekunder tilbage</value>
+  </data>
+  <data name="MinutesRemaining" xml:space="preserve">
+    <value>Ca. {0} minutter tilbage</value>
+  </data>
+  <data name="HoursRemaining" xml:space="preserve">
+    <value>Ca. {0} timer tilbage</value>
+  </data>
 </root>

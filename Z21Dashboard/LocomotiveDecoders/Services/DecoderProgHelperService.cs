@@ -32,7 +32,8 @@ internal class DecoderProgHelperService(
         ProgrammingTarget progTarget,
         ushort? locoAddress,
         string pageId,
-        DecoderSettings decoderSettings
+        DecoderSettings decoderSettings,
+        Func<int, int, bool> updateProgress
         )
     {
         var pageContent = decoderSettings.Pages.FirstOrDefault(p => p.Id == pageId);
@@ -43,52 +44,68 @@ internal class DecoderProgHelperService(
         }
 
         var cvBitsInPage = GetCvsAndBits(pageContent.PageContent, decoderSettings.CvValues, getForWrite: false);
+        var cvsFromPage = cvBitsInPage.Select(x => x.Cv).Distinct();
+        var cvCount = cvsFromPage.Count();
 
-        var cvsToRead = new Queue<ushort>(cvBitsInPage.Select(x => x.Cv).Distinct());
-
-        var result = await ReadCVValuesAsync(progTarget, locoAddress, cvsToRead);
-        if (result.IsSuccess)
+        List<CVValue> listOfCvValues = [];
+        int index = 0;
+        foreach (var oneCv in cvsFromPage)
         {
-            foreach (var cv in result.Data!)
+            var cvsToRead = new Queue<ushort>([oneCv]);
+            index++;
+
+            if (updateProgress(index, cvCount))
             {
-                Result resultSetCv;
-                // We need to be carefull and set either by bit or by whole value:
-                var listCvInfo = cvBitsInPage.Where(x => x.Cv == cv.Cv);
-                foreach (var entry in listCvInfo)
+                return Result.Failure(SharedResources.OperationCancelledByUser);
+            }
+
+            var resultReadCVValuesAsync = await ReadCVValuesAsync(progTarget, locoAddress, cvsToRead);
+            if (resultReadCVValuesAsync.IsFailure)
+            {
+                return Result.Failure(resultReadCVValuesAsync.Messages);
+            }
+
+            listOfCvValues.AddRange(resultReadCVValuesAsync.Data!);
+        }
+
+        foreach (var cv in listOfCvValues)
+        {
+            Result resultSetCv;
+            // We need to be carefull and set either by bit or by whole value:
+            var listCvInfo = cvBitsInPage.Where(x => x.Cv == cv.Cv);
+            foreach (var entry in listCvInfo)
+            {
+                if (entry.FromBit is null)
                 {
-                    if (entry.FromBit is null)
+                    resultSetCv = decoderSettings.SetCvValue(cv.Cv, cv.Value);
+                    if (resultSetCv.IsFailure)
                     {
-                        resultSetCv = decoderSettings.SetCvValue(cv.Cv, cv.Value);
-                        if (resultSetCv.IsSuccess is false)
-                        {
-                            return Result.Failure(result.Messages);
-                        }
+                        return Result.Failure(resultSetCv.Messages);
                     }
-                    else if (entry.ToBit is null || entry.ToBit == entry.FromBit)
+                }
+                else if (entry.ToBit is null || entry.ToBit == entry.FromBit)
+                {
+                    resultSetCv = decoderSettings.SetCvBitValue(cv.Cv, (Bits)entry.FromBit, (cv.Value & (1 << (int)entry.FromBit)) != 0);
+                    if (resultSetCv.IsFailure)
                     {
-                        resultSetCv = decoderSettings.SetCvBitValue(cv.Cv, (Bits)entry.FromBit, (cv.Value & (1 << (int)entry.FromBit)) != 0);
-                        if (resultSetCv.IsSuccess is false)
-                        {
-                            return Result.Failure(result.Messages);
-                        }
+                        return Result.Failure(resultSetCv.Messages);
                     }
-                    else
+                }
+                else
+                {
+                    for (var i = (int)entry.FromBit; i <= (int)entry.ToBit; i++)
                     {
-                        for (var i = (int)entry.FromBit; i <= (int)entry.ToBit; i++)
+                        resultSetCv = decoderSettings.SetCvBitValue(cv.Cv, (Bits)i, (cv.Value & (1 << i)) != 0);
+                        if (resultSetCv.IsFailure)
                         {
-                            resultSetCv = decoderSettings.SetCvBitValue(cv.Cv, (Bits)i, (cv.Value & (1 << i)) != 0);
-                            if (resultSetCv.IsSuccess is false)
-                            {
-                                return Result.Failure(resultSetCv.Messages);
-                            }
+                            return Result.Failure(resultSetCv.Messages);
                         }
                     }
                 }
             }
-            return Result.Success();
         }
 
-        return Result.Failure(result.Messages);
+        return Result.Success();
     }
 
     /// <inheritdoc />
@@ -96,8 +113,9 @@ internal class DecoderProgHelperService(
         ProgrammingTarget progTarget,
         ushort? locoAddress,
         string pageId,
-        DecoderSettings decoderSettings
-    )
+        DecoderSettings decoderSettings,
+        Func<int, int, bool> updateProgress
+        )
     {
         var pageContent = decoderSettings.Pages.FirstOrDefault(p => p.Id == pageId);
         if (pageContent is null)
@@ -117,10 +135,19 @@ internal class DecoderProgHelperService(
         }
 
         var cvStates = result.Data!;
+        var cvCount = cvStates.Count;
 
         // For each cv that has null bits (flags that are not set) read the value:
+        int index = 0;
         foreach (var entry in cvStates)
         {
+            index++;
+
+            if (updateProgress(index, cvCount))
+            {
+                return Result.Failure(SharedResources.OperationCancelledByUser);
+            }
+
             if (entry.Value.AnyBitNotSet() is true)
             {
                 if (progTarget is ProgrammingTarget.ProgTrack)

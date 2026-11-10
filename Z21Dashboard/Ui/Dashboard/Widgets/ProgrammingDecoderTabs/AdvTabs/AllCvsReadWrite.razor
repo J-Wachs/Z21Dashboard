@@ -11,7 +11,9 @@
 @using Z21Dashboard.LocomotiveDecoders.Models
 @using Z21Dashboard.NmraDccStandard
 @using Z21Dashboard.Ui.Dashboard.Components
+@using Z21Dashboard.Ui.Interfaces
 @using Z21Dashboard.Ui.Models
+@inject IDialogBackdropService DialogBackdropService
 @inject IDecoderProgHelperService DecoderProgHelperService
 @inject IJSRuntime JSRuntime
 @inject IStringLocalizer<AllCvsReadWriteResources> Localizer
@@ -39,9 +41,10 @@
 @if (_showProgDialog)
 {
     <DraggableModal IsOpen="_showProgDialog"
-                    Title="@Localizer[progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
+                    Title="@Localizer[_progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
                     Size="DraggableModal.ModalSize.Default"
-                    OnClose="() => ValidateClose()">
+                    OnClose="() => ValidateClose()"
+                    Backdrop="_backdropScope">
         <Content>
             <div class="row">
                 <div class="col-3">
@@ -81,7 +84,6 @@
                 <div class="col-3">
                 </div>
             </div>
-
         </Content>
         <FooterContent>
             <button type="button" class="btn btn-sm btn-warning"
@@ -125,13 +127,14 @@
     private DateTime? _operationStartTime;
     private double? _averageSecondsPerCv;
     private bool _showProgDialog;
+    private DraggableModal.BackdropScope _backdropScope = DraggableModal.BackdropScope.Screen;
     private enum ProgAction
     {
         Idle,
         Reading,
         Writing
     }
-    private ProgAction progAction = ProgAction.Idle;
+    private ProgAction _progAction = ProgAction.Idle;
 
     protected override async Task OnInitializedAsync()
     {
@@ -164,6 +167,11 @@
             return;
         }
 
+        _currentProgress = 0;
+        _actionText = "CvsRead";
+        _progAction = ProgAction.Reading;
+        _backdropScope = await DialogBackdropService.GetBackdropScopeForProgrammingAsync(ProgTargetAddr.ProgTarget);
+        _showProgDialog = true;
         var cvCount = DecoderSettings.CvValues.Count;
         _operationStartTime = DateTime.Now;
         _averageSecondsPerCv = null;
@@ -238,6 +246,8 @@
             }
         }
 
+        _showProgDialog = false;
+        _progAction = ProgAction.Idle;
         _operationInProgress = false;
         WorkingMessage = null;
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
@@ -275,9 +285,6 @@
     {
         await BlankMessagesAsync();
 
-        _currentProgress = 0;
-        _actionText = "CvsRead";
-
         if (DecoderSettings.IsChanged())
         {
             if (await ShowUnsavedChangesWarningAsync() is false)
@@ -305,11 +312,7 @@
 
         if (confirm)
         {
-            progAction = ProgAction.Reading;
-            _showProgDialog = true;
             await ReadCVsAsync();
-            _showProgDialog = false;
-            progAction = ProgAction.Idle;
         }
     }
 
@@ -349,9 +352,6 @@
     {
         await BlankMessagesAsync();
 
-        _currentProgress = 0;
-        _actionText = "CvsWritten";
-
         var page = Application.Current?.Windows[0].Page;
         bool confirm = false;
         if (page is not null)
@@ -371,11 +371,7 @@
 
         if (confirm)
         {
-            progAction = ProgAction.Writing;
-            _showProgDialog = true;
             await WriteCVsAsync();
-            _showProgDialog = false;
-            progAction = ProgAction.Idle;
         }
     }
 
@@ -394,6 +390,11 @@
             return;
         }
 
+        _currentProgress = 0;
+        _actionText = "CvsWritten";
+        _progAction = ProgAction.Writing;
+        _showProgDialog = true;
+        _backdropScope = await DialogBackdropService.GetBackdropScopeForProgrammingAsync(ProgTargetAddr.ProgTarget);
         _operationStartTime = DateTime.Now;
         _averageSecondsPerCv = null;
         _operationInProgress = true;
@@ -428,7 +429,6 @@
                 {
                     index++;
                     _currentProgress = Math.Min(index, cvCount);
-                    UpdateAverageSecondsPerCv();
                     StateHasChanged();
                     continue;
                 }
@@ -513,6 +513,8 @@
         }
 
         _operationInProgress = false;
+        _showProgDialog = false;
+        _progAction = ProgAction.Idle;
         WorkingMessage = null;
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
 
@@ -623,5 +625,10 @@
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
         SuccessMessage = null;
         await SuccessMessageChanged.InvokeAsync(SuccessMessage);
+    }
+
+    private async Task<DraggableModal.BackdropScope> GetBackdropScopeAsync()
+    {
+        return await Task.FromResult(DraggableModal.BackdropScope.Widget);
     }
 }

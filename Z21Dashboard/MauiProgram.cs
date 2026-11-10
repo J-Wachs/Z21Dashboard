@@ -198,6 +198,7 @@ public static class MauiProgram
         builder.Services.AddScoped<ISessionStorage, SimpleSessionStorage>();
         builder.Services.AddScoped<ILocoDefinitionService, LocoDefinitionService>();
         builder.Services.AddScoped<IDecoderTabsManagement, DecoderTabsManagement>();
+        builder.Services.AddScoped<IDialogBackdropService, DialogBackdropService>();
 
         // Coordinates application shutdown between the native window and Blazor
         // components that can veto closing (e.g. unsaved CV changes).

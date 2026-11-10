@@ -6,9 +6,11 @@
 *@
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.Extensions.Localization
+@using Z21Dashboard.Ui.Models
 @inject IStringLocalizer<DashboardWidgetResources> Localizer
 
 <div class="card shadow-sm border border-secondary"
+     @ref="_cardElement"
      @onmousedown="HandleBringToFront">
     <div class="card-header d-flex justify-content-between align-items-center"
          style="cursor: grab;"
@@ -33,7 +35,14 @@
         }
     </div>
     <div class="card-body">
-        @Content
+        <!--
+            Cascade a handle to this widget's root element so any nested component
+            (at any depth) can tell a DraggableModal to scope its backdrop and
+            centering to this widget via Backdrop="Widget".
+        -->
+        <CascadingValue Value="_modalContext">
+            @Content
+        </CascadingValue>
     </div>
 </div>
 
@@ -55,6 +64,18 @@
 
     [Parameter]
     public EventCallback OnSettingsClick { get; set; }
+
+    private ElementReference _cardElement;
+    private readonly WidgetModalContext _modalContext = new();
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _modalContext.WidgetElement = _cardElement;
+            _modalContext.IsAvailable = true;
+        }
+    }
 
     /// <summary>
     /// This method is called when the user clicks on the widget

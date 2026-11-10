@@ -138,4 +138,46 @@
   <data name="WriteToLocoDecoder" xml:space="preserve">
     <value>Écrire sur le décodeur</value>
   </data>
+  <data name="ContentMissing" xml:space="preserve">
+    <value>Le contenu de la page est manquant</value>
+  </data>
+  <data name="PageNotFound" xml:space="preserve">
+    <value>La page n'a pas pu être trouvée. L'identifiant de la page est :</value>
+  </data>
+  <data name="CVRead" xml:space="preserve">
+    <value>Valeurs CV lues depuis le décodeur</value>
+  </data>
+  <data name="CVReading" xml:space="preserve">
+    <value>Lecture des valeurs CV depuis le décodeur</value>
+  </data>
+  <data name="CVWriting" xml:space="preserve">
+    <value>Écriture des valeurs CV vers le décodeur</value>
+  </data>
+  <data name="CVWritten" xml:space="preserve">
+    <value>Valeurs CV écrites sur le décodeur</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="CvsTotal" xml:space="preserve">
+    <value>CV au total</value>
+  </data>
+  <data name="CvsRead" xml:space="preserve">
+    <value>CV lues</value>
+  </data>
+  <data name="CvsWritten" xml:space="preserve">
+    <value>CV écrites</value>
+  </data>
+  <data name="LessThanSecondRemaining" xml:space="preserve">
+    <value>Moins d'une seconde restante</value>
+  </data>
+  <data name="SecondsRemaining" xml:space="preserve">
+    <value>Environ {0} secondes restantes</value>
+  </data>
+  <data name="MinutesRemaining" xml:space="preserve">
+    <value>Environ {0} minutes restantes</value>
+  </data>
+  <data name="HoursRemaining" xml:space="preserve">
+    <value>Environ {0} heures restantes</value>
+  </data>
 </root>

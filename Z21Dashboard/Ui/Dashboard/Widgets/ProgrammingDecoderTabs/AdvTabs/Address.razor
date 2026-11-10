@@ -9,6 +9,7 @@
 @using Microsoft.Extensions.Logging
 @using Z21Client
 @using Z21Client.Models
+@using Z21Dashboard.Ui.Dashboard.Components
 @using Z21Dashboard.Ui.Interfaces
 @using Z21Dashboard.LocomotiveDecoders.Interfaces
 @using Z21Dashboard.LocomotiveDecoders.Models
@@ -66,8 +67,56 @@
     </div>
 </div>
 
-@code {
+@if (_showProgDialog)
+{
+    <DraggableModal IsOpen="_showProgDialog"
+    Title="@Localizer[_progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
+    Size="DraggableModal.ModalSize.Default"
+    OnClose="() => ValidateClose()"
+    Backdrop="_backdropScope">
+        <Content>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6">
+                    <div class="progress border border-secondary" style="height: 30px;">
+                        <div class="progress-bar bg-primary"
+                        role="progressbar"
+                        style="width: 0%"
+                        aria-valuenow="@_currentProgress"
+                        aria-valuemin="0"
+                        aria-valuemax="@_maxProgress">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-center">
+                    @* No text on number of cvs read or written in this widget *@
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-sm-center text-muted" style="font-size: 0.85rem;">
+                    @* No stats to display in this widget *@
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+        </Content>
+        <FooterContent>
+        </FooterContent>
+    </DraggableModal>
+}
 
+@code {
     [CascadingParameter]
     public required TabControl Parent { get; set; }
 
@@ -99,7 +148,19 @@
     private bool _hideZ21Warning;
     private bool _locoAddressButtonsDisabled;
     private short? _lastValidValue = 0;
-
+    private bool _showProgDialog;
+    private enum ProgAction
+    {
+        Idle,
+        Reading,
+        Writing
+    }
+    private ProgAction _progAction = ProgAction.Idle;
+    private DraggableModal.BackdropScope _backdropScope = DraggableModal.BackdropScope.Screen;
+    private bool _operationInProgress;
+    private int _currentProgress;
+    private int _maxProgress;
+    private string _actionText = string.Empty;
 
     protected async override Task OnInitializedAsync()
     {
@@ -164,6 +225,10 @@
 
         WorkingMessage = Localizer["CVWriting"];
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
+        _progAction = ProgAction.Writing;
+        _operationInProgress = true;
+        InitializeProgress(1);
+        _showProgDialog = true;
         StateHasChanged();
 
         var result = await DecoderProgHelperService.WriteLocoAddressAsync((ushort)ProgTargetAddr.LocoAddress);
@@ -192,6 +257,11 @@
             SuccessMessage = null;
             await SuccessMessageChanged.InvokeAsync(SuccessMessage);
         }
+
+        _operationInProgress = false;
+        _showProgDialog = false;
+        _progAction = ProgAction.Idle;
+        _locoAddressButtonsDisabled = false;
     }
 
     /// <summary>
@@ -206,6 +276,10 @@
 
         WorkingMessage = Localizer["CVReading"];
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
+        _progAction = ProgAction.Reading;
+        _operationInProgress = true;
+        InitializeProgress(1);
+        _showProgDialog = true;
         StateHasChanged();
 
         var result = await DecoderProgHelperService.ReadLocoAddressAsync();
@@ -238,6 +312,9 @@
             await SuccessMessageChanged.InvokeAsync(SuccessMessage);
         }
 
+        _operationInProgress = false;
+        _showProgDialog = false;
+        _progAction = ProgAction.Idle;
         _locoAddressButtonsDisabled = false;
     }
 
@@ -290,6 +367,25 @@
             DecoderSettings.SetCvBitValue(Cvs.ConfigurationData1, Bits.Five, false);
             DecoderSettings.SetCvValue(Cvs.ShortAddress, (byte?)locoAddress);
         }
+    }
+
+    /// <summary>
+    /// Initializes the progress bar with the specified maximum value.
+    /// </summary>
+    /// <param name="max">The maximum progress value.</param>
+    private void InitializeProgress(int max)
+    {
+        _currentProgress = 0;
+        _maxProgress = max;
+    }
+
+    private void ValidateClose()
+    {
+        if (_operationInProgress)
+        {
+            return;
+        }
+        _showProgDialog = false;
     }
 
     /// <summary>

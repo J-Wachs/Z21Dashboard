@@ -126,6 +126,30 @@
   <data name="ContentMissing" xml:space="preserve">
     <value>Le contenu de la page est manquant</value>
   </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="CvsTotal" xml:space="preserve">
+    <value>CV au total</value>
+  </data>
+  <data name="CvsRead" xml:space="preserve">
+    <value>CV lues</value>
+  </data>
+  <data name="CvsWritten" xml:space="preserve">
+    <value>CV écrites</value>
+  </data>
+  <data name="LessThanSecondRemaining" xml:space="preserve">
+    <value>Moins d'une seconde restante</value>
+  </data>
+  <data name="SecondsRemaining" xml:space="preserve">
+    <value>Environ {0} secondes restantes</value>
+  </data>
+  <data name="MinutesRemaining" xml:space="preserve">
+    <value>Environ {0} minutes restantes</value>
+  </data>
+  <data name="HoursRemaining" xml:space="preserve">
+    <value>Environ {0} heures restantes</value>
+  </data>
   <data name="CurveType" xml:space="preserve">
     <value>Type de courbe</value>
   </data>

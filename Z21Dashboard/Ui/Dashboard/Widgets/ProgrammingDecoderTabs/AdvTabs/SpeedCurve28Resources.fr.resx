@@ -120,8 +120,32 @@
   <data name="Apply" xml:space="preserve">
     <value>Appliquer</value>
   </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
   <data name="ContentMissing" xml:space="preserve">
     <value>Le contenu de la page est manquant</value>
+  </data>
+  <data name="CvsTotal" xml:space="preserve">
+    <value>CVs au total</value>
+  </data>
+  <data name="CvsRead" xml:space="preserve">
+    <value>CV lues</value>
+  </data>
+  <data name="CvsWritten" xml:space="preserve">
+    <value>CV écrites</value>
+  </data>
+  <data name="LessThanSecondRemaining" xml:space="preserve">
+    <value>Moins d'une seconde restante</value>
+  </data>
+  <data name="SecondsRemaining" xml:space="preserve">
+    <value>{0} secondes restantes</value>
+  </data>
+  <data name="MinutesRemaining" xml:space="preserve">
+    <value>{0} minutes restantes</value>
+  </data>
+  <data name="HoursRemaining" xml:space="preserve">
+    <value>{0} heures restantes</value>
   </data>
   <data name="CVRead" xml:space="preserve">
     <value>Valeurs CV lues depuis le décodeur</value>

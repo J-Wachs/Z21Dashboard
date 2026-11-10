@@ -1,6 +1,7 @@
 ﻿using Z21Client.Models;
 using Z21Dashboard.Helpers;
 using Z21Dashboard.LocomotiveDecoders.Models;
+using Z21Dashboard.Ui.Dashboard.Components;
 using Z21Dashboard.Ui.Models;
 
 namespace Z21Dashboard.LocomotiveDecoders.Interfaces;
@@ -23,12 +24,15 @@ internal interface IDecoderProgHelperService
     /// <param name="locoAddress"></param>
     /// <param name="pageId"></param>
     /// <param name="decoderSettings"></param>
+    /// <param name="updateProgress">An action to update the progress of the operation.</param>
     /// <returns></returns>
     Task<Result> ExtractCvsAndBitsAndReadFromDecoderAsync(
         ProgrammingTarget progTarget,
         ushort? locoAddress,
         string pageId,
-        DecoderSettings decoderSettings);
+        DecoderSettings decoderSettings,
+        Func<int, int, bool> updateProgress
+        );
 
     /// <summary>
     /// From a page definition, extract the CVs and bits that need to be written,
@@ -42,12 +46,15 @@ internal interface IDecoderProgHelperService
     /// <param name="locoAddress"></param>
     /// <param name="pageId"></param>
     /// <param name="decoderSettings"></param>
+    /// <param name="updateProgress">An action to update the progress of the operation.</param>
     /// <returns></returns>
     Task<Result> ExtractCvsAndBitsAndWriteToDecoderAsync(
         ProgrammingTarget progTarget,
         ushort? locoAddress,
         string pageId,
-        DecoderSettings decoderSettings);
+        DecoderSettings decoderSettings,
+        Func<int, int, bool> updateProgress
+        );
 
     /// <summary>
     /// Read a number of CVs from the locomotive. The CVs to read are passed in as

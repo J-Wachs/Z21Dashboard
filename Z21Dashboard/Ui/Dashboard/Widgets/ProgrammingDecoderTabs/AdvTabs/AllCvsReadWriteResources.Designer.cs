@@ -143,7 +143,7 @@ namespace Z21Dashboard.Ui.Dashboard.Widgets.ProgrammingDecoderTabs.AdvTabs {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cvs in total to read.
+        ///   Looks up a localized string similar to Cvs in total.
         /// </summary>
         internal static string CvsTotal {
             get {

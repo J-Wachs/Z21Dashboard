@@ -98,6 +98,15 @@ namespace Z21Dashboard.Ui.Dashboard.Widgets.ProgrammingDecoderTabs.AdvTabs {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cvs in total.
+        /// </summary>
+        internal static string CvsTotal {
+            get {
+                return ResourceManager.GetString("CvsTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Writing CV values to decoder.
         /// </summary>
         internal static string CVWriting {

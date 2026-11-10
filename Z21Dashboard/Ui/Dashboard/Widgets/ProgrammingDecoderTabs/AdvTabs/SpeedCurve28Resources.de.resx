@@ -120,8 +120,32 @@
   <data name="Apply" xml:space="preserve">
     <value>Anwenden</value>
   </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
   <data name="ContentMissing" xml:space="preserve">
     <value>Inhalt für die Seite fehlt</value>
+  </data>
+  <data name="CvsTotal" xml:space="preserve">
+    <value>CVs insgesamt</value>
+  </data>
+  <data name="CvsRead" xml:space="preserve">
+    <value>CVs gelesen</value>
+  </data>
+  <data name="CvsWritten" xml:space="preserve">
+    <value>CVs geschrieben</value>
+  </data>
+  <data name="LessThanSecondRemaining" xml:space="preserve">
+    <value>Weniger als eine Sekunde verbleibend</value>
+  </data>
+  <data name="SecondsRemaining" xml:space="preserve">
+    <value>{0} Sekunden verbleibend</value>
+  </data>
+  <data name="MinutesRemaining" xml:space="preserve">
+    <value>{0} Minuten verbleibend</value>
+  </data>
+  <data name="HoursRemaining" xml:space="preserve">
+    <value>{0} Stunden verbleibend</value>
   </data>
   <data name="CVRead" xml:space="preserve">
     <value>CV-Werte vom Dekoder gelesen</value>

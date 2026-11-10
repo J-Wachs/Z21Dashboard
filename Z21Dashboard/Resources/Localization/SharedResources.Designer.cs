@@ -538,6 +538,15 @@ namespace Z21Dashboard.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Operation was cancelled by the user..
+        /// </summary>
+        public static string OperationCancelledByUser {
+            get {
+                return ResourceManager.GetString("OperationCancelledByUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Read/write all Cvs.
         /// </summary>
         public static string PageAllCvsReadWrite {

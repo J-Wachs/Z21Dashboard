@@ -4,40 +4,123 @@
 *@
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.Extensions.Localization
+@using Microsoft.JSInterop
+@using Z21Dashboard.Ui.Models
+@implements IAsyncDisposable
 @inject IStringLocalizer<DraggableModalResources> Localizer
+@inject IJSRuntime JSRuntime
+
+@*
+    Loads the measurement helpers once per app. Mirrors the inline-script pattern used by
+    TabControl.razor; relies on the BlazorWebView base URI (index.html) allowing inline scripts.
+*@
+<script>
+    window.draggableModal = window.draggableModal || {
+        _tracking: null,
+
+        getRect: function (element) {
+            if (!element) return null;
+            var r = element.getBoundingClientRect();
+            return { left: r.left, top: r.top, width: r.width, height: r.height };
+        },
+
+        applyRect: function (backdrop, modal, rect) {
+            var s = 'left:' + rect.left + 'px;top:' + rect.top + 'px;width:' + rect.width + 'px;height:' + rect.height + 'px;';
+            if (backdrop) backdrop.style.cssText += ';position:fixed;' + s;
+            if (modal) modal.style.cssText += ';position:fixed;' + s;
+        },
+
+        startTracking: function (widget, backdrop, modal) {
+            var self = this;
+            this.stopTracking();
+            var update = function () {
+                var r = self.getRect(widget);
+                if (r) self.applyRect(backdrop, modal, r);
+            };
+            update();
+            window.addEventListener('resize', update);
+            window.addEventListener('scroll', update, true);
+            this._tracking = update;
+        },
+
+        stopTracking: function () {
+            if (this._tracking) {
+                window.removeEventListener('resize', this._tracking);
+                window.removeEventListener('scroll', this._tracking, true);
+                this._tracking = null;
+            }
+        }
+    };
+</script>
 
 @if (IsOpen)
 {
-    <div class="modal-backdrop fade show"></div>
-    <div class="modal fade show d-block" tabindex="-1"
-         @onmousemove="OnDrag"
-         @onmouseup="StopDrag"
-         @onmouseleave="StopDrag">
-        
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable @GetSizeClass()"
-             style="transform: translate(@(_offsetX)px, @(_offsetY)px); transition: none;">
-            
-            <div class="modal-content shadow" style="@(Height is not null ? $"height: {Height};" : string.Empty)">
-                <div class="modal-header bg-light"
-                     style="cursor: grab;"
-                     @onmousedown="StartDrag">
-                    <h5 class="modal-title user-select-none">@Title</h5>
-                    <button type="button" class="btn-close"
-                        @onclick="async () => await CloseAsync()"
-                        @onmousedown:stopPropagation aria-label="@Localizer["Close"]"></button>
-                </div>
-                <div class="modal-body text-break">
-                    @Content
-                </div>
-                @if (FooterContent != null)
-                {
-                    <div class="modal-footer">
-                        @FooterContent
+    @if (UseWidgetScope)
+    {
+        <div @ref="_backdropElement" class="modal-backdrop fade show"></div>
+        <div @ref="_modalElement" class="modal fade show d-block" tabindex="-1"
+             @onmousemove="OnDrag"
+             @onmouseup="StopDrag"
+             @onmouseleave="StopDrag">
+
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable @GetSizeClass()"
+                 style="transform: translate(@(_offsetX)px, @(_offsetY)px); transition: none;">
+
+                <div class="modal-content shadow" style="@(Height is not null ? $"height: {Height};" : string.Empty)">
+                    <div class="modal-header bg-light"
+                         style="cursor: grab;"
+                         @onmousedown="StartDrag">
+                        <h5 class="modal-title user-select-none">@Title</h5>
+                        <button type="button" class="btn-close"
+                            @onclick="async () => await CloseAsync()"
+                            @onmousedown:stopPropagation aria-label="@Localizer["Close"]"></button>
                     </div>
-                }
+                    <div class="modal-body text-break">
+                        @Content
+                    </div>
+                    @if (FooterContent != null)
+                    {
+                        <div class="modal-footer">
+                            @FooterContent
+                        </div>
+                    }
+                </div>
             </div>
         </div>
-    </div>
+    }
+    else
+    {
+        <div class="modal-backdrop fade show"></div>
+        <div class="modal fade show d-block" tabindex="-1"
+             @onmousemove="OnDrag"
+             @onmouseup="StopDrag"
+             @onmouseleave="StopDrag">
+
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable @GetSizeClass()"
+                 style="transform: translate(@(_offsetX)px, @(_offsetY)px); transition: none;">
+
+                <div class="modal-content shadow" style="@(Height is not null ? $"height: {Height};" : string.Empty)">
+                    <div class="modal-header bg-light"
+                         style="cursor: grab;"
+                         @onmousedown="StartDrag">
+                        <h5 class="modal-title user-select-none">@Title</h5>
+                        <button type="button" class="btn-close"
+                            @onclick="async () => await CloseAsync()"
+                            @onmousedown:stopPropagation aria-label="@Localizer["Close"]"></button>
+                    </div>
+                    <div class="modal-body text-break">
+                        @Content
+                    </div>
+                    @if (FooterContent != null)
+                    {
+                        <div class="modal-footer">
+                            @FooterContent
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
 }
 
 @code {
@@ -49,6 +132,10 @@
 
     [Parameter]
     public ModalSize Size { get; set; } = ModalSize.Default;
+
+    // Backdrop controls whether the modal covers the whole screen or only the enclosing widget.
+    [Parameter]
+    public BackdropScope Backdrop { get; set; } = BackdropScope.Screen;
 
     [Parameter]
     public string? Height { get; set; }
@@ -64,6 +151,11 @@
     [Parameter]
     public RenderFragment? FooterContent { get; set; }
 
+    // Supplied by DashboardWidget (as a cascading value). Null when this modal is not hosted
+    // inside a DashboardWidget, in which case BackdropScope.Widget falls back to Screen.
+    [CascadingParameter]
+    private WidgetModalContext? WidgetContext { get; set; }
+
     public enum ModalSize
     {
         Small,
@@ -72,10 +164,24 @@
         ExtraLarge
     }
 
+    public enum BackdropScope
+    {
+        Screen,
+        Widget
+    }
+
     private bool _isDragging = false;
     private double _startX, _startY;
     private double _offsetX = 0, _offsetY = 0;
     private bool _wasOpen = false;
+    private bool _tracking = false;
+    private ElementReference _backdropElement;
+    private ElementReference _modalElement;
+
+    // Widget scope only applies when a widget handle is actually available; otherwise the
+    // modal behaves exactly as a normal full-screen modal.
+    private bool UseWidgetScope =>
+        Backdrop is BackdropScope.Widget && WidgetContext is { IsAvailable: true };
 
     // Ensures the position is reset (centering the window) each time it is opened
     protected override void OnParametersSet()
@@ -86,6 +192,24 @@
             _offsetY = 0;
         }
         _wasOpen = IsOpen;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (IsOpen && UseWidgetScope && !_tracking)
+        {
+            _tracking = true;
+            await JSRuntime.InvokeVoidAsync(
+                "draggableModal.startTracking",
+                WidgetContext!.WidgetElement,
+                _backdropElement,
+                _modalElement);
+        }
+        else if (!IsOpen && _tracking)
+        {
+            _tracking = false;
+            await JSRuntime.InvokeVoidAsync("draggableModal.stopTracking");
+        }
     }
 
     private string GetSizeClass()
@@ -126,5 +250,21 @@
     private void StopDrag(MouseEventArgs e)
     {
         _isDragging = false;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_tracking)
+        {
+            _tracking = false;
+            try
+            {
+                await JSRuntime.InvokeVoidAsync("draggableModal.stopTracking");
+            }
+            catch (JSDisconnectedException)
+            {
+                // The circuit is already gone; nothing to clean up in the browser.
+            }
+        }
     }
 }

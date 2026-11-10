@@ -27,6 +27,7 @@
 @using Z21Dashboard.Ui.Dashboard.Components
 @using Z21Dashboard.Ui.Interfaces
 @using Z21Dashboard.Ui.Models
+@inject IDialogBackdropService DialogBackdropService
 @inject IDashboardStateService DashboardStateService
 @inject IDecoderUIPageBuilder DecoderUIPageBuilder
 @inject IDecoderDefinitionService DecoderDefinitionService
@@ -162,20 +163,71 @@
     </div>
 </div>
 
-<DraggableModal IsOpen="_displaySaveAs"
-                Title="@Localizer["SaveAs"]"
-                OnClose="@(() => _displaySaveAs = false)"
-                Height="500px">
-    <Content>
-        <FileSaveAsDialog InitialFolder="@_dashboardSettings.LocalLocoDecoderFolder"
-                          SuggestedFilename="@_suggestedDecoderFilename"
-                          RestrictFolderChange="true"
-                          OnFileSelected="@(async (filename) => await OnButtonClickInSaveDialogAsync(filename))" />
-    </Content>
-    <FooterContent>
-    </FooterContent>
-</DraggableModal>
+@if (_displaySaveAs)
+{
+    <DraggableModal IsOpen="_displaySaveAs"
+                    Title="@Localizer["SaveAs"]"
+                    OnClose="@(() => _displaySaveAs = false)"
+                    Height="500px">
+        <Content>
+            <FileSaveAsDialog InitialFolder="@_dashboardSettings.LocalLocoDecoderFolder"
+                              SuggestedFilename="@_suggestedDecoderFilename"
+                              RestrictFolderChange="true"
+                              OnFileSelected="@(async (filename) => await OnButtonClickInSaveDialogAsync(filename))" />
+        </Content>
+        <FooterContent>
+        </FooterContent>
+    </DraggableModal>
+}
 
+@if (_showProgDialog)
+{
+    <DraggableModal IsOpen="_showProgDialog"
+    Title="@Localizer["CVReading"]"
+    Size="DraggableModal.ModalSize.Default"
+    OnClose="() => ValidateClose()"
+    Backdrop="_backdropScope">
+        <Content>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6">
+                    <div class="progress border border-secondary" style="height: 30px;">
+                        <div class="progress-bar bg-primary"
+                        role="progressbar"
+                        style="width: 0%"
+                        aria-valuenow="@_currentProgress"
+                        aria-valuemin="0"
+                        aria-valuemax="@_maxProgress">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-center">
+                    @* No text on number of cvs read or written in this widget *@
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-sm-center text-muted" style="font-size: 0.85rem;">
+                    @* No stats to display in this widget *@
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+        </Content>
+        <FooterContent>
+        </FooterContent>
+    </DraggableModal>
+}
 
 @code {
     [CascadingParameter]
@@ -224,6 +276,12 @@
     private bool _displaySaveAs = false;
     private string _suggestedDecoderFilename = string.Empty;
     private bool _decoderDoesNotSupportRailCom = false;
+    private bool _showProgDialog;
+    private DraggableModal.BackdropScope _backdropScope = DraggableModal.BackdropScope.Screen;
+    private bool _operationInProgress;
+    private int _currentProgress;
+    private int _maxProgress;
+    private string _actionText = string.Empty;
 
     private class DecoderId
     {
@@ -952,6 +1010,10 @@
 
         WorkingMessage = Localizer["CVReading"];
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
+        _operationInProgress = true;
+        InitializeProgress(1);
+        _backdropScope = await DialogBackdropService.GetBackdropScopeForProgrammingAsync(ProgTargetAddr.ProgTarget);
+        _showProgDialog = true;
         StateHasChanged();
 
         var result = await DecoderProgHelperService.ReadLocoDecoderManufacturerAsync(
@@ -1008,6 +1070,9 @@
             }
             await ErrorMessagesChanged.InvokeAsync(ErrorMessages);
         }
+
+        _operationInProgress = false;
+        _showProgDialog = false;
         _buttonsDisabled = false;
     }
 
@@ -1176,6 +1241,25 @@
     private string GetChangesIndicator()
     {
         return DecoderSettings.IsChanged() ? "*" : string.Empty;
+    }
+
+    /// <summary>
+    /// Initializes the progress bar with the specified maximum value.
+    /// </summary>
+    /// <param name="max">The maximum progress value.</param>
+    private void InitializeProgress(int max)
+    {
+        _currentProgress = 0;
+        _maxProgress = max;
+    }
+
+    private void ValidateClose()
+    {
+        if (_operationInProgress)
+        {
+            return;
+        }
+        _showProgDialog = false;
     }
 
     /// <summary>

@@ -11,7 +11,10 @@
 @using Z21Dashboard.LocomotiveDecoders.Interfaces
 @using Z21Dashboard.LocomotiveDecoders.Models
 @using Z21Dashboard.Ui.Components
+@using Z21Dashboard.Ui.Dashboard.Components
+@using Z21Dashboard.Ui.Interfaces
 @using Z21Dashboard.Ui.Models
+@inject IDialogBackdropService DialogBackdropService
 @inject IDecoderProgHelperService DecoderProgHelperService
 @inject IStringLocalizer<Esu50708_09OutputsResources> Localizer
 
@@ -115,6 +118,63 @@ else
     </div>
 }
 
+@if (_showProgDialog)
+{
+    <DraggableModal IsOpen="_showProgDialog"
+                    Title="@Localizer[_progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
+                    Size="DraggableModal.ModalSize.Default"
+                    OnClose="() => ValidateClose()"
+                    Backdrop="_backdropScope">
+        <Content>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6">
+                    <div class="progress border border-secondary" style="height: 30px;">
+                        <div class="progress-bar bg-primary"
+                             role="progressbar"
+                             style="@( $"width: {GetProgressPercentage():F0}%" )"
+                             aria-valuenow="@_currentProgress"
+                             aria-valuemin="0"
+                             aria-valuemax="@_maxProgress">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-center">
+                    @if (_maxProgress > 0)
+                    {
+                        <text>@_currentProgress @Localizer[_actionText] / @_maxProgress @Localizer["CvsTotal"]</text>
+                    }
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-sm-center text-muted" style="font-size: 0.85rem;">
+                    @GetEstimatedTimeRemaining()
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+
+        </Content>
+        <FooterContent>
+            <button type="button" class="btn btn-sm btn-warning"
+                    @onclick="CancelOperation" aria-label="Cancel">
+                @Localizer["Cancel"]
+            </button>
+        </FooterContent>
+    </DraggableModal>
+}
+
 @code {
     [CascadingParameter]
     public required ProgrammingTargetAddr ProgTargetAddr { get; set; }
@@ -147,6 +207,22 @@ else
     private DecoderPage? _currentPage;
     private bool _buttonsDisabled = false;
     private string? saveTabId = null;
+
+    private string _actionText = string.Empty;
+    private DateTime? _operationStartTime;
+    private double? _averageSecondsPerCv;
+    private bool _showProgDialog;
+    private enum ProgAction
+    {
+        Idle,
+        Reading,
+        Writing
+    }
+    private ProgAction _progAction = ProgAction.Idle;
+    private DraggableModal.BackdropScope _backdropScope = DraggableModal.BackdropScope.Screen;
+    private bool _operationInProgress;
+    private int _currentProgress;
+    private int _maxProgress;
 
     protected override async Task OnInitializedAsync()
     {
@@ -219,15 +295,25 @@ else
             return;
         }
 
+        _operationStartTime = DateTime.Now;
+        _averageSecondsPerCv = null;
+        _operationInProgress = true;
+        _progAction = ProgAction.Reading;
+        _actionText = "CvsRead";
+        _backdropScope = await DialogBackdropService.GetBackdropScopeForProgrammingAsync(ProgTargetAddr.ProgTarget);
+        _showProgDialog = true;
+        ResetProgress();
         _buttonsDisabled = true;
         WorkingMessage = Localizer["CVReading"];
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
+        StateHasChanged();
 
         var result = await DecoderProgHelperService.ExtractCvsAndBitsAndReadFromDecoderAsync(
              ProgTargetAddr.ProgTarget,
              (ushort?)ProgTargetAddr.LocoAddress,
              _currentPage.Id,
-             DecoderSettings
+             DecoderSettings,
+             UpdateProgress
         );
 
         if (result.IsSuccess)
@@ -249,11 +335,31 @@ else
             }
         }
 
+        _showProgDialog = false;
+        _progAction = ProgAction.Idle;
         WorkingMessage = null;
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
 
         _buttonsDisabled = false;
     }
+
+    private bool UpdateProgress(
+        int progress,
+        int max
+        )
+    {
+        _currentProgress = progress;
+        _maxProgress = max;
+        if (_operationStartTime is not null && _currentProgress > 0)
+        {
+            var elapsed = DateTime.Now - _operationStartTime.Value;
+            _averageSecondsPerCv = elapsed.TotalSeconds / _currentProgress;
+        }
+
+        StateHasChanged();
+        return !_operationInProgress;
+    }
+
 
     /// <summary>
     /// Wite the Cvs and/or bits to the decoder.
@@ -270,15 +376,25 @@ else
             return;
         }
 
+        _operationStartTime = DateTime.Now;
+        _averageSecondsPerCv = null;
+        _operationInProgress = true;
+        _progAction = ProgAction.Writing;
+        _actionText = "CvsWritten";
+        _backdropScope = await DialogBackdropService.GetBackdropScopeForProgrammingAsync(ProgTargetAddr.ProgTarget);
+        _showProgDialog = true;
+        ResetProgress();
         _buttonsDisabled = true;
         WorkingMessage = Localizer["CVWriting"];
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
+        StateHasChanged();
 
         var result = await DecoderProgHelperService.ExtractCvsAndBitsAndWriteToDecoderAsync(
             ProgTargetAddr.ProgTarget,
             (ushort?)ProgTargetAddr.LocoAddress,
             _currentPage.Id,
-            DecoderSettings
+            DecoderSettings,
+            UpdateProgress
         );
 
         if (result.IsSuccess is false)
@@ -300,9 +416,87 @@ else
             await SuccessMessageChanged.InvokeAsync(SuccessMessage);
         }
 
+        _showProgDialog = false;
+        _progAction = ProgAction.Idle;
         WorkingMessage = null;
         await WorkingMessageChanged.InvokeAsync(WorkingMessage);
         _buttonsDisabled = false;
+    }
+
+    /// <summary>
+    /// Cancels the ongoing read or write operation.
+    /// </summary>
+    private void CancelOperation()
+    {
+        _operationInProgress = false;
+    }
+
+    /// <summary>
+    /// Gets a formatted estimate of the remaining time until all CVs are processed.
+    /// </summary>
+    /// <returns></returns>
+    private string GetEstimatedTimeRemaining()
+    {
+        if (_maxProgress <= 0 || _currentProgress >= _maxProgress || _averageSecondsPerCv is null)
+        {
+            return Localizer["LessThanSecondRemaining"];
+        }
+
+        var remaining = _maxProgress - _currentProgress;
+        var estimatedSeconds = remaining * _averageSecondsPerCv.Value;
+        var timeSpan = TimeSpan.FromSeconds(estimatedSeconds);
+
+        if (timeSpan.TotalSeconds < 1)
+        {
+            return Localizer["LessThanSecondRemaining"];
+        }
+
+        if (timeSpan.TotalMinutes < 1)
+        {
+            return string.Format(Localizer["SecondsRemaining"], (int)timeSpan.TotalSeconds);
+        }
+
+        if (timeSpan.TotalHours < 1)
+        {
+            return string.Format(Localizer["MinutesRemaining"], (int)timeSpan.TotalMinutes);
+        }
+
+        return string.Format(Localizer["HoursRemaining"], (int)timeSpan.TotalHours);
+    }
+
+    /// <summary>
+    /// Calculates the progress percentage, capped at 100%.
+    /// </summary>
+    /// <returns></returns>
+    private double GetProgressPercentage()
+    {
+        if (_maxProgress == 0)
+        {
+            return 0;
+        }
+
+        return Math.Min(((double)_currentProgress / _maxProgress) * 100.0, 100.0);
+    }
+
+    /// <summary>
+    /// Resets the progress to zero.
+    /// </summary>
+    private void ResetProgress()
+    {
+        _currentProgress = 0;
+        _maxProgress = 0;
+    }
+
+    /// <summary>
+    /// Validates whether the dialog can be closed.
+    /// </summary>
+    private void ValidateClose()
+    {
+        if (_operationInProgress)
+        {
+            return;
+        }
+        _showProgDialog = false;
     }
 
     /// <summary>

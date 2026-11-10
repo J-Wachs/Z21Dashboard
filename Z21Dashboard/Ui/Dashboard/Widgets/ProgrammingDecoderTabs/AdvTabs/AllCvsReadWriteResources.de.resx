@@ -172,7 +172,7 @@
     <value>CVs gelesen</value>
   </data>
   <data name="CvsTotal" xml:space="preserve">
-    <value>CVs insgesamt zu lesen</value>
+    <value>CVs insgesamt</value>
   </data>
   <data name="CvsWritten" xml:space="preserve">
     <value>CVs geschrieben</value>

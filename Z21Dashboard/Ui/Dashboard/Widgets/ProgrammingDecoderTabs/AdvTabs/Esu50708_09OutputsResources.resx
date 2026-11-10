@@ -138,4 +138,46 @@
   <data name="WriteToLocoDecoder" xml:space="preserve">
     <value>Write to loco decoder</value>
   </data>
+  <data name="ContentMissing" xml:space="preserve">
+    <value>Content for the page is missing</value>
+  </data>
+  <data name="PageNotFound" xml:space="preserve">
+    <value>The page could not be found. The id of the page is:</value>
+  </data>
+  <data name="CVRead" xml:space="preserve">
+    <value>CV values read from decoder</value>
+  </data>
+  <data name="CVReading" xml:space="preserve">
+    <value>Reading CV values from decoder</value>
+  </data>
+  <data name="CVWriting" xml:space="preserve">
+    <value>Writing CV values to decoder</value>
+  </data>
+  <data name="CVWritten" xml:space="preserve">
+    <value>CV values written to decoder</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CvsTotal" xml:space="preserve">
+    <value>Cvs in total</value>
+  </data>
+  <data name="CvsRead" xml:space="preserve">
+    <value>CVs read</value>
+  </data>
+  <data name="CvsWritten" xml:space="preserve">
+    <value>CVs written</value>
+  </data>
+  <data name="LessThanSecondRemaining" xml:space="preserve">
+    <value>Less than a second remaining</value>
+  </data>
+  <data name="SecondsRemaining" xml:space="preserve">
+    <value>About {0} seconds remaining</value>
+  </data>
+  <data name="MinutesRemaining" xml:space="preserve">
+    <value>About {0} minutes remaining</value>
+  </data>
+  <data name="HoursRemaining" xml:space="preserve">
+    <value>About {0} hours remaining</value>
+  </data>
 </root>

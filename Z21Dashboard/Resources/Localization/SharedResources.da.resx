@@ -357,4 +357,7 @@
   <data name="LocoShortNameRequired" xml:space="preserve">
     <value>Lokomotivets kortnavn skal udfyldes</value>
   </data>
+  <data name="OperationCancelledByUser" xml:space="preserve">
+    <value>Brugeren annullerede handlingen.</value>
+  </data>
 </root>

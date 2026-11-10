@@ -357,4 +357,7 @@
   <data name="LocoShortNameRequired" xml:space="preserve">
     <value>Locomotive short name is required</value>
   </data>
+  <data name="OperationCancelledByUser" xml:space="preserve">
+    <value>Operation was cancelled by the user.</value>
+  </data>
 </root>
