@@ -27,15 +27,6 @@ public class LocoMetadataService : ILocoMetadataService
         LoadMetadata();
     }
 
-    /// <summary>
-    /// Loads the dictionary of metadata from the storage.
-    /// </summary>
-    private void LoadMetadata()
-    {
-        var storedMetadata = _appDataService.GetData<Dictionary<ushort, LocoMetadata>>(LocoMetadataStorageKey);
-        _locoMetadata = storedMetadata ?? [];
-    }
-
     /// <inheritdoc/>
     public LocoMetadata? GetMetadata(ushort locoAddress)
     {
@@ -104,5 +95,14 @@ public class LocoMetadataService : ILocoMetadataService
             _appDataService.SaveData(LocoMetadataStorageKey, _locoMetadata);
             OnMetadataUpdated?.Invoke();
         }
+    }
+
+    /// <summary>
+    /// Loads the dictionary of metadata from the storage.
+    /// </summary>
+    private void LoadMetadata()
+    {
+        var storedMetadata = _appDataService.GetData<Dictionary<ushort, LocoMetadata>>(LocoMetadataStorageKey);
+        _locoMetadata = storedMetadata ?? [];
     }
 }

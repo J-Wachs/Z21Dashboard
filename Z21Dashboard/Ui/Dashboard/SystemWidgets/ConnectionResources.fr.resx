@@ -136,10 +136,10 @@
     <value>Connexion en cours</value>
   </data>
   <data name="TrackPwrOn" xml:space="preserve">
-    <value>Tension de voie activée</value>
+    <value>Voie sous tension</value>
   </data>
   <data name="TrackPwrOff" xml:space="preserve">
-    <value>Tension de voie désactivée</value>
+    <value>Voie hors tension</value>
   </data>
   <data name="EmergencyStop" xml:space="preserve">
     <value>Arrêt d'urgence</value>

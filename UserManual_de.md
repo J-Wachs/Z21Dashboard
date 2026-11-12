@@ -33,6 +33,7 @@
     *   [Meine Digikeijs DR5000 kann CV-Adressen auf dem Hauptgleis nicht lesen](#meine-digikeijs-dr5000-kann-cv-adressen-auf-dem-hauptgleis-nicht-lesen)
     *   [Meine Lokomotive ist mit einem Märklin mLD3/mSD3-Decoder ausgestattet und kann auf dem Hauptgleis nicht ausgelesen werden](#meine-lokomotive-ist-mit-einem-märklin-mld3-msd3-decoder-ausgestattet-und-kann-auf-dem-hauptgleis-nicht-ausgelesen-werden)
     *   [Timeout-Fehler beim Auslesen von CVs meiner Lokomotive mit einem Märklin mLD3/mSD3-Decoder](#timeout-fehler-beim-auslesen-von-cvs-meiner-lokomotive-mit-einem-märklin-mld3-msd3-decoder)
+    *   [Beim Schreiben wird eine Fehlermeldung angezeigt, dass „NACK“ empfangen wurde](#beim-schreiben-wird-eine-fehlermeldung-angezeigt-dass-nack-empfangen-wurde)
     *   [Meine Z21 wird nicht angezeigt, wenn ich auf die Suchschaltfläche klicke](#meine-z21-wird-nicht-angezeigt-wenn-ich-auf-die-suchschaltfläche-klicke)
     *   [Was bedeutet „Gesperrt“ (Locked)?](#was-bedeutet-gesperrt-locked)
     *   [Können Namen und Adressen von meiner multiMAUS oder der Z21-App auf Z21Dashboard übertragen werden?](#können-namen-und-adressen-von-meiner-multimaus-oder-der-z21-app-auf-z21dashboard-übertragen-werden)
@@ -957,6 +958,27 @@ Möglicherweise gibt es ein Timing-Problem zwischen der Z21-Zentrale und dem Mä
 Es kann helfen, das Timing in der Roco-Anwendung "Maintenance Tool" anzupassen. Wählen Sie im "Maintenance
 Tool" zunächst "Settings" und anschließend "Advanced settings". Hier können Sie den "ACK threshold" anpassen.
 Dies wird im Handbuch von Roco für die Anwendung "Maintenance Tool" beschrieben.
+
+## Beim Schreiben wird eine Fehlermeldung angezeigt, dass „NACK“ empfangen wurde
+
+Ich konnte keine Decoderdefinition finden, die zu dem in meiner
+Lokomotive eingebauten Decoder passte. Deshalb habe ich einen
+Decoder ausgewählt, der meiner Meinung nach ähnlich aussah. Wenn
+ich versuche, in die CV-Adressen zu schreiben, erhalte ich eine
+Fehlermeldung, dass „NACK“ empfangen wurde. Die Fehlermeldung
+tritt immer bei derselben CV-Adresse auf.
+
+Das Problem besteht darin, dass die ausgewählte Decoderdefinition
+nicht zu dem in der Lokomotive eingebauten Decoder passt. Wenn die
+Fehlermeldung „NACK“ angezeigt wird, schauen Sie im Logfenster
+nach, zu welcher CV-Adresse zuletzt versucht wurde, Daten in den
+Decoder zu schreiben.
+
+Wählen Sie nun die Registerkarte „Einfach“ aus und geben Sie die
+CV-Adresse in das entsprechende Feld ein. Klicken Sie anschließend
+auf die Schaltfläche „Aus Lokdecoder lesen“. Sobald Sie den Wert
+ausgelesen haben, klicken Sie auf die Schaltfläche
+„In Lokdecoder schreiben“.
 
 ## Meine Z21 wird nicht angezeigt, wenn ich auf die Suchschaltfläche klicke
 

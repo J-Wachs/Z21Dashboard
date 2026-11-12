@@ -180,6 +180,9 @@
   <data name="FailedToRetrieveSystemStatus" xml:space="preserve">
     <value>Kunne ikke hente systemstatus. Kan ikke forsætte med POM CV-læsning</value>
   </data>
+  <data name="LocalDecoderFolderNotConfigured" xml:space="preserve">
+    <value>Den lokale dekodermappe er ikke konfigureret.</value>
+  </data>
   <data name="LocalDecoderFolderNotFound" xml:space="preserve">
     <value>Lokal folder til dekoderfiler findes ikke. Folderen er '{0}'</value>
   </data>

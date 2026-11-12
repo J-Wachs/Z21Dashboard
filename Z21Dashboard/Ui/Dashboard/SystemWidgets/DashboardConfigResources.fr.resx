@@ -159,10 +159,13 @@
   <data name="LocalLocoDecoderFolder" xml:space="preserve">
     <value>Dossier local pour les décodeurs de locomotive</value>
   </data>
-  <data name="LocalLocomotiveFolder" xml:space="preserve">
-    <value>Dossier local pour les locomotives</value>
+  <data name="LocomotiveFolder" xml:space="preserve">
+    <value>Dossier pour les locomotives</value>
   </data>
   <data name="PathsCannotBeEqual" xml:space="preserve">
     <value>Les dossiers Décodeur et Locomotive ne doivent pas être identiques</value>
+  </data>
+  <data name="NoFolderSelected" xml:space="preserve">
+    <value>Aucun dossier sélectionné.</value>
   </data>
 </root>

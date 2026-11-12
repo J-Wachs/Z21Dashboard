@@ -180,6 +180,9 @@
   <data name="FailedToRetrieveSystemStatus" xml:space="preserve">
     <value>Systemstatus konnte nicht abgerufen werden. POM-CV-Lesung kann nicht fortgesetzt werden</value>
   </data>
+  <data name="LocalDecoderFolderNotConfigured" xml:space="preserve">
+    <value>Der lokale Dekoder-Ordner ist nicht konfiguriert.</value>
+  </data>
   <data name="LocalDecoderFolderNotFound" xml:space="preserve">
     <value>Lokaler Ordner für Dekoderdateien existiert nicht. Der Ordner ist '{0}'</value>
   </data>

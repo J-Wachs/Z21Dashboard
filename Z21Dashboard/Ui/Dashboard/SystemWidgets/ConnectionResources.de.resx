@@ -136,10 +136,10 @@
     <value>Verbinde</value>
   </data>
   <data name="TrackPwrOn" xml:space="preserve">
-    <value>Gleisspannung ein</value>
+    <value>Gleisspann. ein</value>
   </data>
   <data name="TrackPwrOff" xml:space="preserve">
-    <value>Gleisspannung aus</value>
+    <value>Gleisspann. aus</value>
   </data>
   <data name="EmergencyStop" xml:space="preserve">
     <value>Nothalt</value>

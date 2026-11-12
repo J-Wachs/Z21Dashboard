@@ -16,6 +16,14 @@
     *   [Customize Your Dashboard (Show/Hide Windows)](#customize-your-dashboard-showhide-windows)
     *   [Widgets Explained](#widgets-explained)
 *   [The CV Decoder Programming Widget](#the-cv-decoder-programming-widget)
+    *   [Introduction to CV Programming](#introduction-to-cv-programming)
+    *   [Decoders Defined in the Application](#decoders-defined-in-the-application)
+    *   [Saved Definitions](#saved-definitions)
+    *   [Good Advice](#good-advice)
+    *   [Errors During Programming](#errors-during-programming)
+    *   [Warning](#warning)
+    *   [Setup](#setup)
+    *   [How to use the widget](#how-to-use-the-widget)
 *   [Known Issues](#known-issues)
     *   [Z21Dashboard is run in a virtual Windows machine in VirtualBox, but some widgets are not displayed correctly](#z21dashboard-is-run-in-a-virtual-windows-machine-in-virtualbox-but-some-widgets-are-not-displayed-correctly)
 *   [Z21 Limitations](#z21-limitations)
@@ -25,6 +33,7 @@
     *   [My Digikeijs DR5000 will not read CV addresses on the main track](#my-digikeijs-dr5000-will-not-read-cv-addresses-on-the-main-track)
     *   [My locomotive is equipped with a Märklin mLD3/mSD3 decoder and cannot be read on the main track](#my-locomotive-is-equipped-with-a-märklin-mld3-msd3-decoder-and-cannot-be-read-on-the-main-track)
     *   [Timeout error when I try to read CVs from my locomotive with a Märklin mLD3/mSD3 decoder](#timeout-error-when-i-try-to-read-cvs-from-my-locomotive-with-a-märklin-mld3-msd3-decoder)
+    *   [An error message saying that "NACK" was received is displayed when writing](#an-error-message-saying-that-nack-was-received-is-displayed-when-writing)
     *   [When I click the button to search, my Z21 is not shown](#when-i-click-the-button-to-search-my-z21-is-not-shown)
     *   [What does 'Locked' mean?](#what-does-locked-mean)
     *   [Can names and addresses from my multiMAUS or Z21 app be transferred to Z21Dashboard?](#can-names-and-addresses-from-my-multimaus-or-z21-app-be-transferred-to-z21dashboard)
@@ -834,6 +843,28 @@ There may be a timing issue between the Z21 central station and the Märklin mLD
 to adjust the timing in Roco's "Maintenance Tool" application. In "Maintenance Tool", select "Settings"
 and then "Advanced settings". Here you can adjust the "ACK threshold". This is described in Roco's manual
 for the "Maintenance Tool" application.
+
+## An error message saying that "NACK" was received is displayed when writing
+
+I could not find a decoder definition that matched the decoder installed
+in my locomotive. I therefore selected a decoder that I thought looked
+similar. When I try to write to the CV addresses, I get an error message
+saying that "NACK" was received. The error message always occurs at the
+same CV address.
+
+The problem is that the selected decoder definition does not match the
+decoder installed in the locomotive. When you see the "NACK" error
+message, check the log window to see which CV address was last
+attempted when writing to the decoder.
+
+Now select the "Simple" tab and enter the CV address in the CV address
+field. Then click the "Read from locomotive decoder" button. Once you
+have read the value, click the "Write to locomotive decoder" button.
+
+If you see the "NACK" error message again, it is most likely because
+the selected CV address is "read-only". This means that the CV can be
+read but not written to. This also indicates that the selected decoder
+definition does not match the decoder installed in the locomotive.
 
 ## When I click the button to search, my Z21 is not shown
 

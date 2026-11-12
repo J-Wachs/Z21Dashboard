@@ -139,22 +139,22 @@
     <value>Direction</value>
   </data>
   <data name="Divert" xml:space="preserve">
-    <value>D&#233;vi&#233;/Rouge</value>
+    <value>Dévié/Rouge</value>
   </data>
   <data name="EditSettings" xml:space="preserve">
-    <value>Modifier les param&#232;tres</value>
+    <value>Modifier les paramètres</value>
   </data>
   <data name="EditSettingsForTurnout" xml:space="preserve">
-    <value>Modifier les param&#232;tres de l'aiguillage</value>
+    <value>Modifier les paramètres de l'aiguillage</value>
   </data>
   <data name="IntervalSwitches" xml:space="preserve">
     <value>Nombre de commutations avant entretien</value>
   </data>
   <data name="LastChanged" xml:space="preserve">
-    <value>Derni&#232;re modification</value>
+    <value>Dernière modif.</value>
   </data>
   <data name="MarkServicePerformed" xml:space="preserve">
-    <value>Marquer l'entretien comme effectu&#233; (r&#233;initialise le compteur)</value>
+    <value>Marquer l'entretien comme effectué (réinitialise le compteur)</value>
   </data>
   <data name="Protocol" xml:space="preserve">
     <value>Protocole</value>
@@ -187,6 +187,6 @@
     <value>Aiguillages</value>
   </data>
   <data name="WaitingForData" xml:space="preserve">
-    <value>En attente des donn&#233;es d'aiguillage...</value>
+    <value>En attente des données d'aiguillage...</value>
   </data>
 </root>

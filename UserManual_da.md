@@ -32,7 +32,8 @@
     *   [Kan jeg bruge Z21Dashboard med min Digikeijs DR5000?](#kan-jeg-bruge-z21dashboard-med-min-digikeijs-dr5000)
     *   [Min Digikeijs DR5000 vil ikke læse CV adresser på hovedsporet](#min-digikeijs-dr5000-vil-ikke-læse-cv-adresser-på-hovedsporet)
     *   [Mit lokomotiv er udstyret med en Märklin mLD3/mSD3 dekoder, den kan ikke læses på hovedsporet](#mit-lokomotiv-er-udstyret-med-en-märklin-mld3msd3-dekoder-den-kan-ikke-læses-på-hovedsporet)
-    *   [Timoout fejl når jeg vil læse CVer fra mit lokomotiv med Märklin mLD3/mSD3 dekoder](#timoout-fejl-når-jeg-vil-læse-cver-fra-mit-lokomotiv-med-märklin-mld3msd3-dekoder)
+    *   [Timeout fejl når jeg vil læse CVer fra mit lokomotiv med Märklin mLD3/mSD3 dekoder](#timeout-fejl-når-jeg-vil-læse-cver-fra-mit-lokomotiv-med-märklin-mld3msd3-dekoder)
+    *   [Der vises en fejlmeddelelse om, at der er modtaget "NACK" under skrivning](#der-vises-en-fejlmeddelelse-om-at-der-er-modtaget-nack-under-skrivning)
     *   [Når jeg klikker på knappen for at søge vises min Z21 ikke](#når-jeg-klikker-på-knappen-for-at-søge-vises-min-z21-ikke)
     *   [Hvad betyder "Låst" (Locked)?](#hvad-betyder-låst-locked)
     *   [Kan navne og adresser fra min multiMAUS eller Z21 app overføres til Z21Dashboard?](#kan-navne-og-adresser-fra-min-multimaus-eller-z21-app-overføres-til-z21dashboard)
@@ -814,12 +815,26 @@ Märklins dekodere mLD3 og mSD3 kan ikke læses på hovedsporet, da de ikke unde
 lokomotivet på programmeringssporet for at kunne læse CV adresserne. Vælg herefter "Programmeringsspor" i
 Z21Dashboard, inden du klikker på knappen "Læs fra lokomotivdekoder".
 
-## Timoout fejl når jeg vil læse CVer fra mit lokomotiv med Märklin mLD3/mSD3 dekoder
+## Timeout fejl når jeg vil læse CVer fra mit lokomotiv med Märklin mLD3/mSD3 dekoder
 
 Der kan være et timing problem mellem Z21 centralstationen og Märklin mLD3/mSD3 dekoderen. Det kan hjælpe at
 ændre på timingen i Roco's "Maintenance Tool" applikation. I "Maintenance Tool" skal du vælge "Settings"
 og herefter "Advanced settings". Her kan du ændre på "ACK threshold". Dette er beskrevet i Roco's manual for
 "Maintenance Tool" applikationen.
+
+## Der vises en fejlmeddelelse om, at der er modtaget "NACK" under skrivning
+
+Jeg kunne ikke finde en dekoderdefinition, der passede til den dekoder, jeg havde i lokomotivet. Jeg valgte derfor
+en dekoder, jeg synes der lignede. Når jeg prøver at skrive til CV-adresserne, får jeg en fejlmeddelelse om, at der
+er modtaget "NACK". Det er altid samme CV-adresse, der giver fejlmeddelelsen.
+
+Problemet er, at den valgte dekoderdefinition ikke passer til den dekoder, der er i lokomotivet. Når du ser
+fejlbeskeden om "NACK", så kik i logvinduet og se hvilken CV-adresse der sidst er forsøgt skrevet til dekoderen.
+Vælg nu "Simpel" fanebladet, og indtast CV-adressen i feltet for CV-adresse. Klik herefter på knappen "Læs fra
+lokomotivdekoder". Når du har værdien, så klik på knappen "Skriv til lokomotivdekoder". Ser du "NACK" 
+fejlbeskeden igen, så skyldes det højst sandsynligt, at den valgte CV-adresse er "readonly". Dvs. at der kan læses
+men ikke skrives til den. Og dermed betyder det også, at den valgte dekoderdefinition ikke passer til den dekoder,
+der er i lokomotivet.
 
 ## Når jeg klikker på knappen for at søge vises min Z21 ikke
 

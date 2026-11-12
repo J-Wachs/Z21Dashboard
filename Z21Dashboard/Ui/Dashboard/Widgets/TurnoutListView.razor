@@ -91,7 +91,7 @@
         @if (!_showDeleteConfirmation)
         {
             <div class="mb-3">
-                <label for="protocolSelect" class="form-label">@Localizer["Protocol"]</label>
+                <label for="protocolSelect" class="form-label">@Localizer["Protocol"]:</label>
                 <select id="protocolSelect" class="form-select" @bind="_selectedTurnoutMode">
                     @if (Z21Client.Capabilities is null || Z21Client.Capabilities.Protocols is Protocols.DCC_MM or Protocols.DCC)
                     {
@@ -104,7 +104,7 @@
                 </select>
             </div>
             <hr />
-            <h6 class="mb-3">@Localizer["ServiceInterval"]</h6>
+            <h6 class="mb-3"><b>@Localizer["ServiceInterval"]</b></h6>
             <div class="mb-3">
                 <label for="serviceIntervalInput" class="form-label">@Localizer["IntervalSwitches"]:</label>
                 <input type="number" id="serviceIntervalInput" class="form-control" @bind="_editableMetadata.ServiceIntervalSwitches" placeholder="@Localizer["IntervalPlaceholder"]" />

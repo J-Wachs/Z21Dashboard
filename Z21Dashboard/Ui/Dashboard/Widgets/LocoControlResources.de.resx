@@ -178,9 +178,9 @@
     <value>Loksteuerung</value>
   </data>
   <data name="TrackPwrOff" xml:space="preserve">
-    <value>Gleisspannung aus</value>
+    <value>Gleisspann. aus</value>
   </data>
   <data name="TrackPwrOn" xml:space="preserve">
-    <value>Gleisspannung ein</value>
+    <value>Gleisspann. ein</value>
   </data>
 </root>

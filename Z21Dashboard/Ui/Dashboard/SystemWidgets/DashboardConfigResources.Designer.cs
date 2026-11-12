@@ -88,11 +88,20 @@ namespace Z21Dashboard.Ui.Dashboard.SystemWidgets {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Local folder for locomotives.
+        ///   Looks up a localized string similar to Folder for locomotives.
         /// </summary>
-        internal static string LocalLocomotiveFolder {
+        internal static string LocomotiveFolder {
             get {
-                return ResourceManager.GetString("LocalLocomotiveFolder", resourceCulture);
+                return ResourceManager.GetString("LocomotiveFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No folder selected..
+        /// </summary>
+        internal static string NoFolderSelected {
+            get {
+                return ResourceManager.GetString("NoFolderSelected", resourceCulture);
             }
         }
         

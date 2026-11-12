@@ -349,6 +349,15 @@ namespace Z21Dashboard.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The local decoder folder is not configured.
+        /// </summary>
+        public static string LocalDecoderFolderNotConfigured {
+            get {
+                return ResourceManager.GetString("LocalDecoderFolderNotConfigured", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Local folder for decoder files does not exist. The folder is &apos;{0}&apos;.
         /// </summary>
         public static string LocalDecoderFolderNotFound {

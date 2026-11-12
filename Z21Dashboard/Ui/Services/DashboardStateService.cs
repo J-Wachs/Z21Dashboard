@@ -123,8 +123,8 @@ public class DashboardStateService : IDashboardStateService
             new() { Name = SharedResources.SpeedMeasurement, Width = 275, ComponentType = typeof(SpeedMeasure), ComponentTypeName = typeof(SpeedMeasure).AssemblyQualifiedName ?? string.Empty },
             new() { Name = SharedResources.SystemStateView, Width = 260, ComponentType = typeof(SystemStateView), ComponentTypeName = typeof(SystemStateView).AssemblyQualifiedName ?? string.Empty },
             new() { Name = SharedResources.SystemStateFullView, Width = 1100, ComponentType = typeof(SystemStateFullView), ComponentTypeName = typeof(SystemStateFullView).AssemblyQualifiedName ?? string.Empty },
-            new() { Name = SharedResources.TurnoutListView, Width = 450, ComponentType = typeof(TurnoutListView), ComponentTypeName = typeof(TurnoutListView).AssemblyQualifiedName ?? string.Empty },
-            new() { Name = SharedResources.TurnoutProtocolSelector, Width = 250, ComponentType = typeof(TurnoutProtocolSelector), ComponentTypeName = typeof(TurnoutProtocolSelector).AssemblyQualifiedName ?? string.Empty },
+            new() { Name = SharedResources.TurnoutListView, Width = 470, ComponentType = typeof(TurnoutListView), ComponentTypeName = typeof(TurnoutListView).AssemblyQualifiedName ?? string.Empty },
+            new() { Name = SharedResources.TurnoutProtocolSelector, Width = 270, ComponentType = typeof(TurnoutProtocolSelector), ComponentTypeName = typeof(TurnoutProtocolSelector).AssemblyQualifiedName ?? string.Empty },
 
             new() { Name = SharedResources.ProgrammingDecoder, Width = 750, Height = 700, ComponentType = typeof(ProgrammingDecoder), ComponentTypeName = typeof(ProgrammingDecoder).AssemblyQualifiedName ?? string.Empty },
         ];

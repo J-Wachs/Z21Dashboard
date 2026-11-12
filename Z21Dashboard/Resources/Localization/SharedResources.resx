@@ -180,6 +180,9 @@
   <data name="FailedToRetrieveSystemStatus" xml:space="preserve">
     <value>Failed to retrieve system state. Cannot proceed with POM CV reading</value>
   </data>
+  <data name="LocalDecoderFolderNotConfigured" xml:space="preserve">
+    <value>The local decoder folder is not configured.</value>
+  </data>
   <data name="LocalDecoderFolderNotFound" xml:space="preserve">
     <value>Local folder for decoder files does not exist. The folder is '{0}'</value>
   </data>

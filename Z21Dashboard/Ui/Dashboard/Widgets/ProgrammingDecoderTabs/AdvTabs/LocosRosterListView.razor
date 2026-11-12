@@ -67,26 +67,25 @@
         @if (string.IsNullOrEmpty(_dashboardSettings.LocalLocomotiveFolder) is false)
         {
             <button type="button" class="btn btn-primary"
-                    @onclick="@(async () => await OnAddLoco())" title="Add New Locomotive">
+                    @onclick="@(async () => await OnAddLoco())" >
                 @Localizer["AddNew"]
             </button>
             <button type="button" class="btn btn-primary" disabled="@_buttonsDisabled"
-                    @onclick="@(async () => await OnEditLoco(_selectedLocomotive!))" aria-label="ReadCV">
+                    @onclick="@(async () => await OnEditLoco(_selectedLocomotive!))">
                 @Localizer["Edit"]
             </button>
             <button type="button" class="btn btn-primary"
                     disabled="@(LocomotiveSettings.State is not LocomotiveState.New and not LocomotiveState.Edit)"
-                    @onclick="@(async () => await OnCancelEditOrNew())" aria-label="ReadCV">
+                    @onclick="@(async () => await OnCancelEditOrNew())">
                 @Localizer["Cancel"]
             </button>
             <button type="button" class="btn btn-primary"
                     disabled="@(LocomotiveSettings.State is not LocomotiveState.New and not LocomotiveState.Edit)"
-                    @onclick="@(async () => await OnSaveLocomotive())"
-                    aria-label="Save locomotive">
+                    @onclick="@(async () => await OnSaveLocomotive())">
                 @Localizer["Save"]@GetChangesIndicator()
             </button>
             <button type="button" class="btn btn-primary" disabled="@_buttonsDisabled"
-                    @onclick="@(async () => await OnDeleteLoco(_selectedLocomotive!))" aria-label="ReadCV">
+                    @onclick="@(async () => await OnDeleteLoco(_selectedLocomotive!))">
                 @Localizer["Delete"]
             </button>
         }

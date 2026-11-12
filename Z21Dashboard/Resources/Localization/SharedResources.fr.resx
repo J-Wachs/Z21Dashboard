@@ -180,6 +180,9 @@
   <data name="FailedToRetrieveSystemStatus" xml:space="preserve">
     <value>Échec de la récupération de l'état du système. Impossible de continuer la lecture des CV en POM</value>
   </data>
+  <data name="LocalDecoderFolderNotConfigured" xml:space="preserve">
+    <value>Le dossier local des décodeurs n'est pas configuré.</value>
+  </data>
   <data name="LocalDecoderFolderNotFound" xml:space="preserve">
     <value>Le dossier local pour les fichiers de décodeur n'existe pas. Le dossier est '{0}'</value>
   </data>

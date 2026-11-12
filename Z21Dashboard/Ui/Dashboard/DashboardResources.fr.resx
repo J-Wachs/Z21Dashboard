@@ -118,19 +118,19 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Close" xml:space="preserve">
-    <value>Close</value>
+    <value>Fermer</value>
   </data>
   <data name="EditDashboardConfig" xml:space="preserve">
-    <value>Edit dashboard configuration</value>
+    <value>Modifier la configuration du tableau de bord</value>
   </data>
   <data name="Config" xml:space="preserve">
-    <value>Dashboard config</value>
+    <value>Configuration du tableau de bord</value>
   </data>
   <data name="ConnectionFailedMessage" xml:space="preserve">
-    <value>It was not possible to connect to the central station with IP address {0}.</value>
+    <value>La connexion à la centrale avec l’adresse IP {0} n’a pas pu être établie.</value>
   </data>
   <data name="ConnectionFailedTitle" xml:space="preserve">
-    <value>Connection failed</value>
+    <value>Échec de la connexion</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>

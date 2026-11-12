@@ -82,12 +82,12 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-bold">@Localizer["LocalDecoderFolder"]</label>
+                    <label class="form-label fw-bold">@Localizer["LocalLocoDecoderFolder"]</label>
                     <div class="input-group">
                         <div class="form-control">
                             @if (_dashboardSettings.LocalLocoDecoderFolder is null)
                             {
-                                <text><span style="color: #aaa;">Ingen folder valgt</span></text>
+                                <text><span style="color: #aaa;">@Localizer["NoFolderSelected"]</span></text>
                             }
                             else
                             {
@@ -103,12 +103,12 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-bold">@Localizer["LocalLocomotiveFolder"]</label>
+                    <label class="form-label fw-bold">@Localizer["LocomotiveFolder"]</label>
                     <div class="input-group">
                         <div class="form-control">
                             @if (_dashboardSettings.LocalLocomotiveFolder is null)
                             {
-                                <text><span style="color: #aaa;">Ingen folder valgt</span></text>
+                                <text><span style="color: #aaa;">@Localizer["NoFolderSelected"]</span></text>
                             }
                             else
                             {

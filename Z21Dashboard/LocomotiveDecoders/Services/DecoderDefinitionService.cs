@@ -4,6 +4,7 @@ using Z21Client.Models;
 using Z21Dashboard.Helpers;
 using Z21Dashboard.LocomotiveDecoders.Interfaces;
 using Z21Dashboard.LocomotiveDecoders.Models;
+using Z21Dashboard.Locomotives.Models;
 using Z21Dashboard.NmraDccStandard.Interfaces;
 using Z21Dashboard.Resources.Localization;
 using Z21Dashboard.Ui;
@@ -633,6 +634,14 @@ internal class DecoderDefinitionService(
     private async Task<Result<IReadOnlyList<DecoderListItemDto>>> LoadLocoDecoderIndexFromLocalFileSystemAsync()
     {
         var _dashboardSettings = await dashboardStateService.GetSettingsAsync();
+
+
+        if (string.IsNullOrEmpty(_dashboardSettings.LocalLocoDecoderFolder))
+        {
+            // "Decoder folder folder not configured"
+            return Result<IReadOnlyList<DecoderListItemDto>>.Failure(SharedResources.LocalDecoderFolderNotConfigured);
+        }
+
         if (Path.Exists(_dashboardSettings.LocalLocoDecoderFolder) is false)
         {
             var errorMessage = string.Format(SharedResources.LocalDecoderFolderNotFound, _dashboardSettings.LocalLocoDecoderFolder);

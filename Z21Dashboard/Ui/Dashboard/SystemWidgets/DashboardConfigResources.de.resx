@@ -159,10 +159,13 @@
   <data name="LocalLocoDecoderFolder" xml:space="preserve">
     <value>Lokaler Ordner für Lokdekoder</value>
   </data>
-  <data name="LocalLocomotiveFolder" xml:space="preserve">
-    <value>Lokaler Ordner für Lokomotiven</value>
+  <data name="LocomotiveFolder" xml:space="preserve">
+    <value>Ordner für Lokomotiven</value>
   </data>
   <data name="PathsCannotBeEqual" xml:space="preserve">
     <value>Die Dekoder- und Lokomotivenordner dürfen nicht identisch sein</value>
+  </data>
+  <data name="NoFolderSelected" xml:space="preserve">
+    <value>Kein Ordner ausgewählt.</value>
   </data>
 </root>
