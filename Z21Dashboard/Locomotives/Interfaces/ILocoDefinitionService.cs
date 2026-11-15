@@ -32,6 +32,13 @@ public interface ILocoDefinitionService
     Task<Result<LocomotiveListItemDto?>> GetLocomotiveByAddressAsync(ushort address);
 
     /// <summary>
+    /// Retrieves locomotives matching the specified address.
+    /// </summary>
+    /// <param name="address">The locomotive address to search for.</param>
+    /// <returns>A result containing the matching locomotive list, or null if no list is available.</returns>
+    Task<Result<IReadOnlyList<LocomotiveListItemDto>?>> GetLocomotiveByAddressListAsync(ushort address);
+
+    /// <summary>
     /// Gets a list of locomotive files from the folder defined 
     /// in the settings.
     /// </summary>

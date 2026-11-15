@@ -124,8 +124,7 @@
                   KeySelector="f => f.FileName"
                   DisplaySelector="f => f.Name"
                   SearchPlaceholder="@Localizer["SearchInfo"]"
-                  SearchSelectors="@(new Func<DecoderListItemDto,string>[] { c => $"{c.ManufacturerId} - {c.Manufacturer}", c => c.Name})">
-        </ItemList>
+                  SearchSelectors="@(new Func<DecoderListItemDto,string>[] { c => $"{c.ManufacturerId} - {c.Manufacturer}", c => c.Name})" />
     </div>
 </div>
 

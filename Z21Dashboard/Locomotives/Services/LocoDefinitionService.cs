@@ -146,6 +146,21 @@ internal class LocoDefinitionService(
         return locomotive is null ? Result<LocomotiveListItemDto?>.Failure("-") : Result<LocomotiveListItemDto?>.Success(locomotive!);
     }
 
+    public async Task<Result<IReadOnlyList<LocomotiveListItemDto>?>> GetLocomotiveByAddressListAsync(ushort address)
+    {
+        var resultGetLocomotivesAsync = await GetLocomotivesAsync();
+        if (resultGetLocomotivesAsync.IsFailure)
+        {
+            return Result<IReadOnlyList<LocomotiveListItemDto>?>.Failure(resultGetLocomotivesAsync.Messages);
+        }
+
+        // Here there is not need for a real message, so a dash will do.
+        IReadOnlyList<LocomotiveListItemDto> locomotives = resultGetLocomotivesAsync.Data!
+            .Where(rec => rec.Address == address)
+            .ToList();
+        return Results.Success<IReadOnlyList<LocomotiveListItemDto>?>(locomotives);
+    }
+
     /// <inheritdoc />
     public async Task<Result<IReadOnlyList<LocomotiveListItemDto>?>> GetLocomotivesAsync()
     {

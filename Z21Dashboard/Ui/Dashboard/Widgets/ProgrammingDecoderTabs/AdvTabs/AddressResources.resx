@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AddressWarning" xml:space="preserve">
+    <value>The address in the field "Locomotive address" is already used by the following locomotives:</value>
+  </data>
   <data name="CVRead" xml:space="preserve">
     <value>Locomotive address read from decoder</value>
   </data>

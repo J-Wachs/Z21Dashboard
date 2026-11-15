@@ -7,14 +7,14 @@ namespace Z21Dashboard.Locomotives.Models;
 /// </summary>
 public class LocomotiveSettings
 {
-    public string? LocomotiveFile { get; set; }
+    public string? LocomotiveFilePath { get; set; }
     public LocomotiveState State { get; set; } = LocomotiveState.Idle;
     public required LocomotiveMeta LocomotiveMeta { get; set; }
     public required DecoderSettings DecoderSettings { get; set; }
 
     public void Clear()
     {
-        LocomotiveFile = null;
+        LocomotiveFilePath = null;
         LocomotiveMeta.Clear();
         DecoderSettings.Clear();
         State = LocomotiveState.Idle;
@@ -25,9 +25,9 @@ public class LocomotiveSettings
         return DecoderSettings.IsChanged() || LocomotiveMeta.IsChanged;
     }
 
-    public void SetLocomotive(string locomotiveFile)
+    public void SetLocomotive(string locomotiveFilePath)
     {
-        LocomotiveFile = locomotiveFile;
+        LocomotiveFilePath = locomotiveFilePath;
     }
 
     public void ClearChanged()

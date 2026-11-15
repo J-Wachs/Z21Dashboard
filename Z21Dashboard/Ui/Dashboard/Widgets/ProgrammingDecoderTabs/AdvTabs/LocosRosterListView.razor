@@ -192,9 +192,9 @@
             if (LocomotiveSettings.State is LocomotiveState.Edit)
             {
                 _selectedLocomotive = new(
-                    LocomotiveSettings.LocomotiveFile!,
+                    LocomotiveSettings.LocomotiveFilePath!,
                     LocomotiveSettings.DecoderSettings.GetLocoAddress() ?? 0,
-                    Path.GetFileName(LocomotiveSettings.LocomotiveFile!),
+                    Path.GetFileName(LocomotiveSettings.LocomotiveFilePath!),
                     LocomotiveSettings.LocomotiveMeta.Name,
                     LocomotiveSettings.LocomotiveMeta.ShortName,
                     LocomotiveSettings.LocomotiveMeta.Manufacturer,
@@ -532,7 +532,7 @@
                 var result = await LocoDefinitionService.DeleteLocomotiveFileAsync(locomotive.FilePath);
                 if (result.IsSuccess)
                 {
-                    if (locomotive.FilePath == LocomotiveSettings.LocomotiveFile)
+                    if (locomotive.FilePath == LocomotiveSettings.LocomotiveFilePath)
                     {
                         ClearDataAndTabs();
                     }
@@ -736,14 +736,14 @@
         {
             await BlankMessagesAsync();
 
-            if (string.IsNullOrEmpty(LocomotiveSettings.LocomotiveFile))
+            if (string.IsNullOrEmpty(LocomotiveSettings.LocomotiveFilePath))
             {
                 ErrorMessages.Add(Localizer["BlankName"]);
                 await ErrorMessagesChanged.InvokeAsync(ErrorMessages);
                 return;
             }
 
-            string locoFileName = LocomotiveSettings.LocomotiveFile;
+            string locoFileName = LocomotiveSettings.LocomotiveFilePath;
             var result = await LocoDefinitionService.SaveValuesToLocomotiveDefinitionFileAsync(locoFileName, LocomotiveSettings);
             if (!result.IsSuccess)
             {
@@ -808,12 +808,12 @@
     /// <returns></returns>
     private string GetLocomotiveFilename()
     {
-        if (string.IsNullOrEmpty(LocomotiveSettings.LocomotiveFile))
+        if (string.IsNullOrEmpty(LocomotiveSettings.LocomotiveFilePath))
         {
             return Localizer["NewLocomotiveFile"];
         }
 
-        return Path.GetFileName(LocomotiveSettings.LocomotiveFile);
+        return Path.GetFileName(LocomotiveSettings.LocomotiveFilePath);
     }
 
     /// <summary>
@@ -859,7 +859,7 @@
                 return;
             }
         }
-        LocomotiveSettings.LocomotiveFile = fullFilename;
+        LocomotiveSettings.LocomotiveFilePath = fullFilename;
         await SaveLocomotiveDefinition();
     }
 

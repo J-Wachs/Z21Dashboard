@@ -9,14 +9,17 @@
 @using Microsoft.Extensions.Logging
 @using Z21Client
 @using Z21Client.Models
-@using Z21Dashboard.Ui.Dashboard.Components
-@using Z21Dashboard.Ui.Interfaces
 @using Z21Dashboard.LocomotiveDecoders.Interfaces
 @using Z21Dashboard.LocomotiveDecoders.Models
+@using Z21Dashboard.Locomotives.Interfaces
+@using Z21Dashboard.Locomotives.Models
 @using Z21Dashboard.NmraDccStandard
 @using Z21Dashboard.Ui.Components
+@using Z21Dashboard.Ui.Dashboard.Components
+@using Z21Dashboard.Ui.Interfaces
 @using Z21Dashboard.Ui.Models
 @inject IDecoderProgHelperService DecoderProgHelperService
+@inject ILocoDefinitionService LocoDefinitionService
 @inject ILogger<Address> Logger
 @inject ISessionStorage SessionStorage
 @inject IStringLocalizer<AddressResources> Localizer
@@ -37,6 +40,14 @@
                 @Localizer["DontShowAgain"]
             </label>
         </div>
+    </div>
+}
+
+@if (_addressWarning)
+{
+    <div class="alert alert-warning py-2 mb-3">
+        <div>@Localizer["AddressWarning"]</div>
+        <div>@_addressLocoName</div>
     </div>
 }
 
@@ -70,10 +81,10 @@
 @if (_showProgDialog)
 {
     <DraggableModal IsOpen="_showProgDialog"
-    Title="@Localizer[_progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
-    Size="DraggableModal.ModalSize.Default"
-    OnClose="() => ValidateClose()"
-    Backdrop="_backdropScope">
+                    Title="@Localizer[_progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
+                    Size="DraggableModal.ModalSize.Default"
+                    OnClose="() => ValidateClose()"
+                    Backdrop="_backdropScope">
         <Content>
             <div class="row">
                 <div class="col-3">
@@ -81,11 +92,11 @@
                 <div class="col-6">
                     <div class="progress border border-secondary" style="height: 30px;">
                         <div class="progress-bar bg-primary"
-                        role="progressbar"
-                        style="width: 0%"
-                        aria-valuenow="@_currentProgress"
-                        aria-valuemin="0"
-                        aria-valuemax="@_maxProgress">
+                             role="progressbar"
+                             style="width: 0%"
+                             aria-valuenow="@_currentProgress"
+                             aria-valuemin="0"
+                             aria-valuemax="@_maxProgress">
                         </div>
                     </div>
                 </div>
@@ -124,7 +135,13 @@
     public required ProgrammingTargetAddr ProgTargetAddr { get; set; }
 
     [CascadingParameter]
+    public LocomotiveSettings? LocomotiveSettings { get; set; }
+
+    [CascadingParameter]
     public required DecoderSettings DecoderSettings { get; set; }
+
+    [CascadingParameter(Name = "DecoderRequestParent")]
+    public DecoderRequestParent DecoderRequestParent { get; set; }
 
     [Parameter, EditorRequired]
     public required List<string> ErrorMessages { get; set; }
@@ -161,6 +178,8 @@
     private int _currentProgress;
     private int _maxProgress;
     private string _actionText = string.Empty;
+    private bool _addressWarning;
+    private string _addressLocoName = string.Empty;
 
     protected async override Task OnInitializedAsync()
     {
@@ -170,6 +189,7 @@
 
         var value = SessionStorage.GetBool("Address-z21WarningHide", false);
         _hideZ21Warning = value is true;
+        _addressWarning = await IsAddressAlreadyInUse();
 
         ProgTargetAddr.LocoAddress = GetAddressInDecoderSettings();
         _locoAddressButtonsDisabled = ShouldButtonsBeDisabled();
@@ -182,6 +202,7 @@
     /// <returns></returns>
     private async Task OnInputLocoAddress(ChangeEventArgs e)
     {
+        _addressWarning = false;
         short.TryParse(e.Value?.ToString(), out short value);
 
         if (value is 0 || value > Limits.HighestLongAddress)
@@ -196,6 +217,7 @@
         {
             _lastValidValue = value;
             ProgTargetAddr.LocoAddress = value;
+            _addressWarning = await IsAddressAlreadyInUse();
         }
 
         // In order to get the address field updated (next to the POM selection)
@@ -386,6 +408,31 @@
             return;
         }
         _showProgDialog = false;
+    }
+
+    /// <summary>
+    /// Determines whether the address is already in use by another locomotive.
+    /// </summary>
+    /// <returns></returns>
+    private async Task<bool> IsAddressAlreadyInUse()
+    {
+        if (DecoderRequestParent is DecoderRequestParent.Locomotive &&
+            ProgTargetAddr.LocoAddress is not null &&
+            LocomotiveSettings is not null)
+        {
+            var resultGetLocomotiveByAddress = await LocoDefinitionService.GetLocomotiveByAddressListAsync((ushort)ProgTargetAddr.LocoAddress);
+            if (resultGetLocomotiveByAddress.IsSuccess)
+            {
+                var listOfLocomotives = resultGetLocomotiveByAddress.Data!.Where(rec => rec.FilePath != LocomotiveSettings.LocomotiveFilePath);
+                if (listOfLocomotives.Any())
+                {
+                    _addressLocoName = string.Join($"{System.Globalization.CultureInfo.CurrentCulture.TextInfo.ListSeparator} ", listOfLocomotives
+                        .Select(loco => "\"" + loco.Name + "\""));
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /// <summary>
