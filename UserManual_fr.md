@@ -647,20 +647,17 @@ plus d’informations.
 # Le widget de programmation des décodeurs CV
 
 Ce chapitre explique comment utiliser ce widget pour programmer un
-décodeur.
-
-La programmation des CV est destinée aux décodeurs DCC et multiprotocoles.
-
+décodeur. La programmation des CV est destinée aux décodeurs DCC et multiprotocoles.
 En règle générale, les décodeurs Märklin Motorola ne peuvent pas être
-programmés avec des adresses/valeurs CV.
+programmés avec des adresses/valeurs CV. Ils doivent généralement être programmés en
+réglant des commutateurs ou des potentiomètres directement sur la carte électronique
+du décodeur. Certains décodeurs peuvent être programmés avec une commande Märklin 6021.
+Pour un décodeur particulier, consultez son manuel pour connaître la procédure.
 
-Ils doivent généralement être programmés en réglant des commutateurs ou
-des potentiomètres directement sur la carte électronique du décodeur.
-
-Certains décodeurs peuvent être programmés avec une commande Märklin 6021.
-
-Pour un décodeur particulier, consultez son manuel pour connaître la
-procédure.
+Veuillez noter que ce widget prend uniquement en charge les CV non indexés.
+Les CV indexés sont des CV pour lesquels il est nécessaire de définir
+une adresse d'index dans les CV 31 et 32, respectivement, avant
+de pouvoir lire ou écrire dans le CV concerné.
 
 <a id="toc-34"></a>
 ## Introduction à la programmation des CV
@@ -1259,50 +1256,41 @@ La version 2 possède jusqu’à cinq touches de fonction.
 Si vous sélectionnez l’un des décodeurs MM, un onglet supplémentaire nommé
 « Märklin Motorola » apparaît.
 
-Vous pouvez y saisir l’adresse du décodeur.
+Si vous avez sélectionné l'un des décodeurs Märklin Motorola, seul un onglet
+supplémentaire intitulé « Märklin Motorola » sera affiché. Vous pourrez y indiquer
+l'adresse de la locomotive. Il n'est pas possible de modifier l'adresse dans ce
+widget.
 
-Cette adresse sert à identifier la locomotive, notamment dans les quatre
-widgets « Locomotive Control ».
+### L'onglet « Adresse » dans « Locomotives » et « Décodeurs de locomotives »
 
-### Onglet « Address » dans « Locomotives » et « Locomotive Decoders »
+L'un des paramètres importants que vous pouvez modifier sur votre locomotive
+ou votre décodeur est son adresse. Dans le protocole Z21, sur lequel repose
+Z21Dashboard, l'adresse est limitée à une valeur comprise entre 1 et 9999.
+Comme la modification de l'adresse peut nécessiter de changer jusqu'à quatre
+adresses CV simultanément, le widget est conçu de manière à ce que cette
+opération doive être effectuée sur la voie de programmation. Vérifiez si
+votre centrale de commande Z21 (ou votre système compatible) dispose d'une
+voie de programmation séparée. Si ce n'est pas le cas, vous devez retirer
+toutes les autres locomotives de la voie. Dans le cas contraire, toutes les
+locomotives recevront la nouvelle adresse.
 
-Il est important de pouvoir modifier l’adresse de votre locomotive ou de
-votre décodeur.
-
-Dans le protocole Z21 utilisé par Z21Dashboard, l’adresse est limitée à
-une valeur comprise entre 1 et 9999.
-
-Comme la modification d’une adresse peut nécessiter la modification de
-jusqu’à quatre adresses CV simultanément, le widget impose que cette
-opération soit effectuée sur la voie de programmation.
-
-Vérifiez si votre centrale Z21, ou votre système compatible, possède une
-voie de programmation distincte.
-
-Si ce n’est pas le cas, vous devez retirer toutes les autres locomotives
-de la voie.
-
-Sinon, toutes les locomotives recevront la nouvelle adresse.
-
-Notez également que pour attribuer une adresse comprise entre 100 et 127,
-la configuration de la centrale Z21 doit autoriser les adresses courtes
-de 1 à 127.
-
-Vous pouvez vérifier ce réglage dans le « Maintenance Tool » de Roco,
-dans l’onglet « Settings », sous « Short DCC loco-address ».
-
-Z21Dashboard programme les adresses à partir de 128 comme des adresses
+Vous devez également savoir que, si vous souhaitez attribuer une adresse
+comprise entre 100 et 127, la configuration de la centrale Z21 doit être
+réglée de manière à ce que les adresses courtes soient comprises entre 1 et
+127. Vous pouvez vérifier ce paramètre dans le « Maintenance Tool » de Roco,
+dans l'onglet « Settings », sous le paramètre « Short DCC loco-address ».
+Z21Dashboard programmera les adresses à partir de 128 comme des adresses
 longues.
 
-Comme pour l’onglet « Locomotives », les onglets changent selon le décodeur
-avec lequel vous choisissez de travailler.
+Comme pour l'onglet « Locomotives », les onglets affichés varient en fonction
+du décodeur avec lequel vous choisissez de travailler.
 
-Même si vous pouvez modifier l’adresse pour toute valeur comprise entre
-1 et 9999, les possibilités du décodeur déterminent en dernier ressort
-quelles adresses peuvent réellement lui être attribuées.
+Même si vous pouvez modifier l'adresse pour lui attribuer n'importe quelle
+valeur comprise entre 1 et 9999, ce sont finalement les capacités de votre
+décodeur qui déterminent les adresses qu'il est possible de lui attribuer.
 
-Notez que les décodeurs Märklin Motorola ne peuvent pas être programmés
-avec des adresses et valeurs CV.
+Notez que les décodeurs Märklin Motorola ne peuvent pas être programmés à
+l'aide d'adresses et de valeurs CV.
 
 <a id="toc-16"></a>
 # Problèmes connus

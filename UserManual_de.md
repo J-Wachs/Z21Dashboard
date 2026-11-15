@@ -477,6 +477,10 @@ Schaltern oder das Einstellen von Trimmern auf der Decoderplatine programmiert w
 eines Märklin-6021-Fahrreglers programmiert werden. Für den jeweiligen Decoder musst du die Anleitung bezüglich der
 entsprechenden Vorgehensweise lesen.
 
+Bitte beachten Sie, dass dieses Widget ausschließlich nicht indizierte
+CVs unterstützt. Indizierte CVs sind CVs, bei denen es erforderlich ist,
+die Indexadresse in CV 31 bzw. CV 32 einzustellen.
+
 ## Einführung in die CV-Programmierung
 
 Dieses Kapitel richtet sich an dich, wenn du noch nicht über große Erfahrung mit CV-Programmierung verfügst.
@@ -843,11 +847,38 @@ Version 1 und Version 2. Es gibt technische Unterschiede zwischen den beiden Ver
 auffälligste Unterschied besteht jedoch darin, dass Version 1 nur eine Funktionstaste besitzt, nämlich F0, die für
 die Beleuchtung verwendet wird. Version 2 verfügt über bis zu 5 Funktionstasten.
 
-den konkreten Typ des MM-Decoders.
+Wenn Sie einen der MM-Decoder ausgewählt haben, wird nur ein zusätzlicher Reiter mit der Bezeichnung „Märklin
+Motorola“ angezeigt, in dem Sie die Adresse der Lokomotive angeben können. Es ist nicht möglich, die Adresse in
+diesem Widget zu ändern.
 
-Wenn Sie einen der MM-Decoder ausgewählt haben, wird eine zusätzliche Registerkarte mit dem Namen „Märklin Motorola“
-angezeigt. Hier können Sie die Adresse des Decoders eingeben. Die Adresse wird verwendet, um die Lokomotive
-beispielsweise in den vier Widgets „Lokomotivsteuerung“ zu identifizieren.
+### Der Reiter „Adresse“ unter „Lokomotiven“ und „Lokdecoder“
+
+Eine wichtige Einstellung, die Sie an Ihrer Lokomotive oder Ihrem Decoder
+ändern können, ist die Adresse. Im Z21-Protokoll, auf dem Z21Dashboard
+basiert, ist die Adresse auf einen Wert zwischen 1 und 9999 begrenzt.
+Da eine Änderung der Adresse das gleichzeitige Ändern von bis zu vier
+CV-Adressen erfordern kann, ist das Widget so konzipiert, dass die
+Adressänderung auf dem Programmiergleis vorgenommen werden muss. Achten Sie
+darauf, ob Ihre Z21-Zentrale (oder ein kompatibles System) über ein separates
+Programmiergleis verfügt. Falls nicht, müssen Sie alle anderen Lokomotiven
+vom Gleis entfernen. Andernfalls erhalten alle Lokomotiven die neue Adresse.
+
+Beachten Sie außerdem, dass die Konfiguration der Z21-Zentrale so
+eingestellt sein muss, dass kurze Adressen von 1 bis 127 reichen, wenn Sie
+eine Adresse zwischen 100 und 127 vergeben möchten. Diese Einstellung
+finden Sie in Rocos „Maintenance Tool“ auf der Registerkarte „Settings“
+unter „Short DCC loco-address“. Z21Dashboard programmiert Adressen ab 128
+als lange Adressen.
+
+Wie beim Reiter „Lokomotiven“ ändern sich auch hier die angezeigten Reiter,
+je nachdem, mit welchem Decoder Sie arbeiten möchten.
+
+Auch wenn Sie die Adresse auf einen beliebigen Wert zwischen 1 und 9999
+ändern können, bestimmen letztendlich die Fähigkeiten Ihres Decoders,
+welche Adressen ihm tatsächlich zugewiesen werden können.
+
+Beachten Sie, dass Märklin-Motorola-Decoder nicht mithilfe von CV-Adressen
+und -Werten programmiert werden können.
 
 ### Die Registerkarte „Adresse“ in „Lokomotiven“ und „Lokdecoder“
 

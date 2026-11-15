@@ -4,9 +4,11 @@
 
 # Z21Dashboard applikation til Windows
 
+<a href="https://github.com/J-Wachs/Z21Dashboard/releases/latest" />Hent den seneste version af Z21Dashboard her</a>
+
 <img src="./Z21Dashboard_da.png" alt="Screen shot" style="max-width: 400px;">
 
-En .NET MAUI Blazor Hybrid-applikation til Windows. Den fungerer som et funktionsrigt, brugerkonfigurerbart
+En applikation til Windows. Den fungerer som et funktionsrigt, brugerkonfigurerbart
 dashboard til styring og overvågning af en Roco/Fleischmann Z21-modeljernbane-centralstation. Denne
 applikation bruger mit `Z21Client`-biblioteket til at kommunikere med hardwaren.
 
@@ -39,6 +41,10 @@ For udviklere:
   (f.eks. widgets, services osv.)
 * Bemærk: Der er i øjeblikket en fejl i MAUI, som forhindrer projektet i at blive tilføjet til et
   testprojekt ved hjælp af xUnit. Derfor er der ingen unit tests inkluderet i denne release
+
+Tekniske ænderinger:
+
+* Opdateret Z21Client til version af 30-10-2026.
 
 Fejlrettelser:
 
@@ -200,9 +206,11 @@ Opret venligst en "issue" i "repository'et".
 
 # Z21Dashboard application for Windows
 
+<a href="https://github.com/J-Wachs/Z21Dashboard/releases/latest" />Get the latest version of Z21Dashboard here</a>
+
 <img src="./Z21Dashboard_en.png" alt="Screen shot" style="max-width: 400px;">
 
-A .NET MAUI Blazor Hybrid application for Windows. It functions as a feature-rich,
+An application for Windows. It functions as a feature-rich,
 user-configurable dashboard for controlling and monitoring a Roco/Fleischmann
 Z21 model railway central station. This application uses my `Z21Client` library
 to communicate with the hardware.
@@ -220,6 +228,7 @@ Z21Dashboard (and Z21Client) was developed using the "AI Pair Programming" metho
 Version 1.3:
 
 For users:
+
 * Added German and French localization
 * Caption on buttons on the log widget is now localized (was in English)
 * New widget "Programming locomotive decoders" that allows to create a
@@ -230,6 +239,7 @@ For users:
   programming
 
 For developers:
+
 * Added method GetStatusAsync() to send command LAN_GET_STATUS to the Z21 and
   return the response as a StatusResponse object in a event
 * Restructured the code in the Z21Dasboard project to separate the code into
@@ -237,7 +247,12 @@ For developers:
 * Info: There is currectly a bug in MAUI that prevent the add the project to a
   testproject using xUnit. Hence no unit tests are included in this release
 
+Technical changes:
+
+* Updated Z21Client to the version dated 30-10-2026.
+
 Bug fixes:
+
 * Receive RailCom data event was not setup correct for firmware versions less than
   1.29
 * After initial connect to the Z21, subsequent connects resulted in Locomotive
@@ -423,9 +438,11 @@ Please create an "issue" in the repository.
 
 # Z21Dashboard-Anwendung für Windows
 
+<a href="https://github.com/J-Wachs/Z21Dashboard/releases/latest" />Laden Sie hier die neueste Version von Z21Dashboard herunter</a>
+
 <img src="./Z21Dashboard_de.png" alt="Bildschirmfoto" style="max-width: 400px;">
 
-Eine .NET MAUI Blazor Hybrid-Anwendung für Windows. Sie dient als
+Eine Anwendung für Windows. Sie dient als
 funktionsreiches, vom Benutzer konfigurierbares Dashboard zur Steuerung und
 Überwachung einer Roco/Fleischmann Z21-Modellbahnzentrale. Diese Anwendung
 verwendet meine `Z21Client`-Bibliothek zur Kommunikation mit der Hardware.
@@ -467,6 +484,10 @@ Für Entwickler:
 * Hinweis: In MAUI gibt es derzeit einen Fehler, der verhindert, dass das
   Projekt mithilfe von xUnit zu einem Testprojekt hinzugefügt werden kann.
   Daher enthält diese Version keine Unit-Tests.
+
+Technische Änderungen:
+
+* Z21Client auf die Version vom 30.10.2026 aktualisiert.
 
 Fehlerbehebungen:
 
@@ -682,9 +703,11 @@ Bitte erstellen Sie ein „Issue“ im Repository.
 
 # Application Z21Dashboard pour Windows
 
+<a href="https://github.com/J-Wachs/Z21Dashboard/releases/latest" />Téléchargez la dernière version de Z21Dashboard ici</a>
+
 <img src="./Z21Dashboard_fr.png" alt="Capture d’écran" style="max-width: 400px;">
 
-Une application .NET MAUI Blazor Hybrid pour Windows. Elle fonctionne comme un
+Une application pour Windows. Elle fonctionne comme un
 tableau de bord riche en fonctionnalités et configurable par l'utilisateur,
 pour contrôler et surveiller une centrale ferroviaire miniature
 Roco/Fleischmann Z21. Cette application utilise ma bibliothèque `Z21Client`
@@ -726,6 +749,10 @@ Pour les développeurs :
 * Information : il existe actuellement un problème dans MAUI qui empêche
   d'ajouter le projet à un projet de test utilisant xUnit. Par conséquent,
   aucun test unitaire n'est inclus dans cette version.
+
+Modifications techniques :
+
+* Mise à jour de Z21Client vers la version du 30-10-2026.
 
 Corrections de bugs :
 

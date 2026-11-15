@@ -414,6 +414,10 @@ sætte switche eller justere trimmere på selve dekoderprintet. Nogle dekodere k
 ved hjælp af en Märklin 6021 kørekontrol. For den konkrete dekoder må du læse manualen for 
 instruktioner.
 
+Bemærk, at denne widget udelukkende understøtter ikke-indekserede CV'er.
+Indekserede CV'er er CV'er, hvor det er nødvendigt at angive en
+indeksadresse i henholdsvis CV 31 og CV 32 før der læses og skrives til den specifikke CV.
+
 ## Introduktion til CV-programmering
 Dette kapitel er for dig, der ikke har (den store) erfaring med CV programmering
 
@@ -745,10 +749,38 @@ dekodere, en version 1 og en version 2. Der er tekniske forskelle på de to vers
 men den mest synlige er, at version 1 kun har én funktionstast, nemlig F0, som bruges til lys.
 Version 2 har op til i alt 5 funktionstaster.
 
-den konkrete type MM-dekoder.
+Har du valgt en af Märklin Motorola-dekoderne, vil der kun blive vist et ekstra faneblad kaldet
+"Märklin Motorola", hvor du kan angive lokomotivets adresse. Det er ikke muligt at ændre adressen
+i denne widget.
 
-Har du valgt en af MM-dekoderne, vil der kun blive vist et ekstra faneblad kalde
+### Fanebladet "Adresse" under "Lokomotiver" og "Lokomotivdekodere"
 
+En vigtig indstilling, som du kan ændre på dit lokomotiv eller din dekoder,
+er adressen. I Z21-protokollen, som Z21Dashboard er baseret på, er adressen
+begrænset til en værdi mellem 1 og 9999. Da en ændring af adressen kan
+indebære, at op til fire CV-adresser skal ændres på én gang, er widgetten
+designet således, at adresseændringer skal foretages på programmeringssporet.
+Vær opmærksom på, om din Z21-central (eller et kompatibelt system) har et
+separat programmeringsspor. Hvis ikke, skal du fjerne alle andre lokomotiver
+fra sporet. Hvis du ikke gør det, vil alle lokomotiver få tildelt den nye
+adresse.
+
+Du skal også være opmærksom på, at hvis du vil tildele en adresse mellem
+100 og 127, kræver det, at Z21-centralens konfiguration er indstillet til,
+at korte adresser går fra 1 til 127. Du kan se denne indstilling i Rocos
+"Maintenance Tool" under fanebladet "Settings" ved indstillingen
+"Short DCC loco-address". Z21Dashboard vil programmere adresser fra og med
+128 som lange adresser.
+
+Ligesom under fanebladet "Lokomotiver" vil fanebladene ændre sig afhængigt
+af, hvilken dekoder du vælger at arbejde med.
+
+Selvom du kan ændre adressen til en hvilken som helst værdi mellem 1 og 9999,
+er det i sidste ende dekoderens egenskaber, der afgør, hvilke adresser det
+er muligt at tildele den.
+
+Bemærk, at Märklin Motorola-dekodere ikke kan programmeres ved hjælp af
+CV-adresser og -værdier.
 
 # Kendte problemer
 

@@ -197,7 +197,7 @@
             var result = await DecoderProgHelperService.ReadCVValuesAsync(
                 ProgTargetAddr.ProgTarget,
                 (ushort?)ProgTargetAddr.LocoAddress,
-                new Queue<ushort>([cv]),
+                new Queue<ushort>((ushort[])[cv]),
                 cv == lastCV); // When reading the last CV, turn on the track power after read.
 
             if (result.IsSuccess is false)
@@ -480,7 +480,7 @@
                 }
             }
 
-            var queue = new Queue<CVValue>([new CVValue(cv, DecoderSettings.CvValues[cv].GetWholeValue() ?? 0)]);
+            var queue = new Queue<CVValue>((CVValue[])[new CVValue(cv, DecoderSettings.CvValues[cv].GetWholeValue() ?? 0)]);
 
             var result = await DecoderProgHelperService.WriteCVValuesAsync(
                 ProgTargetAddr.ProgTarget,

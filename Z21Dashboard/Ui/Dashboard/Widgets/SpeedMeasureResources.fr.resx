@@ -127,25 +127,25 @@
     <value>cm/s</value>
   </data>
   <data name="Distance1To2" xml:space="preserve">
-    <value>Distance du d&#233;but du capteur 1 au d&#233;but du capteur 2, mesur&#233;e en</value>
+    <value>Distance du début du capteur 1 au début du capteur 2, mesurée en</value>
   </data>
   <data name="Distance2To1" xml:space="preserve">
-    <value>Distance du d&#233;but du capteur 2 au d&#233;but du capteur 1, mesur&#233;e en</value>
+    <value>Distance du début du capteur 2 au début du capteur 1, mesurée en</value>
   </data>
   <data name="EditSettingsForSpeedMeasure" xml:space="preserve">
-    <value>Modifier les param&#232;tres de mesure de vitesse</value>
+    <value>Modifier les paramètres de mesure de vitesse</value>
   </data>
   <data name="ErrorDuplicateSensors" xml:space="preserve">
-    <value>Vous avez s&#233;lectionn&#233; le m&#234;me capteur comme Capteur 1 et Capteur 2. Ce n'est pas autoris&#233;.</value>
+    <value>Vous avez sélectionné le même capteur comme Capteur 1 et Capteur 2. Ce n'est pas autorisé.</value>
   </data>
   <data name="ErrorMinDistance" xml:space="preserve">
-    <value>La distance minimale d'un bloc ou entre deux rails de contact doit &#234;tre d'au moins 10 cm / 4 pouces.</value>
+    <value>La distance minimale d'un bloc ou entre deux rails de contact doit être d'au moins 10 cm / 4 pouces.</value>
   </data>
   <data name="inch" xml:space="preserve">
     <value>pouce</value>
   </data>
   <data name="ins" xml:space="preserve">
-    <value>in/s</value>
+    <value>pouce/s</value>
   </data>
   <data name="kmh" xml:space="preserve">
     <value>km/h</value>
@@ -163,13 +163,13 @@
     <value>port</value>
   </data>
   <data name="ReadGuideText" xml:space="preserve">
-    <value>Pour configurer les capteurs n&#233;cessaires &#224; la mesure de vitesse, veuillez lire la section sur ce widget dans le manuel utilisateur.</value>
+    <value>Pour configurer les capteurs nécessaires à la mesure de vitesse, veuillez lire la section sur ce widget dans le manuel utilisateur.</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Enregistrer</value>
   </data>
   <data name="Scale" xml:space="preserve">
-    <value>&#201;chelle</value>
+    <value>Échelle</value>
   </data>
   <data name="seconds" xml:space="preserve">
     <value>secondes</value>
@@ -181,7 +181,7 @@
     <value>Capteur 2</value>
   </data>
   <data name="TimeoutError" xml:space="preserve">
-    <value>Aucun signal re&#231;u du capteur devant arr&#234;ter la mesure de vitesse</value>
+    <value>Aucun signal reçu du capteur devant arrêter la mesure de vitesse</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Mesure de vitesse</value>

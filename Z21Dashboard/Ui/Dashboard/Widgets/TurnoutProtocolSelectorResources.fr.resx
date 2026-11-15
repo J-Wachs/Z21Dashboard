@@ -127,7 +127,7 @@
     <value>Vérification de l'état de verrouillage Z21...</value>
   </data>
   <data name="SelectProtocol" xml:space="preserve">
-    <value>Sélectionner le protocole</value>
+    <value>Choisir le protocole</value>
   </data>
   <data name="SetProtocol" xml:space="preserve">
     <value>Définir le protocole</value>

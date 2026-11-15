@@ -24,7 +24,7 @@ internal class LocoDefinitionService(
     ) : ILocoDefinitionService
 {
 
-    private List<LocomotiveListItemDto> _locomotivesList = [];
+    private readonly List<LocomotiveListItemDto> _locomotivesList = [];
     private DateTime? _locomotivesLastRead;
 
     private readonly JsonSerializerOptions _jsonOptions = new()
@@ -206,7 +206,7 @@ internal class LocoDefinitionService(
 
             }
 
-            return Result<IReadOnlyList<LocomotiveListItemDto>?>.Success([.. _locomotivesList]);
+            return Result<IReadOnlyList<LocomotiveListItemDto>?>.Success((LocomotiveListItemDto[])[.. _locomotivesList]);
         }
         catch (Exception ex)
         {

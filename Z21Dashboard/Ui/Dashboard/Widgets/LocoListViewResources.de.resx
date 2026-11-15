@@ -118,22 +118,22 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Address" xml:space="preserve">
-    <value> Adresse</value>
+    <value>Adresse</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Abbrechen</value>
   </data>
   <data name="Close" xml:space="preserve">
-    <value>Schlie&#223;en</value>
+    <value>Schließen</value>
   </data>
   <data name="Confirm" xml:space="preserve">
-    <value>Best&#228;tigen</value>
+    <value>Bestätigen</value>
   </data>
   <data name="ConfirmDeleteText" xml:space="preserve">
-    <value>Best&#228;tigen Sie, dass Sie diese Lokomotive l&#246;schen m&#246;chten</value>
+    <value>Bestätigen Sie, dass Sie diese Lokomotive löschen möchten</value>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>L&#246;schen</value>
+    <value>Löschen</value>
   </data>
   <data name="DirectionInfoText" xml:space="preserve">
     <value>Richtung</value>
@@ -145,10 +145,10 @@
     <value>Lokomotiveinstellungen</value>
   </data>
   <data name="EditSettingsForLoco" xml:space="preserve">
-    <value>Einstellungen f&#252;r Lokadresse bearbeiten</value>
+    <value>Einstellungen für Lokadresse bearbeiten</value>
   </data>
   <data name="Forward" xml:space="preserve">
-    <value>Vorw&#228;rts</value>
+    <value>Vorwärts</value>
   </data>
   <data name="Functions" xml:space="preserve">
     <value>Funktionen</value>
@@ -160,7 +160,7 @@
     <value>Intervall (Stunden)</value>
   </data>
   <data name="LastChanged" xml:space="preserve">
-    <value>Zuletzt ge&#228;ndert</value>
+    <value>Zuletzt geändert</value>
   </data>
   <data name="LastService" xml:space="preserve">
     <value>Zeit seit letztem Service</value>
@@ -169,7 +169,7 @@
     <value>Lokomotivname</value>
   </data>
   <data name="MarkService" xml:space="preserve">
-    <value>Service als durchgef&#252;hrt markieren (setzt Service-Timer zur&#252;ck)</value>
+    <value>Service als durchgeführt markieren (setzt Service-Timer zurück)</value>
   </data>
   <data name="OperatingTime" xml:space="preserve">
     <value>Betriebszeit</value>
@@ -181,7 +181,7 @@
     <value>Protokoll und Fahrstufen</value>
   </data>
   <data name="Reverse" xml:space="preserve">
-    <value>R&#252;ckw&#228;rts</value>
+    <value>Rückwärts</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Speichern</value>
@@ -193,7 +193,7 @@
     <value>Service-Intervall</value>
   </data>
   <data name="ServiceOverdue" xml:space="preserve">
-    <value>Service &#252;berf&#228;llig seit</value>
+    <value>Service überfällig seit</value>
   </data>
   <data name="SIPlaceHolder" xml:space="preserve">
     <value>z.B. 10</value>

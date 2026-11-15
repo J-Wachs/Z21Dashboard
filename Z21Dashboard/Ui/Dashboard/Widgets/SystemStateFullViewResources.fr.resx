@@ -121,7 +121,7 @@
     <value>Accepter cmd. acc. LAN</value>
   </data>
   <data name="AcceptLANDetCmds" xml:space="preserve">
-    <value>Accepter cmd. d&#233;t. LAN</value>
+    <value>Accepter cmd. dét. LAN</value>
   </data>
   <data name="AcceptLANLocoCmds" xml:space="preserve">
     <value>Accepter cmd. loco LAN</value>
@@ -130,19 +130,19 @@
     <value>Actif</value>
   </data>
   <data name="CapabilitiesFlags" xml:space="preserve">
-    <value>Indicateurs de capacit&#233;s</value>
+    <value>Indicateurs de capacités</value>
   </data>
   <data name="CentralStateFlags" xml:space="preserve">
-    <value>Indicateurs d'&#233;tat central</value>
+    <value>Indicateurs d'état central</value>
   </data>
   <data name="EmergencyStop" xml:space="preserve">
-    <value>Arr&#234;t d'urgence</value>
+    <value>Arrêt d'urgence</value>
   </data>
   <data name="ExtendedStateFlags" xml:space="preserve">
-    <value>Indicateurs d'&#233;tat &#233;tendus</value>
+    <value>Indicateurs d'état étendus</value>
   </data>
   <data name="HighTemperature" xml:space="preserve">
-    <value>Temp&#233;rature &#233;lev&#233;e</value>
+    <value>Température élevée</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inactif</value>
@@ -157,13 +157,13 @@
     <value>mA</value>
   </data>
   <data name="NeedsUnlockCode" xml:space="preserve">
-    <value>N&#233;cessite un code de d&#233;verrouillage</value>
+    <value>Nécessite un code de déverrouillage</value>
   </data>
   <data name="No" xml:space="preserve">
     <value>Non</value>
   </data>
   <data name="Off" xml:space="preserve">
-    <value>Arr&#234;t</value>
+    <value>Arrêt</value>
   </data>
   <data name="On" xml:space="preserve">
     <value>Marche</value>
@@ -172,7 +172,7 @@
     <value>Perte d'alimentation</value>
   </data>
   <data name="ProgrammingCurrent" xml:space="preserve">
-    <value>Courant de programmation</value>
+    <value>Courant de program.</value>
   </data>
   <data name="ProgrammingMode" xml:space="preserve">
     <value>Mode programmation</value>
@@ -199,10 +199,10 @@
     <value>Tension d'alimentation</value>
   </data>
   <data name="Temperature" xml:space="preserve">
-    <value>Temp&#233;rature</value>
+    <value>Température</value>
   </data>
   <data name="Title" xml:space="preserve">
-    <value>&#201;tat du syst&#232;me - Complet</value>
+    <value>État du système - Complet</value>
   </data>
   <data name="TrackVoltage" xml:space="preserve">
     <value>Tension de voie</value>

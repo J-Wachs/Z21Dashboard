@@ -180,9 +180,7 @@ else if (DecoderRequestParent is DecoderRequestParent.Locomotive)
             dict.Add("readonly", "readonly");
         }
 
-        // Dictionary is wrapped in collection markers in order to avoid compiler warning
-        // about WindRT. 
-        return [.. dict];
+        return dict.AsEnumerable();
     }
 
     /// <summary>

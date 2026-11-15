@@ -413,6 +413,11 @@ setting switches or adjusting trimmers on the decoder circuit board itself. Some
 using a Märklin 6021 controller. For the specific decoder, you must consult the manual for
 instructions.
 
+Please note that this widget only supports non-indexed CVs.
+Indexed CVs are CVs for which it is necessary to set an
+index address in CV 31 and CV 32, respectively, before
+reading from or writing to the specific CV.
+
 ## Introduction to CV Programming
 This chapter is for those who do not have (much) experience with CV programming.
 
@@ -742,11 +747,9 @@ decoders, version 1 and version 2. There are technical differences between the t
 but the most visible difference is that version 1 has only one function key, namely F0, which is used for lights.
 Version 2 has up to 5 function keys.
 
-the specific type of MM decoder.
-
-If you have selected one of the MM decoders, an additional tab called "Märklin
-Motorola" will be displayed. Here you can enter the address of the decoder. The address is used to identify the locomotive
-in, for example, the four "Locomotive Control" widgets.
+If you have selected one of the Märklin Molorola decoders, only an additional tab called "Märklin Motorola" will
+be displayed, where you can specify the locomotive's address. It is not possible to change the address in this
+widget.
 
 ### The "Address" tab in "Locomotives" and "Locomotive Decoders"
 

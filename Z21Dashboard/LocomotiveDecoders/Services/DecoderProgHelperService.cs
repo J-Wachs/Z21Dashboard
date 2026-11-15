@@ -51,7 +51,7 @@ internal class DecoderProgHelperService(
         int index = 0;
         foreach (var oneCv in cvsFromPage)
         {
-            var cvsToRead = new Queue<ushort>([oneCv]);
+            var cvsToRead = new Queue<ushort>((ushort[])[oneCv]);
             index++;
 
             if (updateProgress(index, cvCount))
@@ -157,7 +157,7 @@ internal class DecoderProgHelperService(
                     // and write the whole value back.
 
                     // Get the decoder value:
-                    Queue<ushort> cvToRead = new([entry.Key]);
+                    Queue<ushort> cvToRead = new((ushort[])[entry.Key]);
                     var resultReadCVValuesAsync = await ReadCVValuesAsync(progTarget, locoAddress, cvToRead);
                     if (resultReadCVValuesAsync.IsSuccess is false)
                     {

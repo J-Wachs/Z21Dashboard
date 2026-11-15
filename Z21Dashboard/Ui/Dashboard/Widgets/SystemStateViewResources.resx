@@ -122,7 +122,6 @@
   </data>
   <data name="MainCurrent" xml:space="preserve">
     <value>Main current</value>
-    <comment>Baneforbrug</comment>
   </data>
   <data name="MilliAmpsShort" xml:space="preserve">
     <value>mA</value>

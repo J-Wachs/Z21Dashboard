@@ -57,7 +57,7 @@ internal class DecoderDefinitionService(
         var localDecoders = resultLoadFromLocalFileSys.Data;
         decoderList.AddRange(localDecoders);
 
-        return Result<IReadOnlyList<DecoderListItemDto>?>.Success([.. decoderList]);
+        return Result<IReadOnlyList<DecoderListItemDto>?>.Success((DecoderListItemDto[])[.. decoderList]);
     }
 
     /// <inheritdoc />
@@ -624,7 +624,7 @@ internal class DecoderDefinitionService(
             return Result<IReadOnlyList<DecoderListItemDto>>.Failure(errorMessage);
         }
 #endif
-        return Result<IReadOnlyList<DecoderListItemDto>>.Success([.. results]);
+        return Result<IReadOnlyList<DecoderListItemDto>>.Success((DecoderListItemDto[])[.. results]);
     }
 
     /// <summary>
@@ -700,7 +700,7 @@ internal class DecoderDefinitionService(
             return Result<IReadOnlyList<DecoderListItemDto>>.Failure(errorMessage);
         }
 #endif
-        return Result<IReadOnlyList<DecoderListItemDto>>.Success([.. results]);
+        return Result<IReadOnlyList<DecoderListItemDto>>.Success((DecoderListItemDto[])[.. results]);
     }
 
     /// <summary>

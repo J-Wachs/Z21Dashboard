@@ -72,11 +72,12 @@ public partial class LocoOperatingTimeService : ILocoOperatingTimeService, IDisp
         _secondTimer.Start();
     }
 
+    /// <inheritdoc/>
     public IEnumerable<TrackedLocoTime> GetTrackedLocos()
     {
         lock (_locosLock)
         {
-            return [.. _trackedLocos.Values.Select(t => new TrackedLocoTime(
+            return (TrackedLocoTime[])[.. _trackedLocos.Values.Select(t => new TrackedLocoTime(
                 t.LocoAddress, t.CurrentSpeedStep, t.NativeSpeedSteps, t.SpeedSteps,
                 t.SpeedStepsNumeric, t.TotalOperatingSeconds, t.OperatingSecondsSinceService,
                 t.DisplayProtocol, t.Protocol, t.Direction, t.Functions, t.Timestamp

@@ -133,10 +133,10 @@
     <value>Abstand vom Start von Sensor 2 zum Start von Sensor 1, gemessen in</value>
   </data>
   <data name="EditSettingsForSpeedMeasure" xml:space="preserve">
-    <value>Einstellungen f&#252;r Geschwindigkeitsmessung bearbeiten</value>
+    <value>Einstellungen für Geschwindigkeitsmessung bearbeiten</value>
   </data>
   <data name="ErrorDuplicateSensors" xml:space="preserve">
-    <value>Sie haben denselben Sensor als Sensor 1 und Sensor 2 ausgew&#228;hlt. Das ist nicht erlaubt.</value>
+    <value>Sie haben denselben Sensor als Sensor 1 und Sensor 2 ausgewählt. Das ist nicht erlaubt.</value>
   </data>
   <data name="ErrorMinDistance" xml:space="preserve">
     <value>Der Mindestabstand eines Blocks oder zwischen zwei Kontaktgleisen muss mindestens 10 cm / 4 Zoll betragen.</value>
@@ -145,10 +145,10 @@
     <value>Zoll</value>
   </data>
   <data name="ins" xml:space="preserve">
-    <value>in/s</value>
+    <value>Zoll/s</value>
   </data>
   <data name="kmh" xml:space="preserve">
-    <value>km/h</value>
+    <value>km/s</value>
   </data>
   <data name="Module" xml:space="preserve">
     <value>Modul</value>
@@ -163,13 +163,13 @@
     <value>anschluss</value>
   </data>
   <data name="ReadGuideText" xml:space="preserve">
-    <value>Um die Sensoren f&#252;r die Geschwindigkeitsmessung einzurichten, lesen Sie bitte den Abschnitt &#252;ber dieses Widget im Benutzerhandbuch.</value>
+    <value>Um die Sensoren für die Geschwindigkeitsmessung einzurichten, lesen Sie bitte den Abschnitt über dieses Widget im Benutzerhandbuch.</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Speichern</value>
   </data>
   <data name="Scale" xml:space="preserve">
-    <value>Ma&#223;stab</value>
+    <value>Maßstab</value>
   </data>
   <data name="seconds" xml:space="preserve">
     <value>Sekunden</value>

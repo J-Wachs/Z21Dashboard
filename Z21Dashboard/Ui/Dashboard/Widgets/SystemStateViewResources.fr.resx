@@ -118,17 +118,16 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="InternalVoltage" xml:space="preserve">
-    <value>Internal voltage</value>
+    <value>Tension interne</value>
   </data>
   <data name="MainCurrent" xml:space="preserve">
     <value>Courant principal</value>
-    <comment>Baneforbrug</comment>
   </data>
   <data name="MilliAmpsShort" xml:space="preserve">
     <value>mA</value>
   </data>
   <data name="ProgrammingCurrent" xml:space="preserve">
-    <value>Programming current</value>
+    <value>Courant de program.</value>
   </data>
   <data name="SupplyVoltage" xml:space="preserve">
     <value>Tension d'alimentation</value>

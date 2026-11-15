@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Address" xml:space="preserve">
-    <value> Adresse</value>
+    <value>Adresse</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Annuler</value>
@@ -142,10 +142,10 @@
     <value>D</value>
   </data>
   <data name="EditSettings" xml:space="preserve">
-    <value>Param&#232;tres de la locomotive</value>
+    <value>Paramètres de la locomotive</value>
   </data>
   <data name="EditSettingsForLoco" xml:space="preserve">
-    <value>Modifier les param&#232;tres pour l'adresse loco</value>
+    <value>Modifier les paramètres pour l'adresse loco</value>
   </data>
   <data name="Forward" xml:space="preserve">
     <value>Marche avant</value>
@@ -160,7 +160,7 @@
     <value>Intervalle (heures)</value>
   </data>
   <data name="LastChanged" xml:space="preserve">
-    <value>Derni&#232;re modification</value>
+    <value>Dernière modification</value>
   </data>
   <data name="LastService" xml:space="preserve">
     <value>Temps depuis le dernier entretien</value>
@@ -169,7 +169,7 @@
     <value>Nom de la locomotive</value>
   </data>
   <data name="MarkService" xml:space="preserve">
-    <value>Marquer l'entretien comme effectu&#233; (r&#233;initialise le minuteur)</value>
+    <value>Marquer l'entretien comme effectué (réinitialise le minuteur)</value>
   </data>
   <data name="OperatingTime" xml:space="preserve">
     <value>Temps de fonctionnement</value>
@@ -181,7 +181,7 @@
     <value>Protocole et crans de vitesse</value>
   </data>
   <data name="Reverse" xml:space="preserve">
-    <value>Marche arri&#232;re</value>
+    <value>Marche arrière</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Enregistrer</value>
@@ -205,6 +205,6 @@
     <value>Temps de fonctionnement des locomotives</value>
   </data>
   <data name="WaitingForData" xml:space="preserve">
-    <value>En attente des donn&#233;es locomotive...</value>
+    <value>En attente des données locomotive...</value>
   </data>
 </root>

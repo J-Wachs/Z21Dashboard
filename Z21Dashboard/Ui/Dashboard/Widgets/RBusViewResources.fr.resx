@@ -121,7 +121,7 @@
     <value>Module</value>
   </data>
   <data name="Sensor" xml:space="preserve">
-    <value>Sensor</value>
+    <value>Capteur</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Rétrosignalisation R-Bus</value>

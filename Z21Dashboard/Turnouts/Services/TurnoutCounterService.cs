@@ -61,7 +61,7 @@ public class TurnoutCounterService : ITurnoutCounterService, IDisposable
     {
         lock (_lock)
         {
-            return [.. _trackers.Values.Select(t => new TrackedTurnoutCount
+            return (TrackedTurnoutCount[])[.. _trackers.Values.Select(t => new TrackedTurnoutCount
             {
                 Address = t.Address,
                 TotalSwitches = t.TotalSwitches,
