@@ -4,10 +4,10 @@ using Z21Dashboard.NmraDccStandard.Models;
 
 namespace Z21Dashboard.NmraDccStandard.Services;
 
-public class ManufacturerService : IManufacturerService
+public class NmraManufacturerService : INmraManufacturerService
 {
     /// <inheritdoc />
-    public async Task<ManufacturerCollection.Manufacturer?> GetManufacturerAsync(byte id)
+    public async Task<NmraManufacturerCollection.NmraManufacturer?> GetManufacturerAsync(byte id)
     {
 #if WINDOWS
         // Open the file from the REssources/Raw folder
@@ -17,8 +17,8 @@ public class ManufacturerService : IManufacturerService
         var json = await reader.ReadToEndAsync();
 
         // Deserialize
-        var collection = JsonSerializer.Deserialize<ManufacturerCollection>(json);
-        var lookup = collection?.IDs.ToDictionary(x => x.Id, x => new ManufacturerCollection.Manufacturer(x.Id, x.Name, x.Type));
+        var collection = JsonSerializer.Deserialize<NmraManufacturerCollection>(json);
+        var lookup = collection?.IDs.ToDictionary(x => x.Id, x => new NmraManufacturerCollection.NmraManufacturer(x.Id, x.Name, x.Type));
 
         if (lookup is not null && lookup.TryGetValue(id, out var manufacturer))
         {

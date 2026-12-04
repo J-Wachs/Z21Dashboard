@@ -46,7 +46,8 @@ public partial class LocoOperatingTimeService : ILocoOperatingTimeService, IDisp
     private readonly Lock _locosLock = new();
     private readonly Dictionary<ushort, LocoTimeTracker> _trackedLocos = [];
     private TrackPowerState? _trackPowerState;
-    private const string AppDataKey = "OperatingTimes";
+    private bool _dataWasRead = false;
+    private const string _appDataKey = "OperatingTimes";
 
     public event Action? OnDataUpdated;
 
@@ -57,8 +58,6 @@ public partial class LocoOperatingTimeService : ILocoOperatingTimeService, IDisp
     {
         _z21Client = z21Client;
         _appDataService = appDataService;
-
-        LoadDataAndRefresh();
 
         _z21Client.OnLocoInfoReceived += OnLocoInfoReceived;
         _z21Client.OnTrackPowerInfoReceived += OnTrackPowerInfoReceived;
@@ -116,7 +115,10 @@ public partial class LocoOperatingTimeService : ILocoOperatingTimeService, IDisp
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
-    private async void OnStatusChanged(object? sender, StatusChanged e)
+    private async void OnStatusChanged(
+        object? sender,
+        StatusChanged e
+        )
     {
         _z21Client.OnStatusChanged -= OnStatusChanged;
 
@@ -128,7 +130,10 @@ public partial class LocoOperatingTimeService : ILocoOperatingTimeService, IDisp
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
-    private async void OnTrackPowerInfoReceived(object? sender, TrackPowerInfo e)
+    private async void OnTrackPowerInfoReceived(
+        object? sender,
+        TrackPowerInfo e
+        )
     {
         _trackPowerState = e.State;
     }
@@ -200,40 +205,45 @@ public partial class LocoOperatingTimeService : ILocoOperatingTimeService, IDisp
     /// <summary>
     /// Loads and request data about a locomotive form the central station.
     /// </summary>
-    private void LoadDataAndRefresh()
+    public async Task LoadDataAndRefresh()
     {
-        var persistentData = _appDataService.GetData<List<PersistentLocoTime>>(AppDataKey);
-        if (persistentData == null) return;
+        // If connect/reconnect then we need to save data.
+        if (_dataWasRead is true)
+        {
+            SaveData();
+        }
+
+        var persistentData = _appDataService.GetData<List<PersistentLocoTime>>(_appDataKey);
+        if (persistentData == null)
+        {
+            _dataWasRead = false;
+            return;
+        }
+        _dataWasRead = true;
 
         List<ushort> addressesToRefresh = [];
         lock (_locosLock)
         {
             foreach (var item in persistentData)
             {
-                if (!_trackedLocos.ContainsKey(item.LocoAddress))
+                _trackedLocos[item.LocoAddress] = new LocoTimeTracker
                 {
-                    _trackedLocos[item.LocoAddress] = new LocoTimeTracker
-                    {
-                        LocoAddress = item.LocoAddress,
-                        TotalOperatingSeconds = item.TotalOperatingSeconds,
-                        OperatingSecondsSinceService = item.OperatingSecondsSinceService,
-                        Protocol = item.Protocol,
-                        NativeSpeedSteps = item.NativeSpeedSteps,
-                        DisplayProtocol = Z21ProtocolName.GetName(item.Protocol, item.NativeSpeedSteps)
-                    };
-                    addressesToRefresh.Add(item.LocoAddress);
-                }
+                    LocoAddress = item.LocoAddress,
+                    TotalOperatingSeconds = item.TotalOperatingSeconds,
+                    OperatingSecondsSinceService = item.OperatingSecondsSinceService,
+                    Protocol = item.Protocol,
+                    NativeSpeedSteps = item.NativeSpeedSteps,
+                    DisplayProtocol = Z21ProtocolName.GetName(item.Protocol, item.NativeSpeedSteps)
+                };
+                addressesToRefresh.Add(item.LocoAddress);
             }
         }
 
-        Task.Run(async () =>
+        foreach (var address in addressesToRefresh)
         {
-            foreach (var address in addressesToRefresh)
-            {
-                await _z21Client.GetLocoInfoAsync(address);
-                await Task.Delay(200);
-            }
-        });
+            await _z21Client.GetLocoInfoAsync(address);
+            await Task.Delay(200);
+        }
     }
 
     /// <summary>
@@ -242,6 +252,11 @@ public partial class LocoOperatingTimeService : ILocoOperatingTimeService, IDisp
     /// </summary>
     private void SaveData()
     {
+        if (_dataWasRead is false)
+        {
+            return;
+        }
+
         List<PersistentLocoTime> dataToSave;
         lock (_locosLock)
         {
@@ -254,7 +269,7 @@ public partial class LocoOperatingTimeService : ILocoOperatingTimeService, IDisp
                     t.NativeSpeedSteps
                 ))];
         }
-        _appDataService.SaveData(AppDataKey, dataToSave);
+        _appDataService.SaveData(_appDataKey, dataToSave);
     }
 
     public void Dispose()

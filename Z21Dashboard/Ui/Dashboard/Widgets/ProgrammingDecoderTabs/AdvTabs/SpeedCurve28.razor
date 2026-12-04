@@ -6,6 +6,7 @@
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.Extensions.Localization
 @using Microsoft.Extensions.Logging
+@using Z21Client.Models
 @using Z21Dashboard.LocomotiveDecoders.Interfaces
 @using Z21Dashboard.LocomotiveDecoders.Models
 @using Z21Dashboard.NmraDccStandard
@@ -137,15 +138,17 @@
     @if (DecoderSettings.CvValues.TryGetValue(Cvs.ForwardTrim, out var currentCvStateFT))
     {
         var metadataFT = DecoderSettings.CvMetadata[Cvs.ForwardTrim];
+        var contentBits = metadataFT?.ContentBits.FirstOrDefault(b => b.Bit == 0 && b.BitTo == 7);
 
         <div class="row">
             <div class="col-md-5">
                 <label class="form-label">@Localizer["ForwardTrim"] (CV 66):</label>
             </div>
             <div class="col-md-2">
-                <InputNumericValue @bind-Value="@currentCvStateFT.Value"
+                <InputNumericValue Value="@currentCvStateFT.GetValueInBitRange(Bits.Zero, Bits.Seven)"
+                                   ValueChanged="@(v => currentCvStateFT.SetValueInBitRange(new(Bits.Zero, Bits.Seven), v))"
                                    class="form-control form-control-sm"
-                                   min="@(metadataFT?.ValueBits?.Min ?? 0)" max="@(metadataFT?.ValueBits?.Max ?? 255)" />
+                                   min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
             </div>
             <div class="col-md-5">
                 <small class="text-muted">128 = 100%</small>
@@ -162,6 +165,7 @@
     @if (DecoderSettings.CvValues.TryGetValue(Cvs.ReverseTrim, out var currentCvStateRT))
     {
         var metadataRT = DecoderSettings.CvMetadata[Cvs.ReverseTrim];
+        var contentBits = metadataRT?.ContentBits.FirstOrDefault(b => b.Bit == 0 && b.BitTo == 7);
 
         <div class="row">
             <div class="col-md-5">
@@ -170,7 +174,7 @@
             <div class="col-md-2">
                 <InputNumericValue @bind-Value="@currentCvStateRT.Value"
                                    class="form-control form-control-sm"
-                                   min="@(metadataRT?.ValueBits?.Min ?? 0)" max="@(metadataRT?.ValueBits?.Max ?? 255)" />
+                                   min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
             </div>
             <div class="col-md-5">
                 <small class="text-muted">128 = 100%</small>
@@ -395,7 +399,7 @@
     {
         if (index is >= 0 and <= 28)
         {
-            DecoderSettings.SetCvValue((ushort)(Cvs.SpeedTableStart + index), value);
+            DecoderSettings.SetCvValue((ushort)(Cvs.SpeedTableStart + index), new(Bits.Zero, Bits.Seven), value);
         }
     }
 

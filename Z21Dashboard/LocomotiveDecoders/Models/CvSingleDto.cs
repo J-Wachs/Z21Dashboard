@@ -10,9 +10,6 @@ public class CvSingleDto : CvDefinitionItemDto
     [JsonPropertyName("default_value")]
     public byte? DefaultValue { get; set; }
 
-    [JsonPropertyName("flag_bits")]
-    public List<CvFlagBitDto>? FlagBits { get; set; }
-
-    [JsonPropertyName("value_bits")]
-    public CvValueBits? ValueBits { get; set; }
+    [JsonPropertyName("content_bits")]
+    public List<CvContentBitsDto> ContentBits { get; set; } = [];
 }

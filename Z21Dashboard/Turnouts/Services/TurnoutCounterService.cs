@@ -50,8 +50,6 @@ public class TurnoutCounterService : ITurnoutCounterService, IDisposable
         _z21Client = z21Client;
         _appDataService = appDataService;
 
-        LoadData();
-
         _z21Client.OnTurnoutInfoReceived += OnTurnoutInfoReceived;
         _z21Client.OnTurnoutModeReceived += OnTurnoutModeReceived;
     }
@@ -182,7 +180,7 @@ public class TurnoutCounterService : ITurnoutCounterService, IDisposable
     /// <summary>
     /// Load data about the turnouts.
     /// </summary>
-    private void LoadData()
+    public void LoadData()
     {
         var savedData = _appDataService.GetData<List<PersistentTurnoutData>>(StorageKey);
         if (savedData is not null)

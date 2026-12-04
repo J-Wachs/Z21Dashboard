@@ -2,12 +2,12 @@
 
 namespace Z21Dashboard.NmraDccStandard.Interfaces;
 
-public interface IManufacturerService
+public interface INmraManufacturerService
 {
     /// <summary>
     /// Gets information about a manufacturer.
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    Task<ManufacturerCollection.Manufacturer?> GetManufacturerAsync(byte id);
+    Task<NmraManufacturerCollection.NmraManufacturer?> GetManufacturerAsync(byte id);
 }

@@ -16,7 +16,7 @@ public class DecoderSettings
     public string? DecoderFile { get; private set; }
 
     public DecoderFileLocation? DecoderFileLocation { get; private set; }
-    
+
     [MaxLength(30)]
     public string? DecoderModel
     {
@@ -49,7 +49,7 @@ public class DecoderSettings
     {
         get;
         set => SetField(ref field, value);
-     }
+    }
 
     [MaxLength(30)]
     public string? DecoderProtocols
@@ -96,13 +96,13 @@ public class DecoderSettings
                 return Result.Failure(string.Format(SharedResources.CvMetadataNotFound, cv));
             }
 
-            if (cvMetadata.ValueBits is null)
+            if (cvMetadata.ContentBits is null || cvMetadata.ContentBits.Count is 0)
             {
                 // "Information about ValueBits are missing for cv {0}"
                 return Result.Failure(string.Format(SharedResources.CvMetadataValueBitsMissing, cv));
             }
 
-            CvValues[cv] = new CvState(cvMetadata);
+            CvValues[cv] = new CvState();
         }
 
         return CvValues[cv].SetBit(bit, value);
@@ -111,33 +111,54 @@ public class DecoderSettings
     /// <summary>
     /// Sets a byte value for a CV and synchronizes the individual bits.
     /// </summary>
-    public Result SetCvValue(ushort cv, byte? value)
+    public Result SetCvValue(ushort cv, CvBitRange bitRange, byte? value)
     {
-        if (CvValues.ContainsKey(cv) is false)
+        var cvMetadata = CvMetadata[cv];
+        if (cvMetadata is null)
         {
-            var cvMetadata = CvMetadata[cv];
-            if (cvMetadata is null)
-            {
-                // "Information about cv-address {0} was not found. Operation aborted"
-                return Result.Failure(string.Format(SharedResources.CvMetadataNotFound, cv));
-            }
-
-            if (cvMetadata.ValueBits is null)
-            {
-                // "Information about ValueBits are missing for cv {0}"
-                return Result.Failure(string.Format(SharedResources.CvMetadataValueBitsMissing, cv));
-            }
-
-            if (value is not null && (value < cvMetadata.ValueBits.Min || value > cvMetadata.ValueBits.Max))
-            {
-                // "The value '{0}' of cv {1} is outside the valid range '{2}' to '{3}'"
-                return Result.Failure(string.Format(SharedResources.CvValueOutsideRange, value, cv, cvMetadata.ValueBits.Min, cvMetadata.ValueBits.Max));
-            }
-
-            CvValues[cv] = new CvState(cvMetadata);
+            // "Information about cv-address {0} was not found. Operation aborted"
+            return Result.Failure(string.Format(SharedResources.CvMetadataNotFound, cv));
         }
 
-        CvValues[cv].SetValue(value);
+        // Find the combination of bits that match:
+        var contentBitsSet = cvMetadata.ContentBits.FirstOrDefault(x => x.Bit == (int)bitRange.Bit && x.BitTo == (int?)bitRange.BitTo);
+        if (contentBitsSet is null)
+        {
+            // "Information about CV {0} bit {1} to {2} was not found. Operation aborted"
+            return Result.Failure(string.Format(SharedResources.CvMetadataBitsNotFound, cv, bitRange.Bit, bitRange.BitTo));
+        }
+
+        if (CvValues.ContainsKey(cv) is false)
+        {
+            CvValues[cv] = new CvState();
+        }
+
+        // Validation of data
+        if (contentBitsSet.Value is not null)
+        {
+            if (value is not null && (value < contentBitsSet.Value.Min || value > contentBitsSet.Value.Max))
+            {
+                // "The value '{0}' of cv {1} is outside the valid range '{2}' to '{3}'"
+                return Result.Failure(string.Format(SharedResources.CvValueOutsideRange, value, cv, contentBitsSet.Value.Min, contentBitsSet.Value.Max));
+            }
+        }
+        else if (contentBitsSet.Values is not null)
+        {
+            if (value is not null && contentBitsSet.Values.ContainsKey(value.Value) is false)
+            {
+                // "The value '{0}' of cv {1} is not a valid value."
+                return Result.Failure(string.Format(SharedResources.CvValueNotValid, value, cv));
+            }
+        }
+        else
+        {
+            // TODO: Rewrite this to use the new ContentBits structure instead of ValueBits
+            // "Information about ValueBits are missing for cv {0}"
+            return Result.Failure(string.Format(SharedResources.CvMetadataValueBitsMissing, cv));
+        }
+
+        //CvValues[cv].SetValue(value);
+        CvValues[cv].SetValueInBitRange(bitRange, value);
         return Result.Success();
     }
 
@@ -160,7 +181,7 @@ public class DecoderSettings
                 return Result.Failure(string.Format(SharedResources.CvMetadataNotFound, cv));
             }
 
-            CvValues[cv] = new(cvMetadata);
+            CvValues[cv] = new();
         }
         CvValues[cv].SetWholeValue(wholeValue);
 

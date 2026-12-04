@@ -11,6 +11,21 @@ For users:
   programming
 * Removed manual polling of RailCom data from Z21. Now only RailCom data
   that is sent by the Z21 as a result of an event is received
+* Now the "Track power on" buttons (in widgets "Connection" and "Loco
+  Controller") will be displayed in a lighter green colour when the
+  Emergency Stop is activated. This is to indicate that the track power
+  is on, and the Emergency Stop is activated
+* Added a new settings in the dashboard configuration to let the user choose
+  what shall happen when Z21Dashboard is disconnected from the Z21 central station
+  either by clicking on the button "Disconnect" or by closing the application by
+  clicking on the "X" in the top right corner of the window. The five options are:
+    1. Do nothing (default)
+    2. Send Emergency Stop command to the Z21
+    3. Send Emergency Stop and then set speed to 0 for all locomotives that are 
+       running (speed > 0)
+    4. Track power off
+    5. Track power off and then set speed to 0 for all locomotives that are running
+       (speed > 0)
 
 For developers:
 * Added method GetStatusAsync() to send command LAN_GET_STATUS to the Z21 and
@@ -19,15 +34,19 @@ For developers:
   folders for each type of functionality (e.g. widgets, services, etc.)
 * Info: There is currently a bug in MAUI that prevents adding the project to a
   test project using xUnit. Hence no unit tests are included in this release
+* If you have cloned the LocoControl.razor component to create your own locomotive
+  controller, you must update your component with the code added to display 
+  the "Track Power On" button in light green in case of Emergency Stop activated
 
 Bug fixes:
 * Receive RailCom data event was not setup correct for firmware versions less than
   1.29
-* After initial connect to the Z21, subsequent connects resulted in Locomotive
-  List not displaying the speed and buttons correctly
-* Locomotive operation time was counting even when the track power was
-  switched off
 
+Technical changes:
+* Updated Z21Client to the version from 2026-10-30
+* Changed the class that keeps track of the running time for locomotives, so that
+  data is now stored when the button "Disconnect" is clicked and, as previously,
+  when the application is closed.
 
 Version 1.21 of 2026-10-03
 --------------------------

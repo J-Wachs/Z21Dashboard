@@ -13,8 +13,7 @@
     {
       "type": "cv_single",
       "cv": 1,
-      "source": "nmra",
-      "default_value": 3
+      "source": "nmra"
     },
     {
       "type": "cv_single",
@@ -34,14 +33,12 @@
     {
       "type": "cv_single",
       "cv": 7,
-      "source": "nmra",
-      "readonly": true
+      "source": "nmra"
     },
     {
       "type": "cv_single",
       "cv": 8,
-      "source": "nmra",
-      "readonly": true
+      "source": "nmra"
     },
     {
       "type": "cv_single",
@@ -140,8 +137,10 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 11
+              "type": "cv_with_bit",
+              "cv": 11,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -193,12 +192,16 @@
               "bit": 1
             },
             {
-              "type": "cv_single",
-              "cv": 3
+              "type": "cv_with_bit",
+              "cv": 3,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 4
+              "type": "cv_with_bit",
+              "cv": 4,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -218,8 +221,10 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 2
+              "type": "cv_with_bit",
+              "cv": 2,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }

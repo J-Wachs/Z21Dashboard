@@ -1,4 +1,6 @@
-﻿namespace Z21Dashboard.LocomotiveDecoders.Models;
+﻿using Z21Client.Models;
+
+namespace Z21Dashboard.LocomotiveDecoders.Models;
 
 /// <summary>
 /// Holds descriptive information about a CV (Name, Description, Bit details).
@@ -11,7 +13,10 @@ public class CvInformation
     public byte? DefaultValue { get; set; } = null;
     public bool? ReadOnly { get; set;  } = false;
 
-    public Dictionary<(byte Bit, byte? BitTo), CvBitInformation> BitDetails { get; set; } = [];
+    public List<CvContentBits> ContentBits { get; set; } = [];
 
-    public CvValueBits? ValueBits { get; set; }
+    public CvContentBits? GetContentBits(Bits bitFrom, Bits? bitTo = null)
+    {
+        return ContentBits.FirstOrDefault(x => x.Bit == (byte)bitFrom && x.BitTo == (byte?)bitTo);
+    }
 }

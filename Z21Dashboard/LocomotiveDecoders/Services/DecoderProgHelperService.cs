@@ -22,7 +22,7 @@ namespace Z21Dashboard.LocomotiveDecoders.Services;
 /// <param name="manufacturerService"></param>
 internal class DecoderProgHelperService(
     IDecoderProgService decoderProgService,
-    IManufacturerService manufacturerService
+    INmraManufacturerService manufacturerService
     ) : IDecoderProgHelperService
 {
     #region Exposed methods
@@ -77,11 +77,12 @@ internal class DecoderProgHelperService(
             {
                 if (entry.FromBit is null)
                 {
-                    resultSetCv = decoderSettings.SetCvValue(cv.Cv, cv.Value);
-                    if (resultSetCv.IsFailure)
-                    {
-                        return Result.Failure(resultSetCv.Messages);
-                    }
+                    // TODO: Der skal gøres noget her.
+                    //resultSetCv = decoderSettings.SetCvValue(cv.Cv, cv.Value);
+                    //if (resultSetCv.IsFailure)
+                    //{
+                    //    return Result.Failure(resultSetCv.Messages);
+                    //}
                 }
                 else if (entry.ToBit is null || entry.ToBit == entry.FromBit)
                 {
@@ -513,7 +514,7 @@ internal class DecoderProgHelperService(
             if (rule.Bit is null)
             {
                 // We are looking for at Value:
-                return (rule.Value == cvValue.GetValue());
+                return (rule.Value == cvValue.GetWholeValue());
             }
             else
             {
@@ -557,11 +558,7 @@ internal class DecoderProgHelperService(
                     {
                         switch (subItem)
                         {
-                            case CvSingleItem csi:
-                                AddToCvBitsInPageIfNotExists(csi.Cv, null, null, ref cvBitsInPage);
-                                break;
-
-                            case CvWithBitItem cwbi:
+                            case CvWithBitsItem cwbi:
                                 AddToCvBitsInPageIfNotExists(cwbi.Cv, (Bits?)cwbi.Bit, (Bits?)cwbi.BitTo, ref cvBitsInPage);
                                 break;
 
@@ -587,11 +584,7 @@ internal class DecoderProgHelperService(
                             {
                                 switch (subSubItem)
                                 {
-                                    case CvSingleItem csi:
-                                        AddToCvBitsInPageIfNotExists(csi.Cv, null, null, ref cvBitsInPage);
-                                        break;
-
-                                    case CvWithBitItem cwbi:
+                                    case CvWithBitsItem cwbi:
                                         AddToCvBitsInPageIfNotExists(cwbi.Cv, (Bits?)cwbi.Bit, (Bits?)cwbi.BitTo, ref cvBitsInPage);
                                         break;
 
@@ -633,12 +626,12 @@ internal class DecoderProgHelperService(
             {
                 if (cvStates.ContainsKey(entry.Cv) is false)
                 {
-                    cvStates[entry.Cv] = new CvState(decoderSettings.CvMetadata[entry.Cv]);
+                    cvStates[entry.Cv] = new CvState();
                 }
 
                 if (entry.FromBit is null)
                 {
-                    result = cvStates[entry.Cv].SetValue(decoderSettings.GetCvValue(entry.Cv));
+                    result = cvStates[entry.Cv].SetValueInBitRange(new(Bits.Zero, Bits.Seven), decoderSettings.GetCvValue(entry.Cv));
                 }
                 else if (entry.ToBit is null || entry.FromBit == entry.ToBit)
                 {

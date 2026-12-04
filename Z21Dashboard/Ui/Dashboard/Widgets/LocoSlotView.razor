@@ -1,16 +1,11 @@
 @*
     Component to display locomotive slot information from the Z21 command station.
 *@
-@using System.Text
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.Extensions.Localization
 @using Z21Client.Infrastructure
 @using Z21Client
 @using Z21Client.Models
-@using Z21Dashboard.Application
-@using Z21Dashboard.Application.Interfaces
-@using Z21Dashboard.Application.Models
-@using Z21Dashboard.Helpers
 @using Z21Dashboard.Ui.Dashboard.Components
 @using Z21Dashboard.Ui.Components
 @inject IZ21Client Z21Client
@@ -105,7 +100,7 @@
     [Parameter]
     public EventCallback OnBringToFront { get; set; }
 
-    private sealed record DisplayLocoInfo(LocoSlotInfo Info, byte CalculatedSpeedSteps, byte CalculatedCurrSpeedStep, LocoMode? Mode = null, string? DisplayProtocol = null);
+    private sealed record DisplayLocoInfo(LocoSlotInfo Info, byte CalculatedSpeedSteps, byte CalculatedCurrSpeedStep, string? DisplayProtocol = null);
 
     private readonly object _locosLock = new object();
 
@@ -132,12 +127,12 @@
 
     private async void OnLocoSlotInfoReceived(object? sender, LocoSlotInfo e)
     {
-        LocoMode? locoMode = null;
+        //LocoMode? locoMode = null;
         string? displayProtocol = null;
 
         if (protocolInLocoInfo)
         {
-            locoMode = e.LocoInfo.LocomotiveMode;
+            //locoMode = e.LocoInfo.LocomotiveMode;
             displayProtocol = e.LocoInfo.DisplayProtocol;
         }
 
@@ -150,13 +145,12 @@
                     Info = e,
                     CalculatedSpeedSteps = e.LocoInfo.SpeedStepsNumeric,
                     CalculatedCurrSpeedStep = e.LocoInfo.CurrentSpeed,
-                    Mode = locoMode,
                     DisplayProtocol = displayProtocol
                 };
             }
             else
             {
-                _activeLocos[e.LocoInfo.Address] = new DisplayLocoInfo(e, e.LocoInfo.SpeedStepsNumeric, e.LocoInfo.CurrentSpeed, locoMode, displayProtocol);
+                _activeLocos[e.LocoInfo.Address] = new DisplayLocoInfo(e, e.LocoInfo.SpeedStepsNumeric, e.LocoInfo.CurrentSpeed, displayProtocol);
             }
         }
 

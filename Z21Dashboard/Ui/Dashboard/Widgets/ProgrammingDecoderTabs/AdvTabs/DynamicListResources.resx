@@ -123,6 +123,9 @@
   <data name="CVNotFoundInPage" xml:space="preserve">
     <value>CV {0} is not defined in the decoder definition file, but is used in the page content for page '{1}'. Please check your decoder definition file</value>
   </data>
+  <data name="NoContentBitsForCVBits" xml:space="preserve">
+    <value>There is no config for CV {0}, bits {1}-{2} in the decoder definition.</value>
+  </data>
   <data name="CVRead" xml:space="preserve">
     <value>CV values read from decoder</value>
   </data>

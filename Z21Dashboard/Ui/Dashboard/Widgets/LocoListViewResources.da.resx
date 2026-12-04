@@ -147,6 +147,12 @@
   <data name="EditSettingsForLoco" xml:space="preserve">
     <value>Lokomotiv indstillinger for adresse</value>
   </data>
+  <data name="FirmwareWarning" xml:space="preserve">
+    <value>Den tilsluttede Z21-centralstation bruger firmwareversion {0}. Det betyder, at widgetten kun kan spore de lokomotiver, du har styret med Z21Dashboard. For at spore alle lokomotiver skal du opgradere til den nyeste firmware, som er V1.43 på tidspunktet for denne tekst.</value>
+  </data>
+  <data name="DontShowAgain" xml:space="preserve">
+    <value>Vis ikke igen</value>
+  </data>
   <data name="Forward" xml:space="preserve">
     <value>Fremad</value>
   </data>

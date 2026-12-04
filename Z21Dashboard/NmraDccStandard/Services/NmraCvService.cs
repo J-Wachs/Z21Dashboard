@@ -47,9 +47,9 @@ internal class NmraCvService(
             x.Range is not null && x.Range.CvStart <= cvNumber && x.Range.CvEnd >= cvNumber
             );
 
-        if (cvDef is not null && cvDef.FlagBits is not null)
+        if (cvDef is not null && cvDef.ContentBits is not null)
         {
-            var flagBits = cvDef.FlagBits.FirstOrDefault(x => x.Bit == (int)bit);
+            var flagBits = cvDef.ContentBits.FirstOrDefault(x => x.Bit == (int)bit);
             if (flagBits is not null)
             {
                 string language = languageSupportService.GetLanguageCode();
@@ -119,9 +119,9 @@ internal class NmraCvService(
         {
             string language = languageSupportService.GetLanguageCode();
 
-            if (cvDef.FlagBits is not null)
+            if (cvDef.ContentBits is not null)
             {
-                var flagBits = cvDef.FlagBits.FirstOrDefault(x => x.Bit == (int)bit);
+                var flagBits = cvDef.ContentBits.FirstOrDefault(x => x.Bit == (int)bit);
                 if (flagBits is not null)
                 {
                     if (flagBits.Values is not null)
@@ -219,7 +219,7 @@ internal class NmraCvService(
     /// deserialized.</returns>
     private async Task<Result> GetListOfCVsAsync()
     {
-        using var stream = await FileSystem.OpenAppPackageFileAsync("nmra_9_2_2_locomotive_base.json");
+        using var stream = await FileSystem.OpenAppPackageFileAsync("NmraCvStandard.json");
         using var reader = new StreamReader(stream);
 
         var json = await reader.ReadToEndAsync();

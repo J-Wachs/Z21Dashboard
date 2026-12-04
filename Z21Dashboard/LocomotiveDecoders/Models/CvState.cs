@@ -11,12 +11,6 @@ namespace Z21Dashboard.LocomotiveDecoders.Models;
 /// </summary>
 public class CvState
 {
-    private readonly int _bitCount;
-    private readonly int? _toBit;
-    private readonly int? _fromBit;
-    private readonly int? _minValue;
-    private readonly int? _maxValue;
-
     /// <summary>
     /// Array that keeps track of each bit in the CV (0-7).
     /// null = Unknown/no change to make
@@ -40,84 +34,16 @@ public class CvState
     public bool IsChanged { get; private set; } = false;
 
     /// <summary>
-    /// The value of the CV based on the defined bit range for the value (e.g. CV 19, bits 0 - 6 amd bit 7 is a direction flag). 
+    /// Dummy property to work as anchor for Blazor validation routine. 
     /// </summary>
     public byte? Value
     {
-        get => GetValue();
-        set => SetValue(value);
-    }
-
-    /// <summary>
-    /// Ctor
-    /// </summary>
-    /// <param name="cvInformation"></param>
-    internal CvState(CvInformation cvInformation)
-    {
-        if (cvInformation.ValueBits is not null)
+        get
         {
-            if (cvInformation.ValueBits.FromBit is not null)
-            {
-                if (cvInformation.ValueBits.FromBit < 0)
-                {
-                    _fromBit = 0;
-                }
-                else
-                {
-                    _fromBit = (int)cvInformation.ValueBits.FromBit;
-                }
-            }
-
-            if (cvInformation.ValueBits.ToBit is not null)
-            {
-                if (cvInformation.ValueBits.ToBit > 7)
-                {
-                    _toBit = 7;
-                }
-                else
-                {
-                    _toBit = (int)cvInformation.ValueBits.ToBit;
-                }
-            }
-
-            _bitCount = (_toBit ?? 7) - (_fromBit ?? 0) + 1;
-
-            // Calculate Min and Max values
-            if (cvInformation.ValueBits.Min is not null)
-            {
-                if (cvInformation.ValueBits.Min < 0)
-                {
-                    _minValue = 0;
-                }
-                else
-                {
-                    _minValue = (int)cvInformation.ValueBits.Min;
-                }
-            }
-
-            if (cvInformation.ValueBits.Max is not null)
-            {
-                if (_fromBit is null || _toBit is null)
-                {
-                    // "When FromBit or ToBit is set in CV {0}, Max value must be calculated based on bit range, not directly from CV definition"
-                    var errorMessage = string.Format(SharedResources.FromToBitCalculation, cvInformation.Cv);
-                    throw new InvalidOperationException(errorMessage);
-                }
-
-                var tempMaxValue = (1 << _bitCount) - 1;
-                if (cvInformation.ValueBits.Max > tempMaxValue)
-                {
-                    _maxValue = tempMaxValue;
-                }
-                else
-                {
-                    _maxValue = (int)cvInformation.ValueBits.Max;
-                }
-            }
+            return GetWholeValue(); 
         }
-        else
+        set
         {
-            _bitCount = (_toBit ?? 7) - (_fromBit ?? 0) + 1;
         }
     }
 
@@ -150,10 +76,11 @@ public class CvState
     /// </summary>
     public Result SetBit(Bits bit, bool? value)
     {
-        if ((int)bit >= _fromBit && (int)bit <= _toBit)
+        if (bit is < Z21Client.Models.Bits.Zero or
+            > Z21Client.Models.Bits.Seven)
         {
             // "Input bit {0} must not be in range '{1}' to '{2}'"
-            return Result.Failure(string.Format(SharedResources.BitOutOfRange, bit, _fromBit, _toBit));
+            return Result.Failure(string.Format(SharedResources.BitOutOfRange, bit, Z21Client.Models.Bits.Zero, Z21Client.Models.Bits.Seven));
         }
 
         if (Bits[(ushort)bit] != value)
@@ -190,44 +117,12 @@ public class CvState
 
         for (int i = 0; i < 8; i++)
         {
-            if (Bits[(_fromBit ?? (int)Z21Client.Models.Bits.Zero) + i] is true)
+            if (Bits[i] is true)
             {
                 result |= (1 << i);
                 atLeastOneBitSet = true;
             }
-            else if (Bits[(_fromBit ?? (int)Z21Client.Models.Bits.Zero) + i] is false)
-            {
-                atLeastOneBitSet = true;
-            }
-        }
-
-        if (atLeastOneBitSet)
-        {
-            return (byte?)result;
-        }
-        return null;
-    }
-
-    /// <summary>
-    /// Calculates the CV value based on the defined bit range for the value
-    /// (e.g. CV 19, bits 0 - 6 and bit 7 is a direction flag). If any of the
-    /// bits are null, null is returned, indicating that the value cannot be determined
-    /// </summary>
-    /// <returns></returns>
-    public byte? GetValue()
-    {
-        int result = 0;
-
-        bool atLeastOneBitSet = false;
-
-        for (int i = 0; i < _bitCount; i++)
-        {
-            if (Bits[(_fromBit ?? (int)Z21Client.Models.Bits.Zero) + i] is true)
-            {
-                result |= (1 << i);
-                atLeastOneBitSet = true;
-            }
-            else if (Bits[(_fromBit ?? (int)Z21Client.Models.Bits.Zero) + i] is false)
+            else if (Bits[i] is false)
             {
                 atLeastOneBitSet = true;
             }
@@ -313,34 +208,14 @@ public class CvState
     }
 
     /// <summary>
-    /// Sets the value (value bits) of the CV and synchronizes the individual bits.
+    /// Sets the value of the specified bit range.
     /// </summary>
-    /// <param name="value"></param>
-    /// <returns></returns>
-    public Result SetValue(byte? value)
+    /// <param name="bitRange">The bit range to update.</param>
+    /// <param name="value">The value to assign, or null.</param>
+    /// <returns>The result of the operation.</returns>
+    public Result SetValueInBitRange(CvBitRange bitRange, byte? value)
     {
-        if (value is not null && (value < _minValue || value > _maxValue))
-        {
-            // "Value must be between {0} and {1}"
-            return Result.Failure(string.Format(SharedResources.ValueOutOfRange, _minValue, _maxValue));
-        }
-
-        for (int i = 0; i < _bitCount; i++)
-        {
-            bool? bit = null;
-            // Take bit 'i' from value (LSB first)
-            var bit2 = ((value >> i) & 1);
-            if (bit2 is not null)
-            {
-                bit = bit2 == 1;
-            }
-
-            // Place it correctly i the array
-            Bits[(_fromBit ?? (int)Z21Client.Models.Bits.Zero) + i] = bit;
-        }
-        IsChanged = true;
-
-        return Result.Success();
+        return SetValueInBitRange(value, bitRange.Bit, bitRange.BitTo ?? bitRange.Bit);
     }
 
     /// <summary>

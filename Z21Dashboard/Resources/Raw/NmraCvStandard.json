@@ -26,10 +26,22 @@
         "de": "Kurze DCC-Adresse (1–127).",
         "fr": "Adresse DCC courte (1–127)."
       },
-      "value_bits": {
-        "min": 1,
-        "max": 127
-      },
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Primary Address",
+            "da": "Primær adresse (kort)",
+            "de": "Primäradresse (kurz)",
+            "fr": "Adresse primaire (courte)"
+          },
+          "value": {
+            "min": 1,
+            "max": 127
+          }
+        }
+      ],
       "default_value": 3
     },
     {
@@ -47,10 +59,22 @@
         "de": "Spannung bei Fahrstufe 1.",
         "fr": "Tension appliquée au cran de vitesse 1."
       },
-      "value_bits": {
-        "min": 1,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Vstart",
+            "da": "Startspænding (Vstart)",
+            "de": "Anfahrspannung (Vstart)",
+            "fr": "Tension de démarrage (Vstart)"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 3,
@@ -67,10 +91,22 @@
         "de": "Wie schnell die Lok beschleunigt.",
         "fr": "Vitesse d'accélération de la locomotive."
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Acceleration Rate",
+            "da": "Accelerationshastighed",
+            "de": "Beschleunigungsrate",
+            "fr": "Taux d'accélération"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 4,
@@ -87,10 +123,22 @@
         "de": "Wie schnell die Lok bremst.",
         "fr": "Vitesse de décélération de la locomotive."
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Deceleration rate",
+            "da": "Deceleration hastighed",
+            "de": "Bremsrate",
+            "fr": "Taux de décélération"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 5,
@@ -107,10 +155,22 @@
         "de": "Spannung bei maximaler Geschwindigkeit.",
         "fr": "Tension à vitesse maximale."
       },
-      "value_bits": {
-        "min": 1,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Vhigh",
+            "da": "Tophastighed (Vhigh)",
+            "de": "Höchstgeschwindigkeit (Vhigh)",
+            "fr": "Vitesse maximale (Vhigh)"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 6,
@@ -127,10 +187,22 @@
         "de": "Spannung bei mittlerer Geschwindigkeit.",
         "fr": "Tension à vitesse moyenne."
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Vmid",
+            "da": "Middelhastighed (Vmid)",
+            "de": "Mittlere Geschwindigkeit (Vmid)",
+            "fr": "Vitesse moyenne (Vmid)"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 7,
@@ -148,10 +220,22 @@
         "de": "Softwareversion des Decoders.",
         "fr": "Version logicielle du décodeur."
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Manufacturer Version Number",
+            "da": "Producentens versionsnummer",
+            "de": "Hersteller-Versionsnummer",
+            "fr": "Numéro de version du fabricant"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 8,
@@ -169,10 +253,22 @@
         "de": "Von der NMRA zugewiesene Herstellerkennung.",
         "fr": "Identifiant du fabricant attribué par la NMRA."
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Manufacturer ID",
+            "da": "Producent-ID",
+            "de": "Hersteller-ID",
+            "fr": "ID du fabricant"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 9,
@@ -189,10 +285,22 @@
         "de": "Motor-PWM-Frequenz.",
         "fr": "Fréquence de répétition PWM du moteur."
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "PWM Period",
+            "da": "PWM-periode",
+            "de": "PWM-Periode",
+            "fr": "Période PWM"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 10,
@@ -209,13 +317,21 @@
         "de": "Konfiguration der Lastregelung.",
         "fr": "Configuration de la coupure EMF."
       },
-      "value_bits": {
-        "from_bit": 0,
-        "to_bit": 6,
-        "min": 0,
-        "max": 127
-      },
-      "flag_bits": [
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 6,
+          "name": {
+            "en": "EMF Feedback Cutout",
+            "da": "EMF-feedback frakobling",
+            "de": "Lastregelung (EMK) Abschaltung",
+            "fr": "Coupure de la régulation EMF"
+          },
+          "value": {
+            "min": 0,
+            "max": 127
+          }
+        },
         {
           "bit": 7,
           "name": {
@@ -256,10 +372,22 @@
         "de": "Zeit, die der Decoder auf gültige Pakete wartet, bevor er stoppt.",
         "fr": "Temps d'attente du décodeur pour des paquets valides avant l'arrêt."
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Packet Timeout Value",
+            "da": "Pakke-timeout",
+            "de": "Paket-Timeout-Wert",
+            "fr": "Valeur de temporisation des paquets"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 12,
@@ -276,7 +404,7 @@
         "de": "Zulässige analoge Stromquellen.",
         "fr": "Sources d'alimentation analogiques autorisées."
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -432,7 +560,7 @@
         "de": "Status der Funktionen F1-F8 im Analogmodus.",
         "fr": "État des fonctions F1-F8 en mode analogique."
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -634,7 +762,7 @@
         "de": "Status der Funktionen F0 und F9-F12 im Analogmodus.",
         "fr": "État des fonctions F0 et F9-F12 en mode analogique."
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -784,10 +912,22 @@
         "de": "Decoder-Sperre",
         "fr": "Verrouillage du décodeur"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Decoder Lock",
+            "da": "Dekoderlås",
+            "de": "Decoder-Sperre",
+            "fr": "Verrouillage du décodeur"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 16,
@@ -798,10 +938,22 @@
         "de": "Decoder-Sperr-ID",
         "fr": "ID de verrouillage du décodeur"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Decoder Lock ID",
+            "da": "Dekoder låse-ID",
+            "de": "Decoder-Sperr-ID",
+            "fr": "ID de verrouillage du décodeur"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 17,
@@ -812,10 +964,22 @@
         "de": "Erweiterte Adresse High-Byte",
         "fr": "Octet haut de l'adresse étendue"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Extended Address High Byte",
+            "da": "Lang adresse Høj byte",
+            "de": "Erweiterte Adresse High-Byte",
+            "fr": "Octet haut de l'adresse étendue"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 18,
@@ -826,10 +990,22 @@
         "de": "Erweiterte Adresse Low-Byte",
         "fr": "Octet bas de l'adresse étendue"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Extended Address Low Byte",
+            "da": "Lang adresse Lav byte",
+            "de": "Erweiterte Adresse Low-Byte",
+            "fr": "Octet bas de l'adresse étendue"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 19,
@@ -840,13 +1016,21 @@
         "de": "Mehrfachtraktionsadresse",
         "fr": "Adresse de composition"
       },
-      "value_bits": {
-        "from_bit": 0,
-        "to_bit": 6,
-        "min": 0,
-        "max": 127
-      },
-      "flag_bits": [
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 6,
+          "name": {
+            "en": "Consist Address",
+            "da": "Multitraktionadresse",
+            "de": "Mehrfachtraktionsadresse",
+            "fr": "Adresse de composition"
+          },
+          "value": {
+            "min": 0,
+            "max": 127
+          }
+        },
         {
           "bit": 7,
           "name": {
@@ -881,7 +1065,7 @@
         "de": "Mehrfachtraktion Funktionssteuerung #1",
         "fr": "Contrôle des fonctions de composition #1"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -1077,7 +1261,7 @@
         "de": "Mehrfachtraktion Funktionssteuerung #2",
         "fr": "Contrôle des fonctions de composition #2"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -1231,10 +1415,22 @@
         "de": "Beschleunigungsanpassung",
         "fr": "Ajustement de l'accélération"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Acceleration Adjustment",
+            "da": "Justering af acceleration",
+            "de": "Beschleunigungsanpassung",
+            "fr": "Ajustement de l'accélération"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 24,
@@ -1245,10 +1441,22 @@
         "de": "Bremsanpassung",
         "fr": "Ajustement de la décélération"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Deceleration Adjustment",
+            "da": "Justering af deacceleration",
+            "de": "Bremsanpassung",
+            "fr": "Ajustement de la décélération"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 25,
@@ -1259,10 +1467,22 @@
         "de": "Beschleunigungs-/Bremsanpassung",
         "fr": "Ajustement de l'accélération/décélération"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Acceleration / Deceleration Adjustment",
+            "da": "Justering af acceleration/bremsning",
+            "de": "Beschleunigungs-/Bremsanpassung",
+            "fr": "Ajustement de l'accélération/décélération"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 27,
@@ -1273,7 +1493,7 @@
         "de": "Automatische Bremskonfiguration",
         "fr": "Configuration du freinage automatique"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -1395,10 +1615,10 @@
       "cv": 28,
       "status": "recommended",
       "name": {
-        "en": "Bi-Directional Communication Config",
+        "en": "RailCom Communication Config",
         "da": "RailCom-konfiguration",
-        "de": "Bidirektionale Kommunikationskonfiguration",
-        "fr": "Configuration de communication bidirectionnelle"
+        "de": "RailCom Kommunikationskonfiguration",
+        "fr": "Configuration de communication RailCom"
       },
       "description": {
         "en": "Configures RailCom channels (requires CV29 bit 3 ON).",
@@ -1406,7 +1626,7 @@
         "de": "Konfiguriert RailCom-Kanäle (erfordert CV29 Bit 3 EIN).",
         "fr": "Configure les canaux RailCom (nécessite CV29 bit 3 activé)."
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -1493,7 +1713,7 @@
         "de": "Hauptkonfiguration für Richtung, Fahrstufen, Analog und Adressierung.",
         "fr": "Configuration principale pour la direction, les crans, l'analogique et l'adressage."
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -1672,10 +1892,22 @@
         "de": "Wenn der Decoder einen Fehlerzustand hat, enthält dieser CV den Fehlerzustand gemäß Herstellerangabe.",
         "fr": "Lorsque le décodeur présente une condition d'erreur, ce CV contient la condition d'erreur spécifiée par le fabricant."
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Error Information",
+            "da": "Fejlinformation",
+            "de": "Fehlerinformation",
+            "fr": "Informations d'erreur"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 31,
@@ -1686,10 +1918,22 @@
         "de": "Indizierte CV-Adresse High-Byte",
         "fr": "Octet haut de l'adresse CV indexée"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Indexed CV Address High Byte",
+            "da": "Indekseret CV-adresse Høj byte",
+            "de": "Indizierte CV-Adresse High-Byte",
+            "fr": "Octet haut de l'adresse CV indexée"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 32,
@@ -1700,10 +1944,22 @@
         "de": "Indizierte CV-Adresse Low-Byte",
         "fr": "Octet bas de l'adresse CV indexée"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Indexed CV Address Low Byte",
+            "da": "Indekseret CV-adresse Lav byte",
+            "de": "Indizierte CV-Adresse Low-Byte",
+            "fr": "Octet bas de l'adresse CV indexée"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 33,
@@ -1714,7 +1970,7 @@
         "de": "Zuordnung von F0 vorwärts zu Ausgängen",
         "fr": "Mappage de F0 avant vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -1910,7 +2166,7 @@
         "de": "Zuordnung von F0 rückwärts zu Ausgängen",
         "fr": "Mappage de F0 arrière vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -2106,7 +2362,7 @@
         "de": "Zuordnung von F1 zu Ausgängen",
         "fr": "Mappage de F1 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -2302,7 +2558,7 @@
         "de": "Zuordnung von F2 zu Ausgängen",
         "fr": "Mappage de F2 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -2498,7 +2754,7 @@
         "de": "Zuordnung von F3 zu Ausgängen",
         "fr": "Mappage de F3 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -2694,7 +2950,7 @@
         "de": "Zuordnung von F4 zu Ausgängen",
         "fr": "Mappage de F4 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -2890,7 +3146,7 @@
         "de": "Zuordnung von F5 zu Ausgängen",
         "fr": "Mappage de F5 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -3086,7 +3342,7 @@
         "de": "Zuordnung von F6 zu Ausgängen",
         "fr": "Mappage de F6 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -3282,7 +3538,7 @@
         "de": "Zuordnung von F7 zu Ausgängen",
         "fr": "Mappage de F7 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -3478,7 +3734,7 @@
         "de": "Zuordnung von F8 zu Ausgängen",
         "fr": "Mappage de F8 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -3674,7 +3930,7 @@
         "de": "Zuordnung von F9 zu Ausgängen",
         "fr": "Mappage de F9 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -3870,7 +4126,7 @@
         "de": "Zuordnung von F10 zu Ausgängen",
         "fr": "Mappage de F10 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -4066,7 +4322,7 @@
         "de": "Zuordnung von F11 zu Ausgängen",
         "fr": "Mappage de F11 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -4262,7 +4518,7 @@
         "de": "Zuordnung von F12 zu Ausgängen",
         "fr": "Mappage de F12 vers les sorties"
       },
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -4471,10 +4727,22 @@
         "de": "Anfahr-Kick",
         "fr": "Démarrage par impulsion"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Kick Start",
+            "da": "Kick start",
+            "de": "Anfahr-Kick",
+            "fr": "Démarrage par impulsion"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 66,
@@ -4485,10 +4753,22 @@
         "de": "Vorwärts-Trimmung",
         "fr": "Réglage avant"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Forward Trim",
+            "da": "Forlæns trim",
+            "de": "Vorwärts-Trimmung",
+            "fr": "Réglage avant"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv_range": {
@@ -4512,10 +4792,22 @@
         "de": "Rückwärts-Trimmung",
         "fr": "Réglage arrière"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Reverse Trim",
+            "da": "Baglæns trim",
+            "de": "Rückwärts-Trimmung",
+            "fr": "Réglage arrière"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv_range": {
@@ -4539,10 +4831,22 @@
         "de": "Benutzerkennung #1",
         "fr": "Identifiant utilisateur #1"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "User identifier #1",
+            "da": "Brugeridentifikation 1",
+            "de": "Benutzerkennung #1",
+            "fr": "Identifiant utilisateur #1"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 106,
@@ -4553,10 +4857,22 @@
         "de": "Benutzerkennung #2",
         "fr": "Identifiant utilisateur #2"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "User identifier #2",
+            "da": "Brugeridentifikation 2",
+            "de": "Benutzerkennung #2",
+            "fr": "Identifiant utilisateur #2"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv_range": {
@@ -4619,10 +4935,22 @@
         "de": "Decoder-Auslastung",
         "fr": "Charge du décodeur"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Decoder Load",
+            "da": "Dekoder belastning",
+            "de": "Decoder-Auslastung",
+            "fr": "Charge du décodeur"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 893,
@@ -4633,10 +4961,22 @@
         "de": "Dynamische Flags",
         "fr": "Indicateurs dynamiques"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Dynamic Flags",
+            "da": "Dynamiske indstillinger",
+            "de": "Dynamische Flags",
+            "fr": "Indicateurs dynamiques"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 894,
@@ -4647,10 +4987,22 @@
         "de": "Brennstoff/Kohle",
         "fr": "Carburant/Charbon"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Fuel/Coal",
+            "da": "Brændstof/kul",
+            "de": "Brennstoff/Kohle",
+            "fr": "Carburant/Charbon"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv": 895,
@@ -4661,10 +5013,22 @@
         "de": "Wasser",
         "fr": "Eau"
       },
-      "value_bits": {
-        "min": 0,
-        "max": 255
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Water",
+            "da": "Vand",
+            "de": "Wasser",
+            "fr": "Eau"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "cv_range": {

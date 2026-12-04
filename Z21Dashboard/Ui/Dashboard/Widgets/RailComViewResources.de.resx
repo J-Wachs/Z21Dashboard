@@ -120,8 +120,14 @@
   <data name="Address" xml:space="preserve">
     <value>Adresse</value>
   </data>
+  <data name="DontShowAgain" xml:space="preserve">
+    <value>Nicht erneut anzeigen</value>
+  </data>
   <data name="ErrorCount" xml:space="preserve">
     <value>Fehleranzahl</value>
+  </data>
+  <data name="FirmwareWarning" xml:space="preserve">
+    <value>Die angeschlossene Z21-Zentrale verwendet die Firmwareversion {0}. Das bedeutet, dass das Widget nur die Lokomotiven verfolgen kann, die Sie mit Z21Dashboard gesteuert haben. Um alle Lokomotiven zu verfolgen, aktualisieren Sie auf die neueste Firmware, die zum Zeitpunkt der Erstellung dieses Textes V1.43 ist.</value>
   </data>
   <data name="NA" xml:space="preserve">
     <value>N/A</value>

@@ -10,15 +10,21 @@
 @using Microsoft.Maui.Controls
 @using Z21Client
 @using Z21Client.Models
+@using Z21Dashboard.Application.Interfaces
 @using Z21Dashboard.Application.Models
-@using Z21Dashboard.Ui.Interfaces
-@using Z21Dashboard.Ui.Dashboard.SystemWidgets
+@using Z21Dashboard.Locomotives.Interfaces
+@using Z21Dashboard.Turnouts.Interfaces
 @using Z21Dashboard.Ui.Dashboard.Components
+@using Z21Dashboard.Ui.Dashboard.SystemWidgets
+@using Z21Dashboard.Ui.Interfaces
 @inject IZ21Client Z21Client
 @inject IStringLocalizer<DashboardResources> Localizer
 @inject IDocumentationService DocumentationService
 @inject IDashboardStateService DashboardStateService
 @inject IJSRuntime JSRuntime
+@inject ILocoOperatingTimeService LocoOperatingTimeService
+@inject IShutDownService ShutDownService
+@inject ITurnoutCounterService TurnoutCounterService
 @implements IAsyncDisposable
 
 <!-- Global Settings Button -->
@@ -288,6 +294,8 @@
         {
             _connectionState = ConnectionState.Connected;
             UpdateComponentParameters();
+            await LocoOperatingTimeService.LoadDataAndRefresh();
+            TurnoutCounterService.LoadData();
         }
         else
         {
@@ -325,6 +333,7 @@
 
     private async Task Disconnect()
     {
+        await ShutDownService.ShutDownAsync();
         await Z21Client.DisconnectAsync();
         UnsubscribeFromEvents();
 

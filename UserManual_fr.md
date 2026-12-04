@@ -31,6 +31,7 @@
 * [FAQ](#toc-19)
   * [Z21Dashboard fonctionne-t-il avec Z21 START newGen ?](#toc-20)
   * [Puis-je utiliser Z21Dashboard avec mon Digikeijs DR5000 ?](#toc-21)
+  * [J'ai deux centrales Z21. Puis-je me connecter aux deux en même temps ?](#toc-42)
   * [Mon DR5000 ne lit pas les CV sur la voie principale](#toc-22)
   * [Ma locomotive est équipée d'un décodeur Märklin mLD3/mSD3 et ne peut pas être lue sur la voie principale](#toc-23)
   * [Erreur de délai d'attente lors de la lecture des CV de ma locomotive équipée d'un décodeur Märklin mLD3/mSD3](#toc-24)
@@ -1371,6 +1372,51 @@ Z21Dashboard.
 
 Sélectionner le protocole Märklin Motorola pour une locomotive ou un
 aiguillage n’aura aucun effet.
+
+<a id="toc-42"></a>
+## J'ai deux centrales Z21. Puis-je me connecter aux deux en même temps ?
+
+Non, ce n'est pas possible. Z21Dashboard ne peut se connecter
+qu'à une seule centrale Z21 à la fois. Vous devez donc choisir
+la centrale Z21 à laquelle vous souhaitez vous connecter.
+
+Vous pouvez passer de l'une à l'autre en cliquant sur le bouton
+« Déconnecter » et en saisissant l'adresse IP de l'autre
+centrale Z21.
+
+Si vous possédez plusieurs centrales Z21, veuillez tenir
+compte des points suivants :
+
+* **Locomotives** : elles seront partagées entre les deux
+  centrales Z21. Cela signifie que si vous faites circuler une
+  locomotive sur une centrale Z21, elle sera toujours affichée
+  lorsque vous vous connecterez à l'autre centrale Z21.
+  Cependant, vous ne pourrez pas contrôler cette locomotive
+  depuis l'autre Z21.
+
+  Si vous avez des locomotives ayant la même adresse sur deux
+  réseaux ferroviaires différents, le temps de fonctionnement
+  sera comptabilisé pour les deux locomotives, ce qui donnera
+  des valeurs erronées. La solution consiste à attribuer une
+  adresse différente à l'une des locomotives afin qu'elles
+  n'aient plus la même adresse.
+
+* **Aiguillages** : ils seront partagés entre les deux centrales
+  Z21. Cela signifie que si vous actionnez un aiguillage sur
+  une centrale Z21, il sera toujours affiché lorsque vous vous
+  connecterez à l'autre centrale Z21. Cependant, vous ne
+  pourrez pas actionner cet aiguillage depuis l'autre Z21.
+
+  Si vous avez des aiguillages ayant la même adresse sur deux
+  réseaux ferroviaires différents, le nombre de changements
+  sera comptabilisé pour les deux aiguillages, ce qui donnera
+  des valeurs erronées. La solution consiste à attribuer une
+  adresse différente à l'un des aiguillages afin qu'ils n'aient
+  plus la même adresse.
+
+Si vous possédez deux réseaux ferroviaires ou plus et que cela
+vous pose problème, n'hésitez pas à le signaler dans la section
+« Issues » du dépôt du projet.
 
 <a id="toc-22"></a>
 ## Mon Digikeijs DR5000 ne lit pas les CV sur la voie principale

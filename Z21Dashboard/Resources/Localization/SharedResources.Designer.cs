@@ -124,6 +124,15 @@ namespace Z21Dashboard.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Information about CV {0} bit {1} to {2} was not found. Operation aborted.
+        /// </summary>
+        public static string CvMetadataBitsNotFound {
+            get {
+                return ResourceManager.GetString("CvMetadataBitsNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Information about cv-address {0} was not found. Operation aborted.
         /// </summary>
         public static string CvMetadataNotFound {
@@ -156,6 +165,15 @@ namespace Z21Dashboard.Resources.Localization {
         public static string CVSyncError {
             get {
                 return ResourceManager.GetString("CVSyncError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value &apos;{0}&apos; of cv {1} is not a valid value..
+        /// </summary>
+        public static string CvValueNotValid {
+            get {
+                return ResourceManager.GetString("CvValueNotValid", resourceCulture);
             }
         }
         
@@ -349,14 +367,14 @@ namespace Z21Dashboard.Resources.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The local decoder folder is not configured.
+        ///   Looks up a localized string similar to The local decoder folder is not configured..
         /// </summary>
         public static string LocalDecoderFolderNotConfigured {
             get {
                 return ResourceManager.GetString("LocalDecoderFolderNotConfigured", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Local folder for decoder files does not exist. The folder is &apos;{0}&apos;.
         /// </summary>

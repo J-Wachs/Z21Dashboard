@@ -20,7 +20,9 @@ public class LocoMetadataService : ILocoMetadataService
     /// </summary>
     public event Action? OnMetadataUpdated;
 
-    public LocoMetadataService(IAppDataService appDataService, ILocoDefinitionService locoDefinitionService)
+    public LocoMetadataService(
+        IAppDataService appDataService,
+        ILocoDefinitionService locoDefinitionService)
     {
         _appDataService = appDataService;
         _locoDefinitionService = locoDefinitionService;
@@ -35,7 +37,10 @@ public class LocoMetadataService : ILocoMetadataService
     }
 
     /// <inheritdoc/>
-    public async Task<string> GetDisplayNameAsync(ushort locoAddress, bool prefixWithAddress)
+    public async Task<string> GetDisplayNameAsync(
+        ushort locoAddress,
+        bool prefixWithAddress
+        )
     {
         // First check if there is a locomotive defined with this address.
         var result = await _locoDefinitionService.GetLocomotiveByAddressAsync(locoAddress);
@@ -83,6 +88,13 @@ public class LocoMetadataService : ILocoMetadataService
         }
 
         _appDataService.SaveData(LocoMetadataStorageKey, _locoMetadata);
+        OnMetadataUpdated?.Invoke();
+        await Task.CompletedTask;
+    }
+    
+    /// <inheritdoc/>
+    public async Task TriggerMetadataChanged()
+    {
         OnMetadataUpdated?.Invoke();
         await Task.CompletedTask;
     }

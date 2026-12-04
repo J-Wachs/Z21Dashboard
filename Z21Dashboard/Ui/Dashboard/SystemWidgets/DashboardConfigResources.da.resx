@@ -168,4 +168,25 @@
   <data name="NoFolderSelected" xml:space="preserve">
     <value>Ingen mappe valgt.</value>
   </data>
+  <data name="ShutDownOption" xml:space="preserve">
+    <value>Handling ved lukning</value>
+  </data>
+  <data name="ShutDownOption_None" xml:space="preserve">
+    <value>Gør ingenting</value>
+  </data>
+  <data name="ShutDownOption_EmgStop" xml:space="preserve">
+    <value>Nødstop</value>
+  </data>
+  <data name="ShutDownOption_EmgStopSetSpeed0" xml:space="preserve">
+    <value>Nødstop og sæt alle lokomotivernes hastighed til 0*</value>
+  </data>
+  <data name="ShutDownOption_TrkPwrOff" xml:space="preserve">
+    <value>Sluk for strømmen til sporet</value>
+  </data>
+  <data name="ShutDownOption_TrkPwrOffSetSpeed0" xml:space="preserve">
+    <value>Sluk for strømmen til sporet og sæt alle lokomotivernes hastighed til 0*</value>
+  </data>
+  <data name="ShutDownOption_Remark" xml:space="preserve">
+    <value>Indstillinger markeret med * kan indstille hastigheden på Z21-centralstationer og på z21-centralstationer, der er låst op.</value>
+  </data>
 </root>

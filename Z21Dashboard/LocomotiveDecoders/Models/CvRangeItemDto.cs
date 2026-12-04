@@ -2,7 +2,7 @@
 
 namespace Z21Dashboard.LocomotiveDecoders.Models;
 
-public class CvRangeDto : CvDefinitionItemDto
+public class CvRangeItemDto : CvDefinitionItemDto
 {
     [JsonPropertyName("cv_start")]
     public ushort CvStart { get; set; }

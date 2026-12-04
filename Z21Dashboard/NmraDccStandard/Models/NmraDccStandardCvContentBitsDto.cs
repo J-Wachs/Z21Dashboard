@@ -2,7 +2,7 @@
 
 namespace Z21Dashboard.NmraDccStandard.Models;
 
-public class NmraDccStandardCvFlagBitDto
+public class NmraDccStandardCvContentBitsDto
 {
     [JsonPropertyName("bit")]
     public required byte Bit { get; set; }
@@ -12,6 +12,9 @@ public class NmraDccStandardCvFlagBitDto
 
     [JsonPropertyName("name")]
     public required Dictionary<string, string> Name { get; set; }
+
+    [JsonPropertyName("value")]
+    public NmraDccStandardCvValueDto? Value { get; set; }
 
     [JsonPropertyName("values")]
     public Dictionary<byte, Dictionary<string, string>>? Values { get; set; }

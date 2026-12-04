@@ -19,7 +19,10 @@ internal class CvBitInPage : IEquatable<CvBitInPage>
             return false;
         }
 
-        if (ReferenceEquals(this, other)) return true;
+        if (ReferenceEquals(this, other))
+        {
+            return true; 
+        }
 
         return Cv == other.Cv && FromBit == other.FromBit && ToBit == other.ToBit;
     }

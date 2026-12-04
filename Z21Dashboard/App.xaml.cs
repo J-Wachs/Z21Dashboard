@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Localization;
 using Z21Client;
+using Z21Dashboard.Application.Interfaces;
 using Z21Dashboard.Locomotives.Interfaces;
 using Z21Dashboard.Ui.Interfaces;
 using Z21Dashboard.Ui.Services;
@@ -163,6 +164,16 @@ public partial class App : Microsoft.Maui.Controls.Application
         {
             disposableTimeService.Dispose();
         }
+
+        // What to do when closing down the Central station.
+        var shutDownService = services.GetService<IShutDownService>();
+        if (shutDownService is not null)
+        {
+            // Use Task.Run(...).Wait() to ensure the async operation completes
+            // before the application process terminates.
+            Task.Run(async () => await shutDownService.ShutDownAsync()).Wait();
+        }
+
 
         // Disconnect the Z21 client gracefully.
         var z21Client = services.GetService<IZ21Client>();

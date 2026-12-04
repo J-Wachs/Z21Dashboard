@@ -30,6 +30,7 @@
 *   [FAQ (Frequently Asked Questions)](#faq-frequently-asked-questions)
     *   [Will Z21Dashboard work with Z21 START newGen?](#will-z21dashboard-work-with-z21-start-newgen)
     *   [Can I use Z21Dashboard with my Digikeijs DR5000?](#can-i-use-z21dashboard-with-my-digikeijs-dr5000)
+    *   [I have two Z21 command stations. Can I connect to both at the same time?](#i-have-two-z21-command-stations-can-i-connect-to-both-at-the-same-time)
     *   [My Digikeijs DR5000 will not read CV addresses on the main track](#my-digikeijs-dr5000-will-not-read-cv-addresses-on-the-main-track)
     *   [My locomotive is equipped with a Märklin mLD3/mSD3 decoder and cannot be read on the main track](#my-locomotive-is-equipped-with-a-märklin-mld3-msd3-decoder-and-cannot-be-read-on-the-main-track)
     *   [Timeout error when I try to read CVs from my locomotive with a Märklin mLD3/mSD3 decoder](#timeout-error-when-i-try-to-read-cvs-from-my-locomotive-with-a-märklin-mld3-msd3-decoder)
@@ -821,6 +822,46 @@ central station. Since DR5000 firmware 1.6.3, in the Z21 protocol, corresponds t
 firmware version 1.29, it cannot be queried about which protocols are enabled. You will therefore see both
 DCC and Märklin Motorola protocols in Z21Dashboard. Selecting the Märklin Motorola protocol for locomotives or
 turnouts will have no effect.
+
+## I have two Z21 command stations. Can I connect to both at the same time?
+
+No, you cannot. Z21Dashboard can only connect to one Z21 command
+station at a time. You must therefore choose which Z21 command
+station you want to connect to.
+
+You can switch between them by clicking the "Disconnect" button
+and entering the IP address of the other Z21 command station.
+
+If you have multiple Z21 command stations, please note the
+following:
+
+* **Locomotives** will be shared between the two Z21 command
+  stations. This means that if you operate a locomotive on one
+  Z21 command station, it will still be displayed when you
+  connect to the other Z21 command station. However, you cannot
+  control the locomotive from the other Z21.
+
+  If you have locomotives with the same address on two different
+  layouts, the running time will be recorded for both locomotives,
+  resulting in misleading values. The solution is to assign a
+  different address to one of the locomotives so that they no
+  longer share the same address.
+
+* **Turnouts** will be shared between the two Z21 command
+  stations. This means that if you operate a turnout on one
+  Z21 command station, it will still be displayed when you
+  connect to the other Z21 command station. However, you cannot
+  operate the turnout from the other Z21.
+
+  If you have turnouts with the same address on two different
+  layouts, the number of operations will be recorded for both
+  turnouts, resulting in misleading values. The solution is to
+  assign a different address to one of the turnouts so that
+  they no longer share the same address.
+
+If you have two or more layouts and this causes problems,
+please feel free to report it in the project's repository
+under "Issues".
 
 ## My Digikeijs DR5000 will not read CV addresses on the main track
 

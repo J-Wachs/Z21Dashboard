@@ -30,6 +30,7 @@
 *   [FAQ (Häufig gestellte Fragen)](#faq-häufig-gestellte-fragen)
     *   [Funktioniert Z21Dashboard mit Z21 START newGen?](#funktioniert-z21dashboard-mit-z21-start-newgen)
     *   [Kann ich Z21Dashboard mit meiner Digikeijs DR5000 verwenden?](#kann-ich-z21dashboard-mit-meiner-digikeijs-dr5000-verwenden)
+    *   [Ich habe zwei Z21-Zentralen. Kann ich mich gleichzeitig mit beiden verbinden?](#ich-habe-zwei-z21-zentralen-kann-ich-mich-gleichzeitig-mit-beiden-verbinden)
     *   [Meine Digikeijs DR5000 kann CV-Adressen auf dem Hauptgleis nicht lesen](#meine-digikeijs-dr5000-kann-cv-adressen-auf-dem-hauptgleis-nicht-lesen)
     *   [Meine Lokomotive ist mit einem Märklin mLD3/mSD3-Decoder ausgestattet und kann auf dem Hauptgleis nicht ausgelesen werden](#meine-lokomotive-ist-mit-einem-märklin-mld3-msd3-decoder-ausgestattet-und-kann-auf-dem-hauptgleis-nicht-ausgelesen-werden)
     *   [Timeout-Fehler beim Auslesen von CVs meiner Lokomotive mit einem Märklin mLD3/mSD3-Decoder](#timeout-fehler-beim-auslesen-von-cvs-meiner-lokomotive-mit-einem-märklin-mld3-msd3-decoder)
@@ -959,6 +960,51 @@ kann sie nicht abgefragt werden, welche Protokolle aktiviert sind.
 
 DCC- und Märklin-Motorola-Protokolle können in Z21Dashboard ausgewählt werden. Die Auswahl des
 Märklin-Motorola-Protokolls für Lokomotiven oder Weichen hat jedoch keine Wirkung.
+
+## Ich habe zwei Z21-Zentralen. Kann ich mich gleichzeitig mit beiden verbinden?
+
+Nein, das ist nicht möglich. Z21Dashboard kann immer nur eine
+Z21-Zentrale gleichzeitig verbinden. Sie müssen daher auswählen,
+mit welcher Z21-Zentrale Sie sich verbinden möchten.
+
+Sie können zwischen den Zentralen wechseln, indem Sie auf die
+Schaltfläche "Verbindung trennen" klicken und die IP-Adresse
+der anderen Z21-Zentrale eingeben.
+
+Wenn Sie mehrere Z21-Zentralen besitzen, beachten Sie bitte
+Folgendes:
+
+* **Lokomotiven** werden zwischen den beiden Z21-Zentralen
+  gemeinsam genutzt. Das bedeutet, dass eine Lokomotive, die
+  Sie über die eine Z21-Zentrale steuern, weiterhin angezeigt
+  wird, wenn Sie sich mit der anderen Z21-Zentrale verbinden.
+  Sie können die Lokomotive jedoch nicht über die andere
+  Z21 steuern.
+
+  Wenn Sie Lokomotiven mit derselben Adresse auf zwei
+  verschiedenen Anlagen haben, wird die Betriebszeit für beide
+  Lokomotiven erfasst. Dadurch entstehen irreführende Werte.
+  Die Lösung besteht darin, einer der Lokomotiven eine andere
+  Adresse zuzuweisen, sodass sie nicht mehr dieselbe Adresse
+  haben.
+
+* **Weichen** werden zwischen den beiden Z21-Zentralen
+  gemeinsam genutzt. Das bedeutet, dass eine Weiche, die Sie
+  über die eine Z21-Zentrale schalten, weiterhin angezeigt
+  wird, wenn Sie sich mit der anderen Z21-Zentrale verbinden.
+  Sie können die Weiche jedoch nicht über die andere
+  Z21 schalten.
+
+  Wenn Sie Weichen mit derselben Adresse auf zwei
+  verschiedenen Anlagen haben, wird die Anzahl der
+  Schaltvorgänge für beide Weichen erfasst. Dadurch entstehen
+  irreführende Werte. Die Lösung besteht darin, einer der
+  Weichen eine andere Adresse zuzuweisen, sodass sie nicht
+  mehr dieselbe Adresse haben.
+
+Wenn Sie zwei oder mehr Anlagen haben und dies zu Problemen
+führt, können Sie gerne einen entsprechenden Hinweis im
+Bereich "Issues" des Projekt-Repositories hinterlassen.
 
 ## Meine Digikeijs DR5000 kann CV-Adressen auf dem Hauptgleis nicht lesen
 

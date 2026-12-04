@@ -23,17 +23,14 @@ public class NmraDccStandardCvDefinitionDto
     [JsonPropertyName("description")]
     public Dictionary<string, string>? Description { get; set; }
 
-    [JsonPropertyName("value_bits")]
-    public NmraDccStandardCvValueBitsDto? ValueBits { get; set; }
-
-    [JsonPropertyName("flag_bits")]
-    public List<NmraDccStandardCvFlagBitDto>? FlagBits { get; set; }
-
     [JsonPropertyName("default_value")]
     public byte? DefaultValue { get; set; }
 
     [JsonPropertyName("readonly")]
     public bool? ReadOnly { get; set; } = false;
+
+    [JsonPropertyName("content_bits")]
+    public List<NmraDccStandardCvContentBitsDto> ContentBits { get; set; } = [];
 
     /// <summary>
     /// Helper method to safely retrieve the name in a specific language.
@@ -83,44 +80,39 @@ public class NmraDccStandardCvDefinitionDto
     /// <returns>The description string or fallback.</returns>
     public string GetBitDescription(int bit, string langCode)
     {
-        if (FlagBits is null)
+        var contentBits = ContentBits.FirstOrDefault(x => x.Bit == bit);
+        if (contentBits is null)
         {
             return string.Empty;
         }
 
-        var flagBits = FlagBits.FirstOrDefault(x => x.Bit == bit);
-        if (flagBits is not null)
+        string fullNameOfBit = string.Empty;
+        if (contentBits.Name.TryGetValue(langCode, out var nameOfBit))
         {
-            string fullNameOfBit = string.Empty;
-            if (flagBits.Name.TryGetValue(langCode, out var nameOfBit))
+            fullNameOfBit = nameOfBit;
+            if (contentBits.Values is not null)
             {
-                fullNameOfBit = nameOfBit;
-                if (flagBits.Values is not null)
+                bool hasSetSeperator = false;
+                string? description = null;
+                if (contentBits.Values.TryGetValue(0, out Dictionary<string, string>? bitValue))
                 {
-                    bool hasSetSeperator = false;
-                    string? description = null;
-                    if (flagBits.Values.TryGetValue(0, out Dictionary<string, string>? bitValue))
+                    if (bitValue.TryGetValue(langCode, out description))
                     {
-                        if (bitValue.TryGetValue(langCode, out description))
-                        {
-                            fullNameOfBit += ": 0=" + description;
-                            hasSetSeperator = true;
-                        }
+                        fullNameOfBit += ": 0=" + description;
+                        hasSetSeperator = true;
                     }
-                    if (flagBits.Values.TryGetValue(1, out bitValue))
+                }
+                if (contentBits.Values.TryGetValue(1, out bitValue))
+                {
+                    if (bitValue.TryGetValue(langCode, out description))
                     {
-                        if (bitValue.TryGetValue(langCode, out description))
-                        {
-                            fullNameOfBit += (hasSetSeperator ? ", 1=" : ": 1=") + description;
-                        }
+                        fullNameOfBit += (hasSetSeperator ? ", 1=" : ": 1=") + description;
                     }
                 }
             }
-
-            return fullNameOfBit;
         }
 
-        return string.Empty;
+        return fullNameOfBit;
     }
 
     /// <summary>
@@ -131,16 +123,13 @@ public class NmraDccStandardCvDefinitionDto
     /// <returns></returns>
     public string GetBitName(Bits bit, string langCode)
     {
-        if (FlagBits is not null)
+        var contentBits = ContentBits.FirstOrDefault(x => x.Bit == (int)bit);
+        if (contentBits is not null)
         {
-            var flagBits = FlagBits.FirstOrDefault(x => x.Bit == (int)bit);
-            if (flagBits is not null)
+            string fullNameOfBit = string.Empty;
+            if (contentBits.Name.TryGetValue(langCode, out var nameOfBit))
             {
-                string fullNameOfBit = string.Empty;
-                if (flagBits.Name.TryGetValue(langCode, out var nameOfBit))
-                {
-                    return nameOfBit;
-                }
+                return nameOfBit;
             }
         }
 

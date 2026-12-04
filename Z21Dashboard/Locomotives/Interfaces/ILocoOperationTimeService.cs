@@ -38,6 +38,12 @@ internal interface ILocoOperatingTimeService
     IEnumerable<TrackedLocoTime> GetTrackedLocos();
 
     /// <summary>
+    /// Loads data and refreshes the relevant state.
+    /// </summary>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    Task LoadDataAndRefresh();
+
+    /// <summary>
     /// Resets the service counter for a specific locomotive back to zero.
     /// </summary>
     /// <param name="locoAddress">The address of the locomotive to reset.</param>

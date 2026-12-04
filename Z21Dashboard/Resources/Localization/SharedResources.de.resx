@@ -138,6 +138,9 @@
   <data name="CvMetadataNotFound" xml:space="preserve">
     <value>Informationen zur CV-Adresse {0} wurden nicht gefunden. Vorgang abgebrochen</value>
   </data>
+  <data name="CvMetadataBitsNotFound" xml:space="preserve">
+    <value>Informationen zu CV {0}, Bit {1} bis {2}, wurden nicht gefunden. Vorgang abgebrochen</value>
+  </data>
   <data name="CvMetadataValueBitsMissing" xml:space="preserve">
     <value>Informationen zu ValueBits fehlen für CV {0}</value>
   </data>
@@ -146,6 +149,9 @@
   </data>
   <data name="CvValueOutsideRange" xml:space="preserve">
     <value>Der Wert '{0}' von CV {1} liegt außerhalb des gültigen Bereichs '{2}' bis '{3}'</value>
+  </data>
+  <data name="CvValueNotValid" xml:space="preserve">
+    <value>Der Wert '{0}' von CV {1} ist kein gültiger Wert.</value>
   </data>
   <data name="DecoderfileDoesNotExist" xml:space="preserve">
     <value>Die Dekoderdefinitionsdatei '{0}' existiert nicht</value>

@@ -13,8 +13,7 @@
     {
       "type": "cv_single",
       "cv": 1,
-      "source": "nmra",
-      "default_value": 3
+      "source": "nmra"
     },
     {
       "type": "cv_single",
@@ -43,34 +42,19 @@
     {
       "type": "cv_single",
       "cv": 7,
-      "source": "nmra",
-      "readonly": true
+      "source": "nmra"
     },
     {
       "type": "cv_single",
       "cv": 8,
       "source": "nmra",
-      "default_value": 151,
-      "value_bits": {
-        "min": 151,
-        "max": 151,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "readonly": true
+      "default_value": 151
     },
     {
       "type": "cv_single",
       "cv": 9,
       "source": "nmra",
-      "default_value": 40,
-      "value_bits": {
-        "min": 10,
-        "max": 50,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "readonly": true
+      "default_value": 40
     },
     {
       "type": "cv_single",
@@ -82,8 +66,14 @@
       "type": "cv_single",
       "cv": 14,
       "source": "custom",
+      "name": {
+        "en": "Analog Function Status F0,F9-F15",
+        "da": "Analog Funktion Status F0,F9-F15",
+        "de": "Analoger Funktionsstatus F0,F9-F15",
+        "fr": "État des fonctions analogiques F0,F9-F15"
+      },
       "default_value": 1,
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -274,61 +264,31 @@
       "type": "cv_single",
       "cv": 15,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 0
     },
     {
       "type": "cv_single",
       "cv": 16,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 0
     },
     {
       "type": "cv_single",
       "cv": 17,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 192
     },
     {
       "type": "cv_single",
       "cv": 18,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 0
     },
     {
       "type": "cv_single",
       "cv": 19,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 0
     },
     {
       "type": "cv_single",
@@ -346,21 +306,13 @@
       "type": "cv_single",
       "cv": 23,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 127
-      }
+      "default_value": 0
     },
     {
       "type": "cv_single",
       "cv": 24,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 127
-      }
+      "default_value": 0
     },
     {
       "type": "cv_single",
@@ -373,7 +325,7 @@
         "fr": "Mode de freinage"
       },
       "default_value": 28,
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -589,7 +541,7 @@
         "fr": "Sélection du protocole"
       },
       "default_value": 15,
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -695,7 +647,7 @@
         "fr": "Configuration étendue n°1"
       },
       "default_value": 19,
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -824,7 +776,7 @@
         "fr": "Mode analogique"
       },
       "default_value": 3,
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -900,235 +852,243 @@
       "type": "cv_single",
       "cv": 51,
       "source": "custom",
-      "name": {
-        "en": "«K Slow» Cutoff",
-        "da": "«K Slow»-afbrydelse",
-        "de": "Abschaltung «K Slow»",
-        "fr": "Coupure «K Slow»"
-      },
       "default_value": 10,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Internal Speedstep, until «K Slow» is active",
-        "da": "Internt hastighedstrin, indtil «K Slow» er aktiv",
-        "de": "Interne Fahrstufe, bis «K Slow» aktiv ist",
-        "fr": "Cran de vitesse interne jusqu’à l’activation de «K Slow»"
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "«K Slow» Cutoff",
+            "da": "«K Slow»-afbrydelse",
+            "de": "Abschaltung «K Slow»",
+            "fr": "Coupure «K Slow»"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 52,
       "source": "custom",
-      "name": {
-        "en": "BEMF Param. «K Slow»",
-        "da": "Mod-EMK-parameter «K Slow»",
-        "de": "Gegen-EMK-Parameter «K Slow»",
-        "fr": "Paramètre de FEM inverse «K Slow»"
-      },
       "default_value": 10,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "«K» -Portion of the PI-Controller valid for lower speed steps",
-        "da": "«K»-andel af PI-regulatoren, som gælder for de lavere hastighedstrin",
-        "de": "«K»-Anteil des PI-Reglers für niedrige Fahrstufen",
-        "fr": "Part «K» du régulateur PI valable pour les crans de vitesse inférieurs"
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "BEMF Param. «K Slow»",
+            "da": "Mod-EMK-parameter «K Slow»",
+            "de": "Gegen-EMK-Parameter «K Slow»",
+            "fr": "Paramètre de FEM inverse «K Slow»"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 53,
       "source": "custom",
-      "name": {
-        "en": "Control Reference voltage",
-        "da": "Reguleringsreferencespænding",
-        "de": "Regelungsreferenzspannung",
-        "fr": "Tension de référence de régulation"
-      },
       "default_value": 130,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Defines the Back EMF voltage, which the motor should generate at maximum speed. The higher the efficiency of the motor, the higher this value may be set. If the engine does not reach maximum speed, reduce this parameter.",
-        "da": "Definerer den mod-EMK-spænding, som motoren skal generere ved maksimal hastighed. Jo højere motorens virkningsgrad er, desto højere kan denne værdi indstilles. Hvis lokomotivet ikke når maksimal hastighed, skal denne parameter reduceres.",
-        "de": "Legt die Gegen-EMK-Spannung fest, die der Motor bei Höchstgeschwindigkeit erzeugen soll. Je höher der Wirkungsgrad des Motors, desto höher kann dieser Wert eingestellt werden. Erreicht die Lokomotive die Höchstgeschwindigkeit nicht, muss dieser Parameter verringert werden.",
-        "fr": "Définit la tension de FEM inverse que le moteur doit générer à vitesse maximale. Plus le rendement du moteur est élevé, plus cette valeur peut être réglée haut. Si la locomotive n’atteint pas la vitesse maximale, réduisez ce paramètre."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Control Reference voltage",
+            "da": "Reguleringsreferencespænding",
+            "de": "Regelungsreferenzspannung",
+            "fr": "Tension de référence de régulation"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 54,
       "source": "custom",
-      "name": {
-        "en": "Load control Parameter «K»",
-        "da": "Belastningsreguleringsparameter «K»",
-        "de": "Lastregelungsparameter «K»",
-        "fr": "Paramètre «K» de régulation de charge"
-      },
       "default_value": 50,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "«K»–component of the internal PI-controller. Defines the effect of load control. The higher the value, the stronger the effect of Back EMF control.",
-        "da": "«K»-komponenten i den interne PI-regulator. Definerer virkningen af belastningsreguleringen. Jo højere værdien er, desto kraftigere virker mod-EMK-reguleringen.",
-        "de": "«K»-Komponente des internen PI-Reglers. Bestimmt die Wirkung der Lastregelung. Je höher der Wert, desto stärker wirkt die Gegen-EMK-Regelung.",
-        "fr": "Composante «K» du régulateur PI interne. Définit l’effet de la régulation de charge. Plus la valeur est élevée, plus la régulation par FEM inverse est forte."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Load control Parameter «K»",
+            "da": "Belastningsreguleringsparameter «K»",
+            "de": "Lastregelungsparameter «K»",
+            "fr": "Paramètre «K» de régulation de charge"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 55,
       "source": "custom",
-      "name": {
-        "en": "Load control Parameter «I»",
-        "da": "Belastningsreguleringsparameter «I»",
-        "de": "Lastregelungsparameter «I»",
-        "fr": "Paramètre «I» de régulation de charge"
-      },
       "default_value": 100,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "«I»–component of the internal PI-controller. Defines the momentum (inertia) of the motor. The higher the momentum of the motor (large flywheel or bigger motor), the lower this value has to be set.",
-        "da": "«I»-komponenten i den interne PI-regulator. Definerer motorens inertimoment. Jo større motorens inertimoment er (stort svinghjul eller større motor), desto lavere skal denne værdi indstilles.",
-        "de": "«I»-Komponente des internen PI-Reglers. Bestimmt das Trägheitsmoment des Motors. Je größer das Trägheitsmoment des Motors ist (großes Schwungrad oder größerer Motor), desto niedriger muss dieser Wert eingestellt werden.",
-        "fr": "Composante «I» du régulateur PI interne. Définit l’inertie du moteur. Plus l’inertie du moteur est élevée (grand volant d’inertie ou moteur plus gros), plus cette valeur doit être réglée bas."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Load control Parameter «I»",
+            "da": "Belastningsreguleringsparameter «I»",
+            "de": "Lastregelungsparameter «I»",
+            "fr": "Paramètre «I» de régulation de charge"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 56,
       "source": "custom",
-      "name": {
-        "en": "BEMF Influence at VMin",
-        "da": "Mod-EMK-indflydelse ved VMin",
-        "de": "Gegen-EMK-Einfluss bei VMin",
-        "fr": "Influence de la FEM inverse à VMin"
-      },
       "default_value": 255,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "0 – 100 % Defines the “Strengh” of the BEMF at minimum speed step.",
-        "da": "0–100 % definerer styrken af mod-EMK-reguleringen ved det laveste hastighedstrin.",
-        "de": "0–100 % legt die Stärke der Gegen-EMK-Regelung bei der niedrigsten Fahrstufe fest.",
-        "fr": "0–100 % définit l’intensité de la régulation par FEM inverse au cran de vitesse minimal."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "BEMF Influence at VMin",
+            "da": "Mod-EMK-indflydelse ved VMin",
+            "de": "Gegen-EMK-Einfluss bei VMin",
+            "fr": "Influence de la FEM inverse à VMin"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 57,
       "source": "custom",
-      "name": {
-        "en": "Steam chuff synchronisation #1",
-        "da": "Synkronisering af dampslag #1",
-        "de": "Dampfschlag-Synchronisierung #1",
-        "fr": "Synchronisation des coups d’échappement vapeur n°1"
-      },
       "default_value": 30,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Steam chuff synchronisation #1",
+            "da": "Synkronisering af dampslag #1",
+            "de": "Dampfschlag-Synchronisierung #1",
+            "fr": "Synchronisation des coups d’échappement vapeur n°1"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 58,
       "source": "custom",
-      "name": {
-        "en": "Steam chuff synchronisation #2",
-        "da": "Synkronisering af dampslag #2",
-        "de": "Dampfschlag-Synchronisierung #2",
-        "fr": "Synchronisation des coups d’échappement vapeur n°2"
-      },
       "default_value": 20,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Steam chuff synchronisation #2",
+            "da": "Synkronisering af dampslag #2",
+            "de": "Dampfschlag-Synchronisierung #2",
+            "fr": "Synchronisation des coups d’échappement vapeur n°2"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 63,
       "source": "custom",
-      "name": {
-        "en": "Sound volume «Master»",
-        "da": "Samlet lydstyrke «Master»",
-        "de": "Gesamtlautstärke «Master»",
-        "fr": "Volume général «Master»"
-      },
       "default_value": 128,
-      "value_bits": {
-        "min": 0,
-        "max": 192,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound volume «Master»",
+            "da": "Samlet lydstyrke «Master»",
+            "de": "Gesamtlautstärke «Master»",
+            "fr": "Volume général «Master»"
+          },
+          "value": {
+            "min": 0,
+            "max": 192
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 64,
       "source": "custom",
-      "name": {
-        "en": "Brake sound threshold «Brake On»",
-        "da": "Tærskel for bremselyd «Bremse til»",
-        "de": "Schwelle für Bremsgeräusch «Bremse ein»",
-        "fr": "Seuil du son de freinage «Frein activé»"
-      },
       "default_value": 60,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake sound threshold «Brake On»",
+            "da": "Tærskel for bremselyd «Bremse til»",
+            "de": "Schwelle für Bremsgeräusch «Bremse ein»",
+            "fr": "Seuil du son de freinage «Frein activé»"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 65,
       "source": "custom",
-      "name": {
-        "en": "Brake sound threshold «Brake Off»",
-        "da": "Tærskel for bremselyd «Bremse fra»",
-        "de": "Schwelle für Bremsgeräusch «Bremse aus»",
-        "fr": "Seuil du son de freinage «Frein désactivé»"
-      },
       "default_value": 7,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake sound threshold «Brake Off»",
+            "da": "Tærskel for bremselyd «Bremse fra»",
+            "de": "Schwelle für Bremsgeräusch «Bremse aus»",
+            "fr": "Seuil du son de freinage «Frein désactivé»"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
@@ -1140,505 +1100,617 @@
       "type": "cv_single",
       "cv": 67,
       "source": "custom",
-      "name": {
-        "en": "Speed step 1",
-        "da": "Hastighedstrin 1",
-        "de": "Fahrstufe 1",
-        "fr": "Cran de vitesse 1"
-      },
       "default_value": 3,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 1",
+            "da": "Hastighedstrin 1",
+            "de": "Fahrstufe 1",
+            "fr": "Cran de vitesse 1"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 68,
       "source": "custom",
-      "name": {
-        "en": "Speed step 2",
-        "da": "Hastighedstrin 2",
-        "de": "Fahrstufe 2",
-        "fr": "Cran de vitesse 2"
-      },
       "default_value": 3,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 2",
+            "da": "Hastighedstrin 2",
+            "de": "Fahrstufe 2",
+            "fr": "Cran de vitesse 2"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 69,
       "source": "custom",
-      "name": {
-        "en": "Speed step 3",
-        "da": "Hastighedstrin 3",
-        "de": "Fahrstufe 3",
-        "fr": "Cran de vitesse 3"
-      },
       "default_value": 5,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 3",
+            "da": "Hastighedstrin 3",
+            "de": "Fahrstufe 3",
+            "fr": "Cran de vitesse 3"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 70,
       "source": "custom",
-      "name": {
-        "en": "Speed step 4",
-        "da": "Hastighedstrin 4",
-        "de": "Fahrstufe 4",
-        "fr": "Cran de vitesse 4"
-      },
       "default_value": 8,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 4",
+            "da": "Hastighedstrin 4",
+            "de": "Fahrstufe 4",
+            "fr": "Cran de vitesse 4"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 71,
       "source": "custom",
-      "name": {
-        "en": "Speed step 5",
-        "da": "Hastighedstrin 5",
-        "de": "Fahrstufe 5",
-        "fr": "Cran de vitesse 5"
-      },
       "default_value": 11,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 5",
+            "da": "Hastighedstrin 5",
+            "de": "Fahrstufe 5",
+            "fr": "Cran de vitesse 5"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 72,
       "source": "custom",
-      "name": {
-        "en": "Speed step 6",
-        "da": "Hastighedstrin 6",
-        "de": "Fahrstufe 6",
-        "fr": "Cran de vitesse 6"
-      },
       "default_value": 15,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 6",
+            "da": "Hastighedstrin 6",
+            "de": "Fahrstufe 6",
+            "fr": "Cran de vitesse 6"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 73,
       "source": "custom",
-      "name": {
-        "en": "Speed step 7",
-        "da": "Hastighedstrin 7",
-        "de": "Fahrstufe 7",
-        "fr": "Cran de vitesse 7"
-      },
       "default_value": 19,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 7",
+            "da": "Hastighedstrin 7",
+            "de": "Fahrstufe 7",
+            "fr": "Cran de vitesse 7"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 74,
       "source": "custom",
-      "name": {
-        "en": "Speed step 8",
-        "da": "Hastighedstrin 8",
-        "de": "Fahrstufe 8",
-        "fr": "Cran de vitesse 8"
-      },
       "default_value": 24,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 8",
+            "da": "Hastighedstrin 8",
+            "de": "Fahrstufe 8",
+            "fr": "Cran de vitesse 8"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 75,
       "source": "custom",
-      "name": {
-        "en": "Speed step 9",
-        "da": "Hastighedstrin 9",
-        "de": "Fahrstufe 9",
-        "fr": "Cran de vitesse 9"
-      },
       "default_value": 29,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 9",
+            "da": "Hastighedstrin 9",
+            "de": "Fahrstufe 9",
+            "fr": "Cran de vitesse 9"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 76,
       "source": "custom",
-      "name": {
-        "en": "Speed step 10",
-        "da": "Hastighedstrin 10",
-        "de": "Fahrstufe 10",
-        "fr": "Cran de vitesse 10"
-      },
       "default_value": 35,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 10",
+            "da": "Hastighedstrin 10",
+            "de": "Fahrstufe 10",
+            "fr": "Cran de vitesse 10"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 77,
       "source": "custom",
-      "name": {
-        "en": "Speed step 11",
-        "da": "Hastighedstrin 11",
-        "de": "Fahrstufe 11",
-        "fr": "Cran de vitesse 11"
-      },
       "default_value": 41,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 11",
+            "da": "Hastighedstrin 11",
+            "de": "Fahrstufe 11",
+            "fr": "Cran de vitesse 11"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 78,
       "source": "custom",
-      "name": {
-        "en": "Speed step 12",
-        "da": "Hastighedstrin 12",
-        "de": "Fahrstufe 12",
-        "fr": "Cran de vitesse 12"
-      },
       "default_value": 48,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 12",
+            "da": "Hastighedstrin 12",
+            "de": "Fahrstufe 12",
+            "fr": "Cran de vitesse 12"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 79,
       "source": "custom",
-      "name": {
-        "en": "Speed step 13",
-        "da": "Hastighedstrin 13",
-        "de": "Fahrstufe 13",
-        "fr": "Cran de vitesse 13"
-      },
       "default_value": 55,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 13",
+            "da": "Hastighedstrin 13",
+            "de": "Fahrstufe 13",
+            "fr": "Cran de vitesse 13"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 80,
       "source": "custom",
-      "name": {
-        "en": "Speed step 14",
-        "da": "Hastighedstrin 14",
-        "de": "Fahrstufe 14",
-        "fr": "Cran de vitesse 14"
-      },
       "default_value": 63,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 14",
+            "da": "Hastighedstrin 14",
+            "de": "Fahrstufe 14",
+            "fr": "Cran de vitesse 14"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 81,
       "source": "custom",
-      "name": {
-        "en": "Speed step 15",
-        "da": "Hastighedstrin 15",
-        "de": "Fahrstufe 15",
-        "fr": "Cran de vitesse 15"
-      },
       "default_value": 71,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 15",
+            "da": "Hastighedstrin 15",
+            "de": "Fahrstufe 15",
+            "fr": "Cran de vitesse 15"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 82,
       "source": "custom",
-      "name": {
-        "en": "Speed step 16",
-        "da": "Hastighedstrin 16",
-        "de": "Fahrstufe 16",
-        "fr": "Cran de vitesse 16"
-      },
       "default_value": 80,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 16",
+            "da": "Hastighedstrin 16",
+            "de": "Fahrstufe 16",
+            "fr": "Cran de vitesse 16"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 83,
       "source": "custom",
-      "name": {
-        "en": "Speed step 17",
-        "da": "Hastighedstrin 17",
-        "de": "Fahrstufe 17",
-        "fr": "Cran de vitesse 17"
-      },
       "default_value": 89,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 17",
+            "da": "Hastighedstrin 17",
+            "de": "Fahrstufe 17",
+            "fr": "Cran de vitesse 17"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 84,
       "source": "custom",
-      "name": {
-        "en": "Speed step 18",
-        "da": "Hastighedstrin 18",
-        "de": "Fahrstufe 18",
-        "fr": "Cran de vitesse 18"
-      },
       "default_value": 99,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 18",
+            "da": "Hastighedstrin 18",
+            "de": "Fahrstufe 18",
+            "fr": "Cran de vitesse 18"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 85,
       "source": "custom",
-      "name": {
-        "en": "Speed step 19",
-        "da": "Hastighedstrin 19",
-        "de": "Fahrstufe 19",
-        "fr": "Cran de vitesse 19"
-      },
       "default_value": 109,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 19",
+            "da": "Hastighedstrin 19",
+            "de": "Fahrstufe 19",
+            "fr": "Cran de vitesse 19"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 86,
       "source": "custom",
-      "name": {
-        "en": "Speed step 20",
-        "da": "Hastighedstrin 20",
-        "de": "Fahrstufe 20",
-        "fr": "Cran de vitesse 20"
-      },
       "default_value": 121,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 20",
+            "da": "Hastighedstrin 20",
+            "de": "Fahrstufe 20",
+            "fr": "Cran de vitesse 20"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 87,
       "source": "custom",
-      "name": {
-        "en": "Speed step 21",
-        "da": "Hastighedstrin 21",
-        "de": "Fahrstufe 21",
-        "fr": "Cran de vitesse 21"
-      },
       "default_value": 133,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 21",
+            "da": "Hastighedstrin 21",
+            "de": "Fahrstufe 21",
+            "fr": "Cran de vitesse 21"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 88,
       "source": "custom",
-      "name": {
-        "en": "Speed step 22",
-        "da": "Hastighedstrin 22",
-        "de": "Fahrstufe 22",
-        "fr": "Cran de vitesse 22"
-      },
       "default_value": 147,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 22",
+            "da": "Hastighedstrin 22",
+            "de": "Fahrstufe 22",
+            "fr": "Cran de vitesse 22"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 89,
       "source": "custom",
-      "name": {
-        "en": "Speed step 23",
-        "da": "Hastighedstrin 23",
-        "de": "Fahrstufe 23",
-        "fr": "Cran de vitesse 23"
-      },
       "default_value": 162,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 23",
+            "da": "Hastighedstrin 23",
+            "de": "Fahrstufe 23",
+            "fr": "Cran de vitesse 23"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 90,
       "source": "custom",
-      "name": {
-        "en": "Speed step 24",
-        "da": "Hastighedstrin 24",
-        "de": "Fahrstufe 24",
-        "fr": "Cran de vitesse 24"
-      },
       "default_value": 178,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 24",
+            "da": "Hastighedstrin 24",
+            "de": "Fahrstufe 24",
+            "fr": "Cran de vitesse 24"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 91,
       "source": "custom",
-      "name": {
-        "en": "Speed step 25",
-        "da": "Hastighedstrin 25",
-        "de": "Fahrstufe 25",
-        "fr": "Cran de vitesse 25"
-      },
       "default_value": 195,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 25",
+            "da": "Hastighedstrin 25",
+            "de": "Fahrstufe 25",
+            "fr": "Cran de vitesse 25"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 92,
       "source": "custom",
-      "name": {
-        "en": "Speed step 26",
-        "da": "Hastighedstrin 26",
-        "de": "Fahrstufe 26",
-        "fr": "Cran de vitesse 26"
-      },
       "default_value": 213,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 26",
+            "da": "Hastighedstrin 26",
+            "de": "Fahrstufe 26",
+            "fr": "Cran de vitesse 26"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 93,
       "source": "custom",
-      "name": {
-        "en": "Speed step 27",
-        "da": "Hastighedstrin 27",
-        "de": "Fahrstufe 27",
-        "fr": "Cran de vitesse 27"
-      },
       "default_value": 233,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 27",
+            "da": "Hastighedstrin 27",
+            "de": "Fahrstufe 27",
+            "fr": "Cran de vitesse 27"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 94,
       "source": "custom",
-      "name": {
-        "en": "Speed step 28",
-        "da": "Hastighedstrin 28",
-        "de": "Fahrstufe 28",
-        "fr": "Cran de vitesse 28"
-      },
       "default_value": 255,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 28",
+            "da": "Hastighedstrin 28",
+            "de": "Fahrstufe 28",
+            "fr": "Cran de vitesse 28"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
@@ -1650,241 +1722,277 @@
       "type": "cv_single",
       "cv": 101,
       "source": "custom",
-      "name": {
-        "en": "Shunting mode trim",
-        "da": "Justering af rangertilstand",
-        "de": "Rangiermodus-Anpassung",
-        "fr": "Réglage du mode manœuvre"
-      },
       "default_value": 64,
-      "value_bits": {
-        "min": 0,
-        "max": 128,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Shunting mode trim",
+            "da": "Justering af rangertilstand",
+            "de": "Rangiermodus-Anpassung",
+            "fr": "Réglage du mode manœuvre"
+          },
+          "value": {
+            "min": 0,
+            "max": 128
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 102,
       "source": "custom",
-      "name": {
-        "en": "Brake mode exit delay",
-        "da": "Forsinkelse ved afslutning af bremsetilstand",
-        "de": "Verzögerung beim Verlassen des Bremsmodus",
-        "fr": "Temporisation de sortie du mode de freinage"
-      },
       "default_value": 12,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake mode exit delay",
+            "da": "Forsinkelse ved afslutning af bremsetilstand",
+            "de": "Verzögerung beim Verlassen des Bremsmodus",
+            "fr": "Temporisation de sortie du mode de freinage"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 103,
       "source": "custom",
-      "name": {
-        "en": "Load adjustment \"Optional Load\"",
-        "da": "Belastningsjustering \"Valgfri belastning\"",
-        "de": "Lastanpassung \"Optionale Last\"",
-        "fr": "Réglage de charge \"Charge optionnelle\""
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Load adjustment \"Optional Load\"",
+            "da": "Belastningsjustering \"Valgfri belastning\"",
+            "de": "Lastanpassung \"Optionale Last\"",
+            "fr": "Réglage de charge \"Charge optionnelle\""
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 104,
       "source": "custom",
-      "name": {
-        "en": "Load adjustment \"Primary Load\"",
-        "da": "Belastningsjustering \"Primær belastning\"",
-        "de": "Lastanpassung \"Primärlast\"",
-        "fr": "Réglage de charge \"Charge principale\""
-      },
       "default_value": 255,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Load adjustment \"Primary Load\"",
+            "da": "Belastningsjustering \"Primær belastning\"",
+            "de": "Lastanpassung \"Primärlast\"",
+            "fr": "Réglage de charge \"Charge principale\""
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 105,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 0
     },
     {
       "type": "cv_single",
       "cv": 106,
       "source": "nmra",
-      "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 0
     },
     {
       "type": "cv_single",
       "cv": 111,
       "source": "custom",
-      "name": {
-        "en": "Gearbox backlash",
-        "da": "Tandhjulsslør",
-        "de": "Getriebespiel",
-        "fr": "Jeu d'engrenage"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Gearbox backlash",
+            "da": "Tandhjulsslør",
+            "de": "Getriebespiel",
+            "fr": "Jeu d'engrenage"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 112,
       "source": "custom",
-      "name": {
-        "en": "Flashing-light speed",
-        "da": "Hastighed for blink lys",
-        "de": "Blinklichtgeschwindigkeit",
-        "fr": "Vitesse de clignotement"
-      },
       "default_value": 20,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Flashing-light speed",
+            "da": "Hastighed for blink lys",
+            "de": "Blinklichtgeschwindigkeit",
+            "fr": "Vitesse de clignotement"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 113,
       "source": "custom",
-      "name": {
-        "en": "Power fail bypass",
-        "da": "Omgåelse ved strømsvigt",
-        "de": "Überbrückung bei Stromausfall",
-        "fr": "Contournement en cas de coupure de courant"
-      },
       "default_value": 32,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Power fail bypass",
+            "da": "Omgåelse ved strømsvigt",
+            "de": "Überbrückung bei Stromausfall",
+            "fr": "Contournement en cas de coupure de courant"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 116,
       "source": "custom",
-      "name": {
-        "en": "Slow speed BEMF sampling period",
-        "da": "Mod-EMK-samplingsperiode ved lav hastighed",
-        "de": "Gegen-EMK-Abtastperiode bei niedriger Geschwindigkeit",
-        "fr": "Période d'échantillonnage de la FEM inverse à basse vitesse"
-      },
       "default_value": 50,
-      "value_bits": {
-        "min": 25,
-        "max": 200,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Slow speed BEMF sampling period",
+            "da": "Mod-EMK-samplingsperiode ved lav hastighed",
+            "de": "Gegen-EMK-Abtastperiode bei niedriger Geschwindigkeit",
+            "fr": "Période d'échantillonnage de la FEM inverse à basse vitesse"
+          },
+          "value": {
+            "min": 25,
+            "max": 200
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 117,
       "source": "custom",
-      "name": {
-        "en": "Full speed BEMF sampling period",
-        "da": "Mod-EMK-samplingsperiode ved fuld hastighed",
-        "de": "Gegen-EMK-Abtastperiode bei voller Geschwindigkeit",
-        "fr": "Période d'échantillonnage de la FEM inverse à pleine vitesse"
-      },
       "default_value": 150,
-      "value_bits": {
-        "min": 25,
-        "max": 200,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Full speed BEMF sampling period",
+            "da": "Mod-EMK-samplingsperiode ved fuld hastighed",
+            "de": "Gegen-EMK-Abtastperiode bei voller Geschwindigkeit",
+            "fr": "Période d'échantillonnage de la FEM inverse à pleine vitesse"
+          },
+          "value": {
+            "min": 25,
+            "max": 200
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 118,
       "source": "custom",
-      "name": {
-        "en": "Slow speed BEMF Measurement gap length VMin",
-        "da": "Mod-EMK-målepauselængde ved lav hastighed VMin",
-        "de": "Gegen-EMK-Messpausenlänge bei niedriger Geschwindigkeit VMin",
-        "fr": "Durée de pause de mesure de la FEM inverse à basse vitesse VMin"
-      },
       "default_value": 15,
-      "value_bits": {
-        "min": 3,
-        "max": 40,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Slow speed BEMF Measurement gap length VMin",
+            "da": "Mod-EMK-målepauselængde ved lav hastighed VMin",
+            "de": "Gegen-EMK-Messpausenlänge bei niedriger Geschwindigkeit VMin",
+            "fr": "Durée de pause de mesure de la FEM inverse à basse vitesse VMin"
+          },
+          "value": {
+            "min": 3,
+            "max": 40
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 119,
       "source": "custom",
-      "name": {
-        "en": "Full speed BEMF Measurement gap length Vmax",
-        "da": "Mod-EMK-målepauselængde ved fuld hastighed VMax",
-        "de": "Gegen-EMK-Messpausenlänge bei voller Geschwindigkeit VMax",
-        "fr": "Durée de pause de mesure de la FEM inverse à pleine vitesse VMax"
-      },
       "default_value": 20,
-      "value_bits": {
-        "min": 3,
-        "max": 40,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Full speed BEMF Measurement gap length Vmax",
+            "da": "Mod-EMK-målepauselængde ved fuld hastighed VMax",
+            "de": "Gegen-EMK-Messpausenlänge bei voller Geschwindigkeit VMax",
+            "fr": "Durée de pause de mesure de la FEM inverse à pleine vitesse VMax"
+          },
+          "value": {
+            "min": 3,
+            "max": 40
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 123,
       "source": "custom",
-      "name": {
-        "en": "ABC mode \"Slow drive\"",
-        "da": "ABC-tilstand \"Langsom kørsel\"",
-        "de": "ABC-Modus \"Langsamfahrt\"",
-        "fr": "Mode ABC \"Marche lente\""
-      },
       "default_value": 100,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "ABC mode \"Slow drive\"",
+            "da": "ABC-tilstand \"Langsom kørsel\"",
+            "de": "ABC-Modus \"Langsamfahrt\"",
+            "fr": "Mode ABC \"Marche lente\""
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
@@ -1897,7 +2005,7 @@
         "fr": "Configuration étendue n°2"
       },
       "default_value": 28,
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -2065,1153 +2173,1123 @@
       "type": "cv_single",
       "cv": 125,
       "source": "custom",
-      "name": {
-        "en": "Start voltage analog DC",
-        "da": "Startspænding, analog DC",
-        "de": "Anfahrspannung Analog DC",
-        "fr": "Tension de démarrage analogique CC"
-      },
       "default_value": 90,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Start voltage analog DC",
+            "da": "Startspænding, analog DC",
+            "de": "Anfahrspannung Analog DC",
+            "fr": "Tension de démarrage analogique CC"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 126,
       "source": "custom",
-      "name": {
-        "en": "Maximum speed Analog DC",
-        "da": "Maksimal hastighed, analog DC",
-        "de": "Höchstgeschwindigkeit Analog DC",
-        "fr": "Vitesse maximale analogique CC"
-      },
       "default_value": 130,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Maximum speed Analog DC",
+            "da": "Maksimal hastighed, analog DC",
+            "de": "Höchstgeschwindigkeit Analog DC",
+            "fr": "Vitesse maximale analogique CC"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 127,
       "source": "custom",
-      "name": {
-        "en": "Start voltage analog AC",
-        "da": "Startspænding, analog AC",
-        "de": "Anfahrspannung Analog AC",
-        "fr": "Tension de démarrage analogique CA"
-      },
       "default_value": 90,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Start voltage analog AC",
+            "da": "Startspænding, analog AC",
+            "de": "Anfahrspannung Analog AC",
+            "fr": "Tension de démarrage analogique CA"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 128,
       "source": "custom",
-      "name": {
-        "en": "Maximum voltate Analog AC",
-        "da": "Maksimal spænding, analog AC",
-        "de": "Maximalspannung Analog AC",
-        "fr": "Tension maximale analogique CA"
-      },
       "default_value": 130,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Maximum voltate Analog AC",
+            "da": "Maksimal spænding, analog AC",
+            "de": "Maximalspannung Analog AC",
+            "fr": "Tension maximale analogique CA"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 129,
       "source": "custom",
-      "name": {
-        "en": "Analog functions hysterese",
-        "da": "Hysterese for analoge funktioner",
-        "de": "Hysterese der Analogfunktionen",
-        "fr": "Hystérésis des fonctions analogiques"
-      },
       "default_value": 15,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Analog functions hysterese",
+            "da": "Hysterese for analoge funktioner",
+            "de": "Hysterese der Analogfunktionen",
+            "fr": "Hystérésis des fonctions analogiques"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 130,
       "source": "custom",
-      "name": {
-        "en": "Analog motor hysterese",
-        "da": "Analog motorhysterese",
-        "de": "Analoge Motorhysterese",
-        "fr": "Hystérésis analogique du moteur"
-      },
       "default_value": 5,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Analog motor hysterese",
+            "da": "Analog motorhysterese",
+            "de": "Analoge Motorhysterese",
+            "fr": "Hystérésis analogique du moteur"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 132,
       "source": "custom",
-      "name": {
-        "en": "Grade crossing hold time",
-        "da": "Holdetid ved jernbaneoverskæring",
-        "de": "Haltezeit am Bahnübergang",
-        "fr": "Durée de maintien au passage à niveau"
-      },
       "default_value": 80,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Grade crossing hold time",
+            "da": "Holdetid ved jernbaneoverskæring",
+            "de": "Haltezeit am Bahnübergang",
+            "fr": "Durée de maintien au passage à niveau"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 133,
       "source": "custom",
-      "name": {
-        "en": "Sound fader",
-        "da": "Lyd fader",
-        "de": "Sound-Fader",
-        "fr": "Fondu sonore"
-      },
       "default_value": 128,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound fader",
+            "da": "Lyd fader",
+            "de": "Sound-Fader",
+            "fr": "Fondu sonore"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 134,
       "source": "custom",
-      "name": {
-        "en": "ABC mode sensibility",
-        "da": "ABC-tilstandens følsomhed",
-        "de": "Empfindlichkeit des ABC-Modus",
-        "fr": "Sensibilité du mode ABC"
-      },
       "default_value": 10,
-      "value_bits": {
-        "min": 4,
-        "max": 32,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "ABC mode sensibility",
+            "da": "ABC-tilstandens følsomhed",
+            "de": "Empfindlichkeit des ABC-Modus",
+            "fr": "Sensibilité du mode ABC"
+          },
+          "value": {
+            "min": 4,
+            "max": 32
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 138,
       "source": "custom",
-      "name": {
-        "en": "Smoke unit trin fan",
-        "da": "Blæsertrimning for røggenerator",
-        "de": "Lüftertrimmung der Raucheinheit",
-        "fr": "Réglage du ventilateur du générateur de fumée"
-      },
       "default_value": 128,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Divided by 128, this gives the factor by which the fan speed of synchronized",
-        "da": "Divideret med 128 giver dette den faktor, hvormed blæserhastigheden for synkroniserede",
-        "de": "Durch 128 geteilt ergibt dies den Faktor für die Lüftergeschwindigkeit synchronisierter Raucheinheiten",
-        "fr": "Divisé par 128, cela donne le facteur appliqué à la vitesse du ventilateur des générateurs de fumée synchronisés"
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Smoke unit trin fan",
+            "da": "Blæsertrimning for røggenerator",
+            "de": "Lüftertrimmung der Raucheinheit",
+            "fr": "Réglage du ventilateur du générateur de fumée"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 139,
       "source": "custom",
-      "name": {
-        "en": "Smoke Unit Trim Temperature",
-        "da": "Temperaturtrimning for røggenerator",
-        "de": "Temperaturtrimmung der Raucheinheit",
-        "fr": "Réglage de la température du générateur de fumée"
-      },
       "default_value": 128,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Divided by 128, this gives the factor by which the temperature of synchronized smoke units can be adjusted.",
-        "da": "Divideret med 128 giver dette den faktor, hvormed temperaturen for synkroniserede røggeneratorer kan justeres.",
-        "de": "Durch 128 geteilt ergibt dies den Faktor, mit dem die Temperatur synchronisierter Raucheinheiten angepasst werden kann.",
-        "fr": "Divisé par 128, cela donne le facteur permettant de régler la température des générateurs de fumée synchronisés."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Smoke Unit Trim Temperature",
+            "da": "Temperaturtrimning for røggenerator",
+            "de": "Temperaturtrimmung der Raucheinheit",
+            "fr": "Réglage de la température du générateur de fumée"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 140,
       "source": "custom",
-      "name": {
-        "en": "Smoke TimeOut",
-        "da": "Tidsgrænse for røggenerator",
-        "de": "Zeitbegrenzung der Raucheinheit",
-        "fr": "Temporisation du générateur de fumée"
-      },
       "default_value": 255,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Time until automatic shutdown of the smoke unit",
-        "da": "Tid indtil automatisk slukning af røggeneratoren",
-        "de": "Zeit bis zur automatischen Abschaltung der Raucheinheit",
-        "fr": "Délai avant l’arrêt automatique du générateur de fumée"
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Smoke TimeOut",
+            "da": "Tidsgrænse for røggenerator",
+            "de": "Zeitbegrenzung der Raucheinheit",
+            "fr": "Temporisation du générateur de fumée"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 141,
       "source": "custom",
-      "name": {
-        "en": "Smoke Chuff Min",
-        "da": "Mindste røgpust ved dampslag",
-        "de": "Minimaler Rauchstoß beim Dampfschlag",
-        "fr": "Souffle de fumée minimal par coup d’échappement"
-      },
       "default_value": 10,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Minimum duration of a steam chuff of an external smoke unit in 0.041 seconds resolution.",
-        "da": "Mindste varighed af et dampslag fra en ekstern røggenerator med en opløsning på 0,041 sekunder.",
-        "de": "Mindestdauer eines Dampfschlags einer externen Raucheinheit mit einer Auflösung von 0,041 Sekunden.",
-        "fr": "Durée minimale d’un coup d’échappement vapeur d’un générateur de fumée externe, avec une résolution de 0,041 seconde."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Smoke Chuff Min",
+            "da": "Mindste røgpust ved dampslag",
+            "de": "Minimaler Rauchstoß beim Dampfschlag",
+            "fr": "Souffle de fumée minimal par coup d’échappement"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 142,
       "source": "custom",
-      "name": {
-        "en": "Smoke Chuff Max",
-        "da": "Største røgpust ved dampslag",
-        "de": "Maximaler Rauchstoß beim Dampfschlag",
-        "fr": "Souffle de fumée maximal par coup d’échappement"
-      },
       "default_value": 125,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Maximum duration of a steam chuff of an external smoke unit in 0.041 seconds resolution",
-        "da": "Største varighed af et dampslag fra en ekstern røggenerator med en opløsning på 0,041 sekunder",
-        "de": "Höchstdauer eines Dampfschlags einer externen Raucheinheit mit einer Auflösung von 0,041 Sekunden",
-        "fr": "Durée maximale d’un coup d’échappement vapeur d’un générateur de fumée externe, avec une résolution de 0,041 seconde"
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Smoke Chuff Max",
+            "da": "Største røgpust ved dampslag",
+            "de": "Maximaler Rauchstoß beim Dampfschlag",
+            "fr": "Souffle de fumée maximal par coup d’échappement"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 143,
       "source": "custom",
-      "name": {
-        "en": "Smoke Chuff Length",
-        "da": "Varighed af røgpust ved dampslag",
-        "de": "Dauer des Rauchstoßes beim Dampfschlag",
-        "fr": "Durée du souffle de fumée par coup d’échappement"
-      },
       "default_value": 100,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Divided by 128, this gives the factor by which the duration of the steam chuffs can be adjusted relative to the trigger pulses.",
-        "da": "Divideret med 128 giver dette den faktor, hvormed dampslagenes varighed kan justeres i forhold til udløserimpulserne.",
-        "de": "Durch 128 geteilt ergibt dies den Faktor, mit dem die Dauer der Dampfschläge relativ zu den Auslöseimpulsen angepasst werden kann.",
-        "fr": "Divisé par 128, cela donne le facteur permettant de régler la durée des coups d’échappement vapeur par rapport aux impulsions de déclenchement."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Smoke Chuff Length",
+            "da": "Varighed af røgpust ved dampslag",
+            "de": "Dauer des Rauchstoßes beim Dampfschlag",
+            "fr": "Durée du souffle de fumée par coup d’échappement"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 144,
       "source": "custom",
-      "name": {
-        "en": "Smoke Pre Heat Temperature",
-        "da": "Forvarmningstemperatur for røggenerator",
-        "de": "Vorheiztemperatur der Raucheinheit",
-        "fr": "Température de préchauffage du générateur de fumée"
-      },
       "default_value": 255,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Preheating temperature in degrees Celsius for secondary smoke generators (cylinder smoke unit)",
-        "da": "Forvarmningstemperatur i grader Celsius for sekundære røggeneratorer (cylinderrøggenerator)",
-        "de": "Vorheiztemperatur in Grad Celsius für sekundäre Raucherzeuger (Zylinderraucheinheit)",
-        "fr": "Température de préchauffage en degrés Celsius pour les générateurs de fumée secondaires (fumigène de cylindre)"
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Smoke Pre Heat Temperature",
+            "da": "Forvarmningstemperatur for røggenerator",
+            "de": "Vorheiztemperatur der Raucheinheit",
+            "fr": "Température de préchauffage du générateur de fumée"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 149,
       "source": "custom",
-      "name": {
-        "en": "ABC shuttle train holdtimet",
-        "da": "ABC-pendeltogs holdetid",
-        "de": "Haltezeit des ABC-Pendelzugs",
-        "fr": "Temps d'arrêt de la navette ABC"
-      },
       "default_value": 255,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "ABC shuttle train holdtimet",
+            "da": "ABC-pendeltogs holdetid",
+            "de": "Haltezeit des ABC-Pendelzugs",
+            "fr": "Temps d'arrêt de la navette ABC"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 150,
       "source": "custom",
-      "name": {
-        "en": "HLU Speedlimit 1",
-        "da": "HLU-hastighedsgrænse 1",
-        "de": "HLU-Geschwindigkeitsgrenze 1",
-        "fr": "Limite de vitesse HLU 1"
-      },
       "default_value": 42,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "HLU Speed limit 1. Internal speedstep.",
-        "da": "HLU-hastighedsgrænse 1. Internt hastighedstrin.",
-        "de": "HLU-Geschwindigkeitsgrenze 1. Interne Fahrstufe.",
-        "fr": "Limite de vitesse HLU 1. Cran de vitesse interne."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "HLU Speedlimit 1",
+            "da": "HLU-hastighedsgrænse 1",
+            "de": "HLU-Geschwindigkeitsgrenze 1",
+            "fr": "Limite de vitesse HLU 1"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 151,
       "source": "custom",
-      "name": {
-        "en": "HLU Speedlimit 2 (U)",
-        "da": "HLU-hastighedsgrænse 2 (U)",
-        "de": "HLU-Geschwindigkeitsgrenze 2 (U)",
-        "fr": "Limite de vitesse HLU 2 (U)"
-      },
       "default_value": 85,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "HLU Speed limit 2 (U). Internal speedstep.",
-        "da": "HLU-hastighedsgrænse 2 (U). Internt hastighedstrin.",
-        "de": "HLU-Geschwindigkeitsgrenze 2 (U). Interne Fahrstufe.",
-        "fr": "Limite de vitesse HLU 2 (U). Cran de vitesse interne."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "HLU Speedlimit 2 (U)",
+            "da": "HLU-hastighedsgrænse 2 (U)",
+            "de": "HLU-Geschwindigkeitsgrenze 2 (U)",
+            "fr": "Limite de vitesse HLU 2 (U)"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 152,
       "source": "custom",
-      "name": {
-        "en": "HLU Speedlimit 3",
-        "da": "HLU-hastighedsgrænse 3",
-        "de": "HLU-Geschwindigkeitsgrenze 3",
-        "fr": "Limite de vitesse HLU 3"
-      },
       "default_value": 127,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "HLU Speed limit 3. Internal speedstep.",
-        "da": "HLU-hastighedsgrænse 3. Internt hastighedstrin.",
-        "de": "HLU-Geschwindigkeitsgrenze 3. Interne Fahrstufe.",
-        "fr": "Limite de vitesse HLU 3. Cran de vitesse interne."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "HLU Speedlimit 3",
+            "da": "HLU-hastighedsgrænse 3",
+            "de": "HLU-Geschwindigkeitsgrenze 3",
+            "fr": "Limite de vitesse HLU 3"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 153,
       "source": "custom",
-      "name": {
-        "en": "HLU Speedlimit 4 (L)",
-        "da": "HLU-hastighedsgrænse 4 (L)",
-        "de": "HLU-Geschwindigkeitsgrenze 4 (L)",
-        "fr": "Limite de vitesse HLU 4 (L)"
-      },
       "default_value": 170,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "HLU Speed limit 4 (L). Internal speedstep.",
-        "da": "HLU-hastighedsgrænse 4 (L). Internt hastighedstrin.",
-        "de": "HLU-Geschwindigkeitsgrenze 4 (L). Interne Fahrstufe.",
-        "fr": "Limite de vitesse HLU 4 (L). Cran de vitesse interne."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "HLU Speedlimit 4 (L)",
+            "da": "HLU-hastighedsgrænse 4 (L)",
+            "de": "HLU-Geschwindigkeitsgrenze 4 (L)",
+            "fr": "Limite de vitesse HLU 4 (L)"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 154,
       "source": "custom",
-      "name": {
-        "en": "HLU Speedlimit 5",
-        "da": "HLU-hastighedsgrænse 5",
-        "de": "HLU-Geschwindigkeitsgrenze 5",
-        "fr": "Limite de vitesse HLU 5"
-      },
       "default_value": 212,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "HLU Speed limit 5. Internal speedstep.",
-        "da": "HLU-hastighedsgrænse 5. Internt hastighedstrin.",
-        "de": "HLU-Geschwindigkeitsgrenze 5. Interne Fahrstufe.",
-        "fr": "Limite de vitesse HLU 5. Cran de vitesse interne."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "HLU Speedlimit 5",
+            "da": "HLU-hastighedsgrænse 5",
+            "de": "HLU-Geschwindigkeitsgrenze 5",
+            "fr": "Limite de vitesse HLU 5"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 155,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 1",
-        "da": "Lyd-CV 1",
-        "de": "Sound-CV 1",
-        "fr": "CV sonore 1"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 1",
+            "da": "Lyd-CV 1",
+            "de": "Sound-CV 1",
+            "fr": "CV sonore 1"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 156,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 2",
-        "da": "Lyd-CV 2",
-        "de": "Sound-CV 2",
-        "fr": "CV sonore 2"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 2",
+            "da": "Lyd-CV 2",
+            "de": "Sound-CV 2",
+            "fr": "CV sonore 2"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 157,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 3",
-        "da": "Lyd-CV 3",
-        "de": "Sound-CV 3",
-        "fr": "CV sonore 3"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 3",
+            "da": "Lyd-CV 3",
+            "de": "Sound-CV 3",
+            "fr": "CV sonore 3"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 159,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 4",
-        "da": "Lyd-CV 4",
-        "de": "Sound-CV 4",
-        "fr": "CV sonore 4"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 4",
+            "da": "Lyd-CV 4",
+            "de": "Sound-CV 4",
+            "fr": "CV sonore 4"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 160,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 5",
-        "da": "Lyd-CV 5",
-        "de": "Sound-CV 5",
-        "fr": "CV sonore 5"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 5",
+            "da": "Lyd-CV 5",
+            "de": "Sound-CV 5",
+            "fr": "CV sonore 5"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 161,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 6",
-        "da": "Lyd-CV 6",
-        "de": "Sound-CV 6",
-        "fr": "CV sonore 6"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 6",
+            "da": "Lyd-CV 6",
+            "de": "Sound-CV 6",
+            "fr": "CV sonore 6"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 162,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 7",
-        "da": "Lyd-CV 7",
-        "de": "Sound-CV 7",
-        "fr": "CV sonore 7"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 7",
+            "da": "Lyd-CV 7",
+            "de": "Sound-CV 7",
+            "fr": "CV sonore 7"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 163,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 8",
-        "da": "Lyd-CV 8",
-        "de": "Sound-CV 8",
-        "fr": "CV sonore 8"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 8",
+            "da": "Lyd-CV 8",
+            "de": "Sound-CV 8",
+            "fr": "CV sonore 8"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 164,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 9",
-        "da": "Lyd-CV 9",
-        "de": "Sound-CV 9",
-        "fr": "CV sonore 9"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 9",
+            "da": "Lyd-CV 9",
+            "de": "Sound-CV 9",
+            "fr": "CV sonore 9"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 165,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 10",
-        "da": "Lyd-CV 10",
-        "de": "Sound-CV 10",
-        "fr": "CV sonore 10"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 10",
+            "da": "Lyd-CV 10",
+            "de": "Sound-CV 10",
+            "fr": "CV sonore 10"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 166,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 11",
-        "da": "Lyd-CV 11",
-        "de": "Sound-CV 11",
-        "fr": "CV sonore 11"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 11",
+            "da": "Lyd-CV 11",
+            "de": "Sound-CV 11",
+            "fr": "CV sonore 11"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 167,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 12",
-        "da": "Lyd-CV 12",
-        "de": "Sound-CV 12",
-        "fr": "CV sonore 12"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 12",
+            "da": "Lyd-CV 12",
+            "de": "Sound-CV 12",
+            "fr": "CV sonore 12"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 168,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 13",
-        "da": "Lyd-CV 13",
-        "de": "Sound-CV 13",
-        "fr": "CV sonore 13"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 13",
+            "da": "Lyd-CV 13",
+            "de": "Sound-CV 13",
+            "fr": "CV sonore 13"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 169,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 14",
-        "da": "Lyd-CV 14",
-        "de": "Sound-CV 14",
-        "fr": "CV sonore 14"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 14",
+            "da": "Lyd-CV 14",
+            "de": "Sound-CV 14",
+            "fr": "CV sonore 14"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 170,
       "source": "custom",
-      "name": {
-        "en": "Sound CV 15",
-        "da": "Lyd-CV 15",
-        "de": "Sound-CV 15",
-        "fr": "CV sonore 15"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "See the sound project documentation for meaning of this CV.",
-        "da": "Se dokumentationen til lydprojektet for en forklaring af denne CV.",
-        "de": "Die Bedeutung dieser CV ist in der Dokumentation des Soundprojekts beschrieben.",
-        "fr": "Consultez la documentation du projet sonore pour connaître la signification de cette CV."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Sound CV 15",
+            "da": "Lyd-CV 15",
+            "de": "Sound-CV 15",
+            "fr": "CV sonore 15"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 179,
       "source": "custom",
-      "name": {
-        "en": "Brake Function 1 Deceleration",
-        "da": "Bremsefunktion 1, deceleration",
-        "de": "Verzögerung Bremsfunktion 1",
-        "fr": "Décélération de la fonction de freinage 1"
-      },
       "default_value": 80,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Value of which 33% of CV 4 will be deducted if the Brake Function 1 is active. See section 10.6.",
-        "da": "Værdi, hvoraf 33 % trækkes fra CV 4, når bremsefunktion 1 er aktiv. Se afsnit 10.6.",
-        "de": "Wert, von dem 33 % von CV 4 abgezogen werden, wenn Bremsfunktion 1 aktiv ist. Siehe Abschnitt 10.6.",
-        "fr": "Valeur dont 33 % sont déduits de la CV 4 lorsque la fonction de freinage 1 est active. Voir section 10.6."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake Function 1 Deceleration",
+            "da": "Bremsefunktion 1, deceleration",
+            "de": "Verzögerung Bremsfunktion 1",
+            "fr": "Décélération de la fonction de freinage 1"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 180,
       "source": "custom",
-      "name": {
-        "en": "Brake Function 2 Deceleration",
-        "da": "Bremsefunktion 2, deceleration",
-        "de": "Verzögerung Bremsfunktion 2",
-        "fr": "Décélération de la fonction de freinage 2"
-      },
       "default_value": 40,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Value of which 33% of CV 4 will be deducted if the Brake Function 2 is active. See section 10.6.",
-        "da": "Værdi, hvoraf 33 % trækkes fra CV 4, når bremsefunktion 2 er aktiv. Se afsnit 10.6.",
-        "de": "Wert, von dem 33 % von CV 4 abgezogen werden, wenn Bremsfunktion 2 aktiv ist. Siehe Abschnitt 10.6.",
-        "fr": "Valeur dont 33 % sont déduits de la CV 4 lorsque la fonction de freinage 2 est active. Voir section 10.6."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake Function 2 Deceleration",
+            "da": "Bremsefunktion 2, deceleration",
+            "de": "Verzögerung Bremsfunktion 2",
+            "fr": "Décélération de la fonction de freinage 2"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 181,
       "source": "custom",
-      "name": {
-        "en": "Brake Function 3 Deceleration",
-        "da": "Bremsefunktion 3, deceleration",
-        "de": "Verzögerung Bremsfunktion 3",
-        "fr": "Décélération de la fonction de freinage 3"
-      },
       "default_value": 40,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Value of which 33% of CV 4 will be deducted if the Brake Function 3 is active. See section 10.6.",
-        "da": "Værdi, hvoraf 33 % trækkes fra CV 4, når bremsefunktion 3 er aktiv. Se afsnit 10.6.",
-        "de": "Wert, von dem 33 % von CV 4 abgezogen werden, wenn Bremsfunktion 3 aktiv ist. Siehe Abschnitt 10.6.",
-        "fr": "Valeur dont 33 % sont déduits de la CV 4 lorsque la fonction de freinage 3 est active. Voir section 10.6."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake Function 3 Deceleration",
+            "da": "Bremsefunktion 3, deceleration",
+            "de": "Verzögerung Bremsfunktion 3",
+            "fr": "Décélération de la fonction de freinage 3"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 182,
       "source": "custom",
-      "name": {
-        "en": "Brake Function 1 max. Speed",
-        "da": "Bremsefunktion 1, maksimal hastighed",
-        "de": "Bremsfunktion 1 max. Geschwindigkeit",
-        "fr": "Vitesse max. de la fonction de freinage 1"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 126,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Highest speed step that can be reached when Brake function 1 is active.",
-        "da": "Højeste hastighedstrin, der kan nås, når bremsefunktion 1 er aktiv.",
-        "de": "Höchste Fahrstufe, die bei aktiver Bremsfunktion 1 erreicht werden kann.",
-        "fr": "Cran de vitesse maximal pouvant être atteint lorsque la fonction de freinage 1 est active."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake Function 1 max. Speed",
+            "da": "Bremsefunktion 1, maksimal hastighed",
+            "de": "Bremsfunktion 1 max. Geschwindigkeit",
+            "fr": "Vitesse max. de la fonction de freinage 1"
+          },
+          "value": {
+            "min": 0,
+            "max": 126
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 183,
       "source": "custom",
-      "name": {
-        "en": "Brake Function 2 max. Speed",
-        "da": "Bremsefunktion 2, maksimal hastighed",
-        "de": "Bremsfunktion 2 max. Geschwindigkeit",
-        "fr": "Vitesse max. de la fonction de freinage 2"
-      },
       "default_value": 126,
-      "value_bits": {
-        "min": 0,
-        "max": 126,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Highest speed step that can be reached when Brake function 2 is active.",
-        "da": "Højeste hastighedstrin, der kan nås, når bremsefunktion 2 er aktiv.",
-        "de": "Höchste Fahrstufe, die bei aktiver Bremsfunktion 2 erreicht werden kann.",
-        "fr": "Cran de vitesse maximal pouvant être atteint lorsque la fonction de freinage 2 est active."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake Function 2 max. Speed",
+            "da": "Bremsefunktion 2, maksimal hastighed",
+            "de": "Bremsfunktion 2 max. Geschwindigkeit",
+            "fr": "Vitesse max. de la fonction de freinage 2"
+          },
+          "value": {
+            "min": 0,
+            "max": 126
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 184,
       "source": "custom",
-      "name": {
-        "en": "Brake Function 3 max. Speed",
-        "da": "Bremsefunktion 3, maksimal hastighed",
-        "de": "Bremsfunktion 3 max. Geschwindigkeit",
-        "fr": "Vitesse max. de la fonction de freinage 3"
-      },
       "default_value": 126,
-      "value_bits": {
-        "min": 0,
-        "max": 126,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Highest speed step that can be reached when Brake function 3 is active.",
-        "da": "Højeste hastighedstrin, der kan nås, når bremsefunktion 3 er aktiv.",
-        "de": "Höchste Fahrstufe, die bei aktiver Bremsfunktion 3 erreicht werden kann.",
-        "fr": "Cran de vitesse maximal pouvant être atteint lorsque la fonction de freinage 3 est active."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Brake Function 3 max. Speed",
+            "da": "Bremsefunktion 3, maksimal hastighed",
+            "de": "Bremsfunktion 3 max. Geschwindigkeit",
+            "fr": "Vitesse max. de la fonction de freinage 3"
+          },
+          "value": {
+            "min": 0,
+            "max": 126
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 246,
       "source": "custom",
-      "name": {
-        "en": "Automatic decoupling Driving speed",
-        "da": "Kørehastighed ved automatisk afkobling",
-        "de": "Fahrgeschwindigkeit beim automatischen Entkuppeln",
-        "fr": "Vitesse de marche lors du dételage automatique"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Speed of the loco while decoupling; the higher the value, the faster the loco. Value 0 switches the automatic coupler off. Automatic decoupling is only active if the function output is adjusted to „pulse“ or „coupler“.",
-        "da": "Lokomotivets hastighed under afkobling; jo højere værdien er, desto hurtigere kører lokomotivet. Værdien 0 deaktiverer den automatiske kobling. Automatisk afkobling er kun aktiv, hvis funktionsudgangen er indstillet til „impuls“ eller „kobling“.",
-        "de": "Geschwindigkeit der Lok beim Entkuppeln; je höher der Wert, desto schneller fährt die Lok. Wert 0 schaltet die automatische Kupplung aus. Das automatische Entkuppeln ist nur aktiv, wenn der Funktionsausgang auf „Impuls“ oder „Kupplung“ eingestellt ist.",
-        "fr": "Vitesse de la locomotive pendant le dételage ; plus la valeur est élevée, plus la locomotive roule vite. La valeur 0 désactive l’attelage automatique. Le dételage automatique n’est actif que si la sortie de fonction est réglée sur « impulsion » ou « attelage »."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Automatic decoupling Driving speed",
+            "da": "Kørehastighed ved automatisk afkobling",
+            "de": "Fahrgeschwindigkeit beim automatischen Entkuppeln",
+            "fr": "Vitesse de marche lors du dételage automatique"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 247,
       "source": "custom",
-      "name": {
-        "en": "Decoupling - Removing time",
-        "da": "Afkobling – frakørselstid",
-        "de": "Entkuppeln – Wegfahrzeit",
-        "fr": "Dételage – durée d'éloignement"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "This value multiplied with 0.016 defines the time the loco needs for moving away from the train (automatic decoupling).",
-        "da": "Denne værdi ganget med 0,016 angiver den tid, lokomotivet bruger på at køre væk fra toget (automatisk afkobling).",
-        "de": "Dieser Wert multipliziert mit 0,016 legt die Zeit fest, die die Lok zum Wegfahren vom Zug benötigt (automatisches Entkuppeln).",
-        "fr": "Cette valeur multipliée par 0,016 définit le temps nécessaire à la locomotive pour s’éloigner du train (dételage automatique)."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Decoupling - Removing time",
+            "da": "Afkobling – frakørselstid",
+            "de": "Entkuppeln – Wegfahrzeit",
+            "fr": "Dételage – durée d'éloignement"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 248,
       "source": "custom",
-      "name": {
-        "en": "Decoupling - Pushing time",
-        "da": "Afkobling – skubbetid",
-        "de": "Entkuppeln – Andrückzeit",
-        "fr": "Dételage – durée de poussée"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Decoupling - Pushing time",
+            "da": "Afkobling – skubbetid",
+            "de": "Entkuppeln – Andrückzeit",
+            "fr": "Dételage – durée de poussée"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 249,
       "source": "custom",
-      "name": {
-        "en": "Minimum steam chuff distance",
-        "da": "Mindste afstand mellem dampslag",
-        "de": "Mindestabstand zwischen Dampfschlägen",
-        "fr": "Distance minimale entre les coups d’échappement vapeur"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Minimum steam chuff distance",
+            "da": "Mindste afstand mellem dampslag",
+            "de": "Mindestabstand zwischen Dampfschlägen",
+            "fr": "Distance minimale entre les coups d’échappement vapeur"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 250,
       "source": "custom",
-      "name": {
-        "en": "Secondary steam chuff trigger",
-        "da": "Sekundær udløser for dampslag",
-        "de": "Sekundärer Auslöser für Dampfschläge",
-        "fr": "Déclencheur secondaire des coups d’échappement vapeur"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Defines the distance between two consecutive steam chuffs for the secondary steam chuff generator.",
-        "da": "Definerer afstanden mellem to på hinanden følgende dampslag for den sekundære dampslagsgenerator.",
-        "de": "Legt den Abstand zwischen zwei aufeinanderfolgenden Dampfschlägen des sekundären Dampfschlaggenerators fest.",
-        "fr": "Définit la distance entre deux coups d’échappement vapeur consécutifs du générateur secondaire."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Secondary steam chuff trigger",
+            "da": "Sekundær udløser for dampslag",
+            "de": "Sekundärer Auslöser für Dampfschläge",
+            "fr": "Déclencheur secondaire des coups d’échappement vapeur"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 253,
       "source": "custom",
-      "name": {
-        "en": "Constant brake mode",
-        "da": "Tilstand med konstant bremselængde",
-        "de": "Modus mit konstantem Bremsweg",
-        "fr": "Mode de freinage à distance constante"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Determines the constant brake mode. Only active, if CV254 > 0 CV 253 = 0: Decoder stops linearly CV 253 > 0: Decoder stops constantly linear",
-        "da": "Bestemmer tilstanden for konstant bremselængde. Kun aktiv, hvis CV 254 > 0 CV 253 = 0: Dekoderen standser lineært CV 253 > 0: Dekoderen standser med konstant bremselængde",
-        "de": "Bestimmt den Modus mit konstantem Bremsweg. Nur aktiv, wenn CV 254 > 0. CV 253 = 0: Der Decoder hält linear an. CV 253 > 0: Der Decoder hält mit konstantem Bremsweg an.",
-        "fr": "Détermine le mode de freinage à distance constante. Actif uniquement si CV 254 > 0. CV 253 = 0 : le décodeur s’arrête linéairement. CV 253 > 0 : le décodeur s’arrête avec une distance de freinage constante."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Constant brake mode",
+            "da": "Tilstand med konstant bremselængde",
+            "de": "Modus mit konstantem Bremsweg",
+            "fr": "Mode de freinage à distance constante"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 254,
       "source": "custom",
-      "name": {
-        "en": "Constant braking distance forward",
-        "da": "Konstant bremselængde fremad",
-        "de": "Konstanter Bremsweg vorwärts",
-        "fr": "Distance de freinage constante en marche avant"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "A value > 0 determines the way of brake distance it adheres to, independent from speed.",
-        "da": "En værdi > 0 bestemmer den bremselængde, der overholdes uafhængigt af hastigheden.",
-        "de": "Ein Wert > 0 legt den einzuhaltenden Bremsweg unabhängig von der Geschwindigkeit fest.",
-        "fr": "Une valeur > 0 définit la distance de freinage respectée indépendamment de la vitesse."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Constant braking distance forward",
+            "da": "Konstant bremselængde fremad",
+            "de": "Konstanter Bremsweg vorwärts",
+            "fr": "Distance de freinage constante en marche avant"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 255,
       "source": "custom",
-      "name": {
-        "en": "Constant braking distance backwards",
-        "da": "Konstant bremselængde baglæns",
-        "de": "Konstanter Bremsweg rückwärts",
-        "fr": "Distance de freinage constante en marche arrière"
-      },
       "default_value": 0,
-      "value_bits": {
-        "min": 0,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      },
-      "description": {
-        "en": "Constant braking distances during reverse driving. Only active, if value > 0, otherwise the value of CV 254 is used. Useful for reversible trains.",
-        "da": "Konstant bremselængde ved baglænskørsel. Kun aktiv, hvis værdien er > 0; ellers anvendes værdien i CV 254. Nyttig til vendetog.",
-        "de": "Konstanter Bremsweg bei Rückwärtsfahrt. Nur aktiv, wenn der Wert > 0 ist; andernfalls wird der Wert von CV 254 verwendet. Nützlich für Wendezüge.",
-        "fr": "Distance de freinage constante en marche arrière. Active uniquement si la valeur est > 0 ; sinon, la valeur de la CV 254 est utilisée. Utile pour les rames réversibles."
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Constant braking distance backwards",
+            "da": "Konstant bremselængde baglæns",
+            "de": "Konstanter Bremsweg rückwärts",
+            "fr": "Distance de freinage constante en marche arrière"
+          },
+          "value": {
+            "min": 0,
+            "max": 255
+          }
+        }
+      ]
     }
   ],
   "ui_pages": [
@@ -3234,8 +3312,10 @@
               "bit": 2
             },
             {
-              "type": "cv_single",
-              "cv": 113
+              "type": "cv_with_bit",
+              "cv": 113,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -3407,28 +3487,40 @@
               "bit": 1
             },
             {
-              "type": "cv_single",
-              "cv": 125
+              "type": "cv_with_bit",
+              "cv": 125,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 126
+              "type": "cv_with_bit",
+              "cv": 126,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 127
+              "type": "cv_with_bit",
+              "cv": 127,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 128
+              "type": "cv_with_bit",
+              "cv": 128,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 129
+              "type": "cv_with_bit",
+              "cv": 129,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 130
+              "type": "cv_with_bit",
+              "cv": 130,
+              "bit": 0,
+              "bit_to": 7
             },
             {
               "type": "cv_with_bit",
@@ -3463,48 +3555,70 @@
               "bit": 1
             },
             {
-              "type": "cv_single",
-              "cv": 2
+              "type": "cv_with_bit",
+              "cv": 2,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 5
+              "type": "cv_with_bit",
+              "cv": 5,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 3
+              "type": "cv_with_bit",
+              "cv": 3,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 4
+              "type": "cv_with_bit",
+              "cv": 4,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 9
+              "type": "cv_with_bit",
+              "cv": 9,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 23
+              "type": "cv_with_bit",
+              "cv": 23,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 24
+              "type": "cv_with_bit",
+              "cv": 24,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 101
+              "type": "cv_with_bit",
+              "cv": 101,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 103
+              "type": "cv_with_bit",
+              "cv": 103,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 104
+              "type": "cv_with_bit",
+              "cv": 104,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 111
+              "type": "cv_with_bit",
+              "cv": 111,
+              "bit": 0,
+              "bit_to": 7
             },
             {
               "type": "cv_with_bit",
@@ -3539,124 +3653,184 @@
               "bit": 4
             },
             {
-              "type": "cv_single",
-              "cv": 66
+              "type": "cv_with_bit",
+              "cv": 66,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 67
+              "type": "cv_with_bit",
+              "cv": 67,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 68
+              "type": "cv_with_bit",
+              "cv": 68,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 69
+              "type": "cv_with_bit",
+              "cv": 69,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 70
+              "type": "cv_with_bit",
+              "cv": 70,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 71
+              "type": "cv_with_bit",
+              "cv": 71,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 72
+              "type": "cv_with_bit",
+              "cv": 72,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 73
+              "type": "cv_with_bit",
+              "cv": 73,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 74
+              "type": "cv_with_bit",
+              "cv": 74,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 75
+              "type": "cv_with_bit",
+              "cv": 75,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 76
+              "type": "cv_with_bit",
+              "cv": 76,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 77
+              "type": "cv_with_bit",
+              "cv": 77,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 78
+              "type": "cv_with_bit",
+              "cv": 78,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 79
+              "type": "cv_with_bit",
+              "cv": 79,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 80
+              "type": "cv_with_bit",
+              "cv": 80,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 81
+              "type": "cv_with_bit",
+              "cv": 81,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 82
+              "type": "cv_with_bit",
+              "cv": 82,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 83
+              "type": "cv_with_bit",
+              "cv": 83,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 84
+              "type": "cv_with_bit",
+              "cv": 84,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 85
+              "type": "cv_with_bit",
+              "cv": 85,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 86
+              "type": "cv_with_bit",
+              "cv": 86,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 87
+              "type": "cv_with_bit",
+              "cv": 87,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 88
+              "type": "cv_with_bit",
+              "cv": 88,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 89
+              "type": "cv_with_bit",
+              "cv": 89,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 90
+              "type": "cv_with_bit",
+              "cv": 90,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 91
+              "type": "cv_with_bit",
+              "cv": 91,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 92
+              "type": "cv_with_bit",
+              "cv": 92,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 93
+              "type": "cv_with_bit",
+              "cv": 93,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 94
+              "type": "cv_with_bit",
+              "cv": 94,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 95
+              "type": "cv_with_bit",
+              "cv": 95,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -3713,8 +3887,10 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 19
+              "type": "cv_with_bit",
+              "cv": 19,
+              "bit": 0,
+              "bit_to": 6
             },
             {
               "type": "cv_with_bit",
@@ -3804,12 +3980,16 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 112
+              "type": "cv_with_bit",
+              "cv": 112,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 132
+              "type": "cv_with_bit",
+              "cv": 132,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -3829,28 +4009,40 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 57
+              "type": "cv_with_bit",
+              "cv": 57,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 58
+              "type": "cv_with_bit",
+              "cv": 58,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 63
+              "type": "cv_with_bit",
+              "cv": 63,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 64
+              "type": "cv_with_bit",
+              "cv": 64,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 65
+              "type": "cv_with_bit",
+              "cv": 65,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 133
+              "type": "cv_with_bit",
+              "cv": 133,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -3870,64 +4062,94 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 155
+              "type": "cv_with_bit",
+              "cv": 155,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 156
+              "type": "cv_with_bit",
+              "cv": 156,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 157
+              "type": "cv_with_bit",
+              "cv": 157,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 159
+              "type": "cv_with_bit",
+              "cv": 159,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 160
+              "type": "cv_with_bit",
+              "cv": 160,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 161
+              "type": "cv_with_bit",
+              "cv": 161,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 162
+              "type": "cv_with_bit",
+              "cv": 162,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 163
+              "type": "cv_with_bit",
+              "cv": 163,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 164
+              "type": "cv_with_bit",
+              "cv": 164,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 165
+              "type": "cv_with_bit",
+              "cv": 165,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 166
+              "type": "cv_with_bit",
+              "cv": 166,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 167
+              "type": "cv_with_bit",
+              "cv": 167,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 168
+              "type": "cv_with_bit",
+              "cv": 168,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 169
+              "type": "cv_with_bit",
+              "cv": 169,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 170
+              "type": "cv_with_bit",
+              "cv": 170,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -3947,40 +4169,58 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 138
+              "type": "cv_with_bit",
+              "cv": 138,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 139
+              "type": "cv_with_bit",
+              "cv": 139,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 140
+              "type": "cv_with_bit",
+              "cv": 140,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 141
+              "type": "cv_with_bit",
+              "cv": 141,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 142
+              "type": "cv_with_bit",
+              "cv": 142,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 143
+              "type": "cv_with_bit",
+              "cv": 143,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 144
+              "type": "cv_with_bit",
+              "cv": 144,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 249
+              "type": "cv_with_bit",
+              "cv": 249,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 250
+              "type": "cv_with_bit",
+              "cv": 250,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -4000,20 +4240,28 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 15
+              "type": "cv_with_bit",
+              "cv": 15,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 16
+              "type": "cv_with_bit",
+              "cv": 16,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 105
+              "type": "cv_with_bit",
+              "cv": 105,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 106
+              "type": "cv_with_bit",
+              "cv": 106,
+              "bit": 0,
+              "bit_to": 7
             },
             {
               "type": "cv_with_bit",
@@ -4078,12 +4326,16 @@
               "bit": 7
             },
             {
-              "type": "cv_single",
-              "cv": 102
+              "type": "cv_with_bit",
+              "cv": 102,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 123
+              "type": "cv_with_bit",
+              "cv": 123,
+              "bit": 0,
+              "bit_to": 7
             },
             {
               "type": "cv_with_bit",
@@ -4091,48 +4343,70 @@
               "bit": 6
             },
             {
-              "type": "cv_single",
-              "cv": 134
+              "type": "cv_with_bit",
+              "cv": 134,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 149
+              "type": "cv_with_bit",
+              "cv": 149,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 179
+              "type": "cv_with_bit",
+              "cv": 179,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 180
+              "type": "cv_with_bit",
+              "cv": 180,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 181
+              "type": "cv_with_bit",
+              "cv": 181,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 182
+              "type": "cv_with_bit",
+              "cv": 182,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 183
+              "type": "cv_with_bit",
+              "cv": 183,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 184
+              "type": "cv_with_bit",
+              "cv": 184,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 253
+              "type": "cv_with_bit",
+              "cv": 253,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 254
+              "type": "cv_with_bit",
+              "cv": 254,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 255
+              "type": "cv_with_bit",
+              "cv": 255,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -4157,44 +4431,64 @@
               "bit": 0
             },
             {
-              "type": "cv_single",
-              "cv": 51
+              "type": "cv_with_bit",
+              "cv": 51,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 52
+              "type": "cv_with_bit",
+              "cv": 52,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 53
+              "type": "cv_with_bit",
+              "cv": 53,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 54
+              "type": "cv_with_bit",
+              "cv": 54,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 55
+              "type": "cv_with_bit",
+              "cv": 55,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 56
+              "type": "cv_with_bit",
+              "cv": 56,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 116
+              "type": "cv_with_bit",
+              "cv": 116,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 117
+              "type": "cv_with_bit",
+              "cv": 117,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 118
+              "type": "cv_with_bit",
+              "cv": 118,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 119
+              "type": "cv_with_bit",
+              "cv": 119,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -4214,24 +4508,34 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 150
+              "type": "cv_with_bit",
+              "cv": 150,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 151
+              "type": "cv_with_bit",
+              "cv": 151,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 152
+              "type": "cv_with_bit",
+              "cv": 152,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 153
+              "type": "cv_with_bit",
+              "cv": 153,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 154
+              "type": "cv_with_bit",
+              "cv": 154,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }
@@ -4251,16 +4555,22 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 246
+              "type": "cv_with_bit",
+              "cv": 246,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 247
+              "type": "cv_with_bit",
+              "cv": 247,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 248
+              "type": "cv_with_bit",
+              "cv": 248,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }

@@ -2,7 +2,7 @@
 
 namespace Z21Dashboard.LocomotiveDecoders.Models;
 
-public class CvWithBitItem : CvItem
+public class CvWithBitsItem : CvItem
 {
     [JsonPropertyName("cv")]
     public ushort Cv { get; set; }

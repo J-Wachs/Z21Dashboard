@@ -178,7 +178,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDashboardStateService, DashboardStateService>();
 
         // Register the operating time service. It depends on IAppDataService and IZ21Client.
-        builder.Services.AddSingleton<ILocoOperatingTimeService, LocoOperatingTimeService>();
+        builder.Services.AddScoped<ILocoOperatingTimeService, LocoOperatingTimeService>();
 
         // Register the turnout counter service for tracking turnout activations.
         builder.Services.AddSingleton<ITurnoutCounterService, TurnoutCounterService>();
@@ -193,7 +193,7 @@ public static class MauiProgram
         builder.Services.AddScoped<IDecoderUIPageBuilder, DecoderUIPageBuilder>();
         builder.Services.AddScoped<IFileAndFolderService, FileAndFolderService>();
         builder.Services.AddScoped<ILanguageSupportService, LanguageSupportService>();
-        builder.Services.AddScoped<IManufacturerService, ManufacturerService>();
+        builder.Services.AddScoped<INmraManufacturerService, NmraManufacturerService>();
         builder.Services.AddScoped<INmraCvService, NmraCvService>();
         builder.Services.AddScoped<ISessionStorage, SimpleSessionStorage>();
         builder.Services.AddScoped<ILocoDefinitionService, LocoDefinitionService>();
@@ -206,6 +206,9 @@ public static class MauiProgram
 
         // Register the TitleBarService for managing title bar text
         builder.Services.AddSingleton<ITitleBarService, TitleBarService>();
+
+        // ShutDown service for handling shutdown options (emergency stop, track power off, etc.)
+        builder.Services.AddTransient<IShutDownService, ShutDownService>();
 
         // --- END: SERVICE REGISTRATION SECTION ---
 

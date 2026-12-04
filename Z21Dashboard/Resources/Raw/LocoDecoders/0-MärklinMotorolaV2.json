@@ -14,17 +14,23 @@
       "type": "cv_single",
       "cv": 1,
       "source": "custom",
-      "name": {
-        "en": "Address",
-        "da": "Adresse"
-      },
       "default_value": 78,
-      "value_bits": {
-        "min": 1,
-        "max": 255,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Address",
+            "da": "Adresse",
+            "de": "Adresse",
+            "fr": "Adresse"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     }
   ],
   "ui_pages": [
@@ -42,8 +48,10 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 1
+              "type": "cv_with_bit",
+              "cv": 1,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }

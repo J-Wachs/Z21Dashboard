@@ -27,19 +27,4 @@ public class FileAndFolderService : IFileAndFolderService
         return null;
 #endif
     }
-
-    /// <inheritdoc />
-    public async Task<string?> FileSaveAsAsync(string initialFolder, string fileName)
-    {
-        var fileSavePicker = new FileSavePicker();
-        
-        var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(Microsoft.Maui.Controls.Application.Current?.Windows[0].Handler.PlatformView as Microsoft.UI.Xaml.Window);
-        WinRT.Interop.InitializeWithWindow.Initialize(fileSavePicker, hwnd);
-        fileSavePicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
-        fileSavePicker.SuggestedFileName = fileName;
-        fileSavePicker.DefaultFileExtension = ".json";
-        fileSavePicker.FileTypeChoices.Add("File", [.. new List<string>() { ".json" }]);
-        StorageFile? file = await fileSavePicker.PickSaveFileAsync();
-        return file?.Path;
-    }
 }

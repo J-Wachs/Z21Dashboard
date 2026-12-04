@@ -13,7 +13,7 @@ public class LanguageSupportService : ILanguageSupportService
     public const string GermanLangCode = "de";
     public const string FrenchLangCode = "fr";
 
-    private readonly IReadOnlyList<string> _supportedLanguages = [DanishLangCode, EnglishLangCode, GermanLangCode, FrenchLangCode];
+    private readonly IReadOnlyList<string> _supportedLanguages = (string[])[DanishLangCode, EnglishLangCode, GermanLangCode, FrenchLangCode];
 
     public string GetLanguageCode()
     {

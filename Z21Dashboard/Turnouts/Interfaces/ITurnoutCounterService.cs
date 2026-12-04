@@ -58,6 +58,11 @@ public interface ITurnoutCounterService
     TurnoutMetadata? GetMetadata(ushort address);
 
     /// <summary>
+    /// Loads data, including metadata, from the persistent storage.
+    /// </summary>
+    void LoadData();
+
+    /// <summary>
     /// Saves the metadata for a turnout.
     /// </summary>
     /// <param name="address"></param>

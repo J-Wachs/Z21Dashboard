@@ -41,7 +41,7 @@
             </div>
 
             <div class="btn-group w-100 mb-3" role="group">
-                <button class="btn @(_trackPowerState == TrackPowerState.On ? "btn-success" : "btn-outline-success")"
+                <button class="btn @GetTrackPowerOnBtnClass()"
                         @onclick="SetTrackPowerOn">
                     @Localizer["TrackPwrOn"]
                 </button>
@@ -148,6 +148,7 @@
     private bool[] _activeFunctions = new bool[32];
 
     private TrackPowerState? _trackPowerState;
+    private bool _emergencyStop;
 
     private readonly Debouncer _addressDebouncer = new(TimeSpan.FromMilliseconds(1500));
     private readonly Debouncer _speedDebouncer = new(TimeSpan.FromMilliseconds(150));
@@ -169,15 +170,25 @@
     {
         Z21Client.OnLocoInfoReceived += OnLocoInfoReceived;
         Z21Client.OnTrackPowerInfoReceived += OnTrackPowerInfoReceived;
+        Z21Client.OnEmergencyStopReceived += OnEmergencyStopReceived;
         Z21Client.OnSystemStateChanged += OnSystemStateChanged;
         LocoMetadataService.OnMetadataUpdated += OnMetadataUpdated;
         _ = Z21Client.GetZ21CodeAsync();
         _ = Z21Client.GetSystemStateAsync();
     }
 
+    private async void OnEmergencyStopReceived(object? sender, EventArgs e)
+    {
+        _emergencyStop = true;
+        await InvokeAsync(StateHasChanged);
+    }
+
     private async void OnMetadataUpdated()
     {
-        _locoName = LocoMetadataService.GetMetadata(_activeAddress)?.Name ?? "-";
+        _locoName = await LocoMetadataService.GetDisplayNameAsync(
+            _activeAddress,
+            prefixWithAddress: false
+            );
         await InvokeAsync(StateHasChanged);
     }
 
@@ -185,12 +196,17 @@
     {
         Z21Client.OnSystemStateChanged -= OnSystemStateChanged;
         _trackPowerState = e.CentralState.TrackVoltageOff ? TrackPowerState.Off : TrackPowerState.On;
+        _emergencyStop = e.CentralState.EmergencyStop;
         await InvokeAsync(StateHasChanged);
     }
 
     private async void OnTrackPowerInfoReceived(object? sender, TrackPowerInfo e)
     {
         _trackPowerState = e.State;
+        if (_trackPowerState is TrackPowerState.On)
+        {
+            _emergencyStop = false;
+        }
         await InvokeAsync(StateHasChanged);
     }
 
@@ -430,6 +446,25 @@
         return option.LocoMode == _selectedLocoMode;
     }
 
+    private string GetTrackPowerOnBtnClass()
+    {
+        if (_trackPowerState is TrackPowerState.On)
+        {
+            if (_emergencyStop)
+            {
+                return "btn-light-success";
+            }
+            else
+            {
+                return "btn-success";
+            }
+        }
+        else
+        {
+            return "btn-outline-success";
+        }
+    }
+
     private string FormatOperatingTime(long totalSeconds)
     {
         var timeSpan = TimeSpan.FromSeconds(totalSeconds);
@@ -440,6 +475,7 @@
     {
         Z21Client.OnLocoInfoReceived -= OnLocoInfoReceived;
         Z21Client.OnTrackPowerInfoReceived -= OnTrackPowerInfoReceived;
+        Z21Client.OnEmergencyStopReceived -= OnEmergencyStopReceived;
         Z21Client.OnSystemStateChanged -= OnSystemStateChanged;
         LocoMetadataService.OnMetadataUpdated -= OnMetadataUpdated;
     }

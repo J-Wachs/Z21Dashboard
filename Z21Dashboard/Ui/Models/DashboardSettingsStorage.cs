@@ -14,5 +14,6 @@ public class DashboardSettingsStorage
     public string? LocalLocoDecoderFolder { get; set; }
 
     public string? LocalLocomotiveFolder { get; set; }
-}
 
+    public ShutDownOption ShutDownOption { get; set; } = ShutDownOption.None;
+}

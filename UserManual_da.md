@@ -30,6 +30,7 @@
 *   [FAQ (Ofte stillede spørgsmål)](#faq-ofte-stillede-spørgsmål)
     *   [Vil Z21Dashboard fungere med Z21 START newGen?](#vil-z21dashboard-fungere-med-z21-start-newgen)
     *   [Kan jeg bruge Z21Dashboard med min Digikeijs DR5000?](#kan-jeg-bruge-z21dashboard-med-min-digikeijs-dr5000)
+    *   [Jeg har to Z21 centralstationer. Kan jeg forbinde til dem begge på samme tid?](#jeg-har-to-z21-centralstationer-kan-jeg-forbinde-til-dem-begge-på-samme-tid)
     *   [Min Digikeijs DR5000 vil ikke læse CV adresser på hovedsporet](#min-digikeijs-dr5000-vil-ikke-læse-cv-adresser-på-hovedsporet)
     *   [Mit lokomotiv er udstyret med en Märklin mLD3/mSD3 dekoder, den kan ikke læses på hovedsporet](#mit-lokomotiv-er-udstyret-med-en-märklin-mld3msd3-dekoder-den-kan-ikke-læses-på-hovedsporet)
     *   [Timeout fejl når jeg vil læse CVer fra mit lokomotiv med Märklin mLD3/mSD3 dekoder](#timeout-fejl-når-jeg-vil-læse-cver-fra-mit-lokomotiv-med-märklin-mld3msd3-dekoder)
@@ -831,7 +832,44 @@ firmware-version 1.29, kan den ikke forespørges om hvilke protokoller der er ak
 DCC og Märklin Motorola protokoller i Z21Dashboard. Valg af Märklin Motorola protokollen til lokomotiver eller
 sporskifter vil ikke have nogen effekt.
 
-## Min Digikeijs DR5000 vil ikke læse CV adresser på hovedsporet
+## Jeg har to Z21-centralstationer. Kan jeg forbinde til dem begge på samme tid?
+
+Nej, det kan du ikke. Z21Dashboard kan kun forbinde til én Z21-
+centralstation ad gangen. Du skal derfor vælge, hvilken Z21-
+centralstation du vil forbinde til.
+
+Du kan skifte mellem dem ved at klikke på knappen "Afbryd
+forbindelse" og indtaste IP-adressen på den anden Z21-
+centralstation.
+
+Hvis du har flere Z21-centralstationer, skal du være opmærksom
+på følgende:
+
+Lokomotiver vil være delt mellem de to Z21-centralstationer.
+Det betyder, at hvis du kører et lokomotiv på den ene Z21-
+centralstation, vil det stadig blive vist, når du forbinder til
+den anden Z21-centralstation. Du kan dog ikke styre lokomotivet
+fra den anden Z21.
+
+Hvis du har lokomotiver med samme adresse på to forskellige
+baner, vil drifttiden blive registreret for begge lokomotiver,
+hvilket giver et misvisende resultat. Løsningen er at give et af
+lokomotiverne en anden adresse, så de ikke har samme adresse.
+
+Sporskifter vil være delt mellem de to Z21-centralstationer.
+Det betyder, at hvis du skifter et sporskifte på den ene Z21-
+centralstation, vil det stadig blive vist, når du forbinder til
+den anden Z21-centralstation. Du kan dog ikke skifte
+sporskiftet fra den anden Z21.
+
+Hvis du har sporskifter med samme adresse på to forskellige
+baner, vil antallet af skift blive registreret for begge
+sporskifter, hvilket giver et misvisende resultat. Løsningen
+er at give et af sporskifterne en anden adresse, så de ikke
+har samme adresse.
+
+Skriv gerne en besked i projektets repository under "Issues",
+hvis du har to eller flere baner, og dette giver dig udfordringer.## Min Digikeijs DR5000 vil ikke læse CV adresser på hovedsporet
 
 En af forudsætningerne for at kunne læse CV adresser på hovedsporet er, at centralstationen kan kommunikere
 med RailCom. Det kan DR5000 ikke, da selve DR5000 ikke understøtter RailCom. Har du tilsluttet en booster af

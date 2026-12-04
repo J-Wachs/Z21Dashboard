@@ -13,78 +13,64 @@
     {
       "type": "cv_single",
       "cv": 1,
-      "source": "nmra",
-      "default_value": 3,
-      "value_bits": {
-        "min": 1,
-        "max": 127,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "source": "nmra"
     },
     {
       "type": "cv_single",
       "cv": 3,
       "source": "nmra",
-      "default_value": 5,
-      "value_bits": {
-        "min": 0,
-        "max": 127,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 5
     },
     {
       "type": "cv_single",
       "cv": 4,
       "source": "nmra",
-      "default_value": 5,
-      "value_bits": {
-        "min": 0,
-        "max": 127,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "default_value": 5
     },
     {
       "type": "cv_single",
       "cv": 5,
       "source": "custom",
-      "name": {
-        "en": "Maximum speed",
-        "da": "Maksimumshastighed",
-        "de": "Höchstgeschwindigkeit",
-        "fr": "Vitesse maximale"
-      },
       "default_value": 7,
-      "value_bits": {
-        "min": 1,
-        "max": 7,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Maximum speed",
+            "da": "Maksimumshastighed",
+            "de": "Höchstgeschwindigkeit",
+            "fr": "Vitesse maximale"
+          },
+          "value": {
+            "min": 1,
+            "max": 7
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
       "cv": 7,
-      "source": "nmra",
-      "readonly": true
+      "source": "nmra"
     },
     {
       "type": "cv_single",
       "cv": 8,
       "source": "nmra",
-      "readonly": true
+      "default_value": 131
     },
     {
       "type": "cv_single",
       "cv": 17,
-      "source": "nmra"
+      "source": "nmra",
+      "default_value": 192
     },
     {
       "type": "cv_single",
       "cv": 18,
-      "source": "nmra"
+      "source": "nmra",
+      "default_value": 0
     },
     {
       "type": "cv_single",
@@ -96,18 +82,18 @@
       "type": "cv_single",
       "cv": 49,
       "source": "custom",
-      "name": {
-        "en": "Pulse width for motor control",
-        "da": "Pulsbredde for motorstyring",
-        "de": "Pulsbreite der Motorsteuerung",
-        "fr": "Largeur d’impulsion pour la commande du moteur"
-      },
-      "value_bits": {
-        "min": 0,
-        "max": 3,
-        "from_bit": 0,
-        "to_bit": 7
-      }
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 3,
+          "name": {
+            "en": "Pulse width for motor control",
+            "da": "Pulsbredde for motorstyring",
+            "de": "Pulsbreite der Motorsteuerung",
+            "fr": "Largeur d’impulsion pour la commande du moteur"
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
@@ -120,7 +106,7 @@
         "fr": "Variante de régulation"
       },
       "default_value": 2,
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -174,7 +160,7 @@
       "cv": 51,
       "source": "custom",
       "default_value": 0,
-      "flag_bits": [
+      "content_bits": [
         {
           "bit": 0,
           "name": {
@@ -326,12 +312,16 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 3
+              "type": "cv_with_bit",
+              "cv": 3,
+              "bit": 0,
+              "bit_to": 7
             },
             {
-              "type": "cv_single",
-              "cv": 4
+              "type": "cv_with_bit",
+              "cv": 4,
+              "bit": 0,
+              "bit_to": 7
             },
             {
               "type": "cv_with_bit",
@@ -344,8 +334,10 @@
               "bit": 1
             },
             {
-              "type": "cv_single",
-              "cv": 49
+              "type": "cv_with_bit",
+              "cv": 49,
+              "bit": 0,
+              "bit_to": 3
             }
           ]
         }
@@ -365,8 +357,10 @@
           "type": "cvs_content",
           "content": [
             {
-              "type": "cv_single",
-              "cv": 5
+              "type": "cv_with_bit",
+              "cv": 5,
+              "bit": 0,
+              "bit_to": 7
             }
           ]
         }

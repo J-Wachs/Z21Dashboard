@@ -123,6 +123,9 @@
   <data name="CVNotFoundInPage" xml:space="preserve">
     <value>CV {0} ist nicht in der Dekoderdefinitionsdatei definiert, wird aber im Seiteninhalt für Seite '{1}' verwendet. Bitte überprüfen Sie Ihre Dekoderdefinitionsdatei</value>
   </data>
+  <data name="NoContentBitsForCVBits" xml:space="preserve">
+    <value>Es gibt keine Konfiguration für CV {0}, Bits {1}-{2} in der Decoderdefinition.</value>
+  </data>
   <data name="CVRead" xml:space="preserve">
     <value>CV-Werte vom Dekoder gelesen</value>
   </data>

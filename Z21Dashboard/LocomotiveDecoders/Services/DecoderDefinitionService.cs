@@ -1,10 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using System.Text.Json;
-using Z21Client.Models;
 using Z21Dashboard.Helpers;
 using Z21Dashboard.LocomotiveDecoders.Interfaces;
 using Z21Dashboard.LocomotiveDecoders.Models;
-using Z21Dashboard.Locomotives.Models;
 using Z21Dashboard.NmraDccStandard.Interfaces;
 using Z21Dashboard.Resources.Localization;
 using Z21Dashboard.Ui;
@@ -201,9 +199,8 @@ internal class DecoderDefinitionService(
             // 4. Iterate all CVs to populate Values AND Metadata
             foreach (var cv in allCvNumbers.OrderBy(x => x.cv))
             {
-                CvDefinitionItemDto? specificDef = null;
                 // Find definition objects (can be null)
-                specificDef = FindDefinitionForCv(
+                CvDefinitionItemDto? specificDef = FindDefinitionForCv(
                     specificDecoder.CvDefinitions,
                     cv.cv
                     );
@@ -234,7 +231,6 @@ internal class DecoderDefinitionService(
                 {
                     val = metadata?.DefaultValue;
                 }
-               
 
                 // This updates CvValues in settings (and handles bits)
                 decoderSettings.SetCvWholeValue(cv.cv, val);
@@ -325,7 +321,7 @@ internal class DecoderDefinitionService(
     {
         var info = new CvInformation { Cv = cv.cv };
 
-        if (cv.source.Equals("nmra", StringComparison.CurrentCultureIgnoreCase))
+        if (cv.source.Equals(Constants.Nmra, StringComparison.CurrentCultureIgnoreCase))
         {
             var resultGetRawCvDefinition = await nmraCvService.GetRawCvDefinitionAsync(cv.cv);
             if (resultGetRawCvDefinition.IsFailure)
@@ -335,67 +331,40 @@ internal class DecoderDefinitionService(
             var cvDef = resultGetRawCvDefinition.Data;
 
             // 1: Name
-            string? name = GetLocalizedText(cvDef!.Name);
-            info.Name = name ?? string.Empty;
+            info.Name = GetLocalizedText(cvDef!.Name) ?? string.Empty;
 
             // 2: Description:
-            string? desc = GetLocalizedText(cvDef!.Description);
-            info.Description = desc;
+            info.Description = GetLocalizedText(cvDef!.Description);
 
             info.ReadOnly = cvDef.ReadOnly ?? false;
 
-            // 3: BIT DETAILS (Flag Bits)
+            // 3: BIT DETAILS (Content Bits)
             // We iterate over ALL bits (0 to 7) in order to ensure that we catch bits
             // that only exists in the service, eventhough the JSON-files are empty ub the flag_bits
             // section.
-            if (cvDef.FlagBits is not null)
+            if (cvDef.ContentBits is not null)
             {
-                foreach (var entry in cvDef.FlagBits)
+                foreach (var entry in cvDef.ContentBits)
                 {
-                    var bitInfo = new CvBitInformation()
+                    var contentBits = new CvContentBits()
                     {
-                        Name = GetLocalizedText(entry.Name) ?? string.Empty,
-                        Values = []
-                    };
-
-                    if (entry.Values is not null)
-                    {
-                        foreach (var value in entry.Values)
+                        Bit = entry.Bit,
+                        BitTo = entry.BitTo,
+                        Name = GetLocalizedText(entry.Name),
+                        Value = entry.Value is null ? null : new()
                         {
-                            bitInfo.Values.Add(value.Key, GetLocalizedText(value.Value) ?? string.Empty);
-                        }
-                    }
-
-                    byte? bitTo = entry.BitTo == entry.Bit ? null : entry.BitTo;
-                    info.BitDetails[(entry.Bit, bitTo)] = bitInfo;
+                            Max = entry.Value.Max,
+                            Min = entry.Value.Min
+                        },
+                        Values = GetLocalizedEntries(entry.Values)
+                    };
+                    info.ContentBits.Add(contentBits);
                 }
             }
 
-            if (resultGetRawCvDefinition.Data?.ValueBits is not null)
-            {
-                info.ValueBits = resultGetRawCvDefinition.Data?.ValueBits!;
-                if (info.ValueBits.FromBit is null &&
-                    info.ValueBits.ToBit is null &&
-                    resultGetRawCvDefinition.Data?.FlagBits is null)
-                {
-                    info.ValueBits.FromBit = 0;
-                    info.ValueBits.ToBit = 7;
-                }
-            }
-            else if (resultGetRawCvDefinition.Data?.FlagBits is null)
-            {
-                info.ValueBits = new()
-                {
-                    Min = 0,
-                    Max = 255,
-                    FromBit = 0,
-                    ToBit = 7
-                };
-            }
-
-            info.DefaultValue = resultGetRawCvDefinition.Data?.DefaultValue;
+            info.DefaultValue = cvDef.DefaultValue;
         }
-        else if (cv.source.Equals("custom", StringComparison.CurrentCultureIgnoreCase))
+        else if (cv.source.Equals(Constants.Custom, StringComparison.CurrentCultureIgnoreCase))
         {
             // 1: Name
             string? name = GetLocalizedText(specificDef?.Name);
@@ -413,70 +382,52 @@ internal class DecoderDefinitionService(
             // section.
             if (specificDef is CvSingleDto cs)
             {
-                if (cs.FlagBits is not null)
+                if (cs.ContentBits is not null)
                 {
-                    foreach (var entry in cs.FlagBits)
+                    foreach (var entry in cs.ContentBits)
                     {
-                        var bitInfo = new CvBitInformation()
+                        var contentBits = new CvContentBits()
                         {
-                            Name = GetLocalizedText(entry.Name) ?? string.Empty,
-                            Values = []
-                        };
-
-                        if (entry.Values is not null)
-                        {
-                            foreach (var value in entry.Values)
+                            Bit = entry.Bit,
+                            BitTo = entry.BitTo,
+                            Name = GetLocalizedText(entry.Name),
+                            Value = entry.Value is null ? null : new()
                             {
-                                bitInfo.Values.Add(value.Key, GetLocalizedText(value.Value) ?? string.Empty);
-                            }
-                        }
-
-                        byte? bitTo = entry.BitTo == entry.Bit ? null : entry.BitTo;
-                        info.BitDetails[(entry.Bit, bitTo)] = bitInfo;
-                    }
-                }
-
-                if (cs.ValueBits is not null)
-                {
-                    info.ValueBits = cs.ValueBits;
-                }
-                else if (cs.FlagBits is null)
-                {
-                    info.ValueBits = new()
-                    {
-                        Min = 0,
-                        Max = 255,
-                        FromBit = 0,
-                        ToBit = 7
-                    };
-                }
-
-                if (cs.FlagBits is not null)
-                {
-                    List<CvFlagBitDto> flagBits = [];
-                    foreach (var oneBitSet in cs.FlagBits)
-                    {
-                        CvFlagBitDto newBitSet = new()
-                        {
-                            Bit = oneBitSet.Bit,
-                            BitTo = oneBitSet.BitTo,
-                            Name = oneBitSet.Name ?? [],
-                            Values = []
+                                Max = entry.Value.Max,
+                                Min = entry.Value.Min
+                            },
+                            Values = GetLocalizedEntries(entry.Values)
                         };
-
-                        foreach (var valEntry in oneBitSet.Values ?? [])
-                        {
-                            newBitSet.Values.Add(valEntry.Key, valEntry.Value);
-                        }
-
-                        flagBits.Add(newBitSet);
+                        info.ContentBits.Add(contentBits);
                     }
                 }
+
                 info.DefaultValue = cs?.DefaultValue;
             }
         }
 
         return Results.Success(info);
+    }
+
+    /// <summary>
+    /// Gets localized text entries keyed by their byte identifiers.
+    /// </summary>
+    /// <param name="values">The entries to localize, or <c>null</c>.</param>
+    /// <returns>A dictionary of localized entries, using an empty string when an entry has no localized text; otherwise,
+    /// <c>null</c> if <paramref name="values"/> is <c>null</c>.</returns>
+    private Dictionary<byte, string>? GetLocalizedEntries(Dictionary<byte, Dictionary<string, string>>? values)
+    {
+        if (values is null)
+        {
+            return null;
+        }
+
+        var result = new Dictionary<byte, string>();
+        foreach (var entry in values)
+        {
+            result[entry.Key] = GetLocalizedText(entry.Value) ?? string.Empty;
+        }
+        return result;
     }
 
     /// <summary>
@@ -521,7 +472,7 @@ internal class DecoderDefinitionService(
                         return oneDefinition;
                     }
                     break;
-                case CvRangeDto cr:
+                case CvRangeItemDto cr:
                     if (cv >= cr.CvStart && cv <= cr.CvEnd)
                     {
                         return oneDefinition;
@@ -545,7 +496,7 @@ internal class DecoderDefinitionService(
             case CvSingleDto cs:
                 yield return cs.Cv;
                 break;
-            case CvRangeDto cr:
+            case CvRangeItemDto cr:
                 if (cr.CvEnd >= cr.CvStart && (cr.CvEnd - cr.CvStart) < 1000)
                 {
                     for (ushort i = cr.CvStart; i <= cr.CvEnd; i++)
@@ -555,28 +506,6 @@ internal class DecoderDefinitionService(
                 }
                 break;
         }
-    }
-
-    /// <summary>
-    /// Map from integer bit index (0-7) to our Bits enum for
-    /// service calls and consistency.
-    /// </summary>
-    /// <param name="bitIndex"></param>
-    /// <returns></returns>
-    private static Bits MapIntToBitEnum(int bitIndex)
-    {
-        return bitIndex switch
-        {
-            0 => Bits.Zero,
-            1 => Bits.One,
-            2 => Bits.Two,
-            3 => Bits.Three,
-            4 => Bits.Four,
-            5 => Bits.Five,
-            6 => Bits.Six,
-            7 => Bits.Seven,
-            _ => Bits.Zero
-        };
     }
 
     #endregion

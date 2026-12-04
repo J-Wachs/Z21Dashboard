@@ -133,6 +133,15 @@ namespace Z21Dashboard.Ui.Dashboard.Widgets {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Do not show again.
+        /// </summary>
+        internal static string DontShowAgain {
+            get {
+                return ResourceManager.GetString("DontShowAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Locomotive settings.
         /// </summary>
         internal static string EditSettings {
@@ -147,6 +156,15 @@ namespace Z21Dashboard.Ui.Dashboard.Widgets {
         internal static string EditSettingsForLoco {
             get {
                 return ResourceManager.GetString("EditSettingsForLoco", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connected Z21 central station is using firmware version {0}. This means that the widget can only track the locomotives that you have controlled with Z21Dashboard. To track all locomotives, upgrade to the latest firmware, which is V1.43 at time of writing this..
+        /// </summary>
+        internal static string FirmwareWarning {
+            get {
+                return ResourceManager.GetString("FirmwareWarning", resourceCulture);
             }
         }
         

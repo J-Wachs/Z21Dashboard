@@ -120,8 +120,14 @@
   <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
+  <data name="DontShowAgain" xml:space="preserve">
+    <value>Do not show again</value>
+  </data>
   <data name="ErrorCount" xml:space="preserve">
     <value>Error count</value>
+  </data>
+  <data name="FirmwareWarning" xml:space="preserve">
+    <value>The connected Z21 central station is using firmware version {0}. This means that the widget can only show locomotives that you have controlled with Z21Dashboard. To track all locomotives, upgrade to the latest firmware, which is V1.43 at time of writing this.</value>
   </data>
   <data name="NA" xml:space="preserve">
     <value>N/A</value>

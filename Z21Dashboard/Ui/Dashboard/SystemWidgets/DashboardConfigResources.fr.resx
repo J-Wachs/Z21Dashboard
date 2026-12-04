@@ -168,4 +168,25 @@
   <data name="NoFolderSelected" xml:space="preserve">
     <value>Aucun dossier sélectionné.</value>
   </data>
+  <data name="ShutDownOption" xml:space="preserve">
+    <value>Action à la fermeture</value>
+  </data>
+  <data name="ShutDownOption_None" xml:space="preserve">
+    <value>Ne rien faire</value>
+  </data>
+  <data name="ShutDownOption_EmgStop" xml:space="preserve">
+    <value>Arrêt d'urgence</value>
+  </data>
+  <data name="ShutDownOption_EmgStopSetSpeed0" xml:space="preserve">
+    <value>Arrêt d'urgence et régler la vitesse de toutes les locomotives à 0*</value>
+  </data>
+  <data name="ShutDownOption_TrkPwrOff" xml:space="preserve">
+    <value>Couper l'alimentation des voies</value>
+  </data>
+  <data name="ShutDownOption_TrkPwrOffSetSpeed0" xml:space="preserve">
+    <value>Couper l'alimentation des voies et régler la vitesse de toutes les locomotives à 0*</value>
+  </data>
+  <data name="ShutDownOption_Remark" xml:space="preserve">
+    <value>Les options marquées d'un * peuvent régler la vitesse sur les centrales Z21 et sur les centrales z21 déverrouillées.</value>
+  </data>
 </root>

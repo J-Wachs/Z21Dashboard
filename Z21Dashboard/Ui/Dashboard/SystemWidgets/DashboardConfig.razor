@@ -81,6 +81,20 @@
                     </select>
                 </div>
 
+                <div class="mb-1">
+                    <label class="form-label fw-bold" for="shutdown-option">@Localizer["ShutDownOption"]</label>
+                    <select id="shutdown-option" class="form-select" @bind="_dashboardSettings.ShutDownOption">
+                        @foreach (var option in Enum.GetValues<ShutDownOption>())
+                        {
+                            <option value="@option">@Localizer[$"ShutDownOption_{option}"]</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <span class="text-muted" style="font-size: 0.8rem;">@Localizer[$"ShutDownOption_Remark"]</span>
+                </div>
+
                 <div class="mb-3">
                     <label class="form-label fw-bold">@Localizer["LocalLocoDecoderFolder"]</label>
                     <div class="input-group">

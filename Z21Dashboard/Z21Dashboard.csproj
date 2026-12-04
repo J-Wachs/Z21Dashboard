@@ -79,8 +79,8 @@
 	  <Content Remove="Resources\Raw\LocoDecoders\151-LokPilotV5.json" />
 	  <Content Remove="Resources\Raw\LocoDecoders\151-LokSoundV5.json" />
 	  <Content Remove="Resources\Raw\LocoDecoders\151-LokSoundV5DCC.json" />
+	  <Content Remove="Resources\Raw\NmraCVStandard.json" />
       <Content Remove="Resources\Raw\NmraManufacturers.json" />
-      <Content Remove="resources\raw\nmra_9_2_2_locomotive_base.json" />
     </ItemGroup>
 
     <ItemGroup>

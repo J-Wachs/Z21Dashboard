@@ -123,6 +123,9 @@
   <data name="CVNotFoundInPage" xml:space="preserve">
     <value>CV {0} er ikke defineret i dekoderdefinitionsfilen, men er angivet som indhold på siden '{1}'. Kontroller venligst din dekoderdefinitionsfil</value>
   </data>
+  <data name="NoContentBitsForCVBits" xml:space="preserve">
+    <value>Der er ingen konfiguration for CV {0}, bits {1}-{2} i dekoderdefinitionen.</value>
+  </data>
   <data name="CVRead" xml:space="preserve">
     <value>CV-værdier læst fra dekoder</value>
   </data>

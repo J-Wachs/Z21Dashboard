@@ -55,25 +55,21 @@
                         <td>
                             @if (DecoderSettings.CvValues.TryGetValue((ushort)cv, out var currentCvState))
                             {
-                                var options2 = meta?.BitDetails.FirstOrDefault(b => b.Key.Item1 == 0 && b.Key.Item2 == 2).Value.Values;
+                                var options2 = meta?.ContentBits.FirstOrDefault(b => b.Bit == 0 && b.BitTo == 2)?.Values;
 
                                 <InputCVBitFlags TType="byte"
-                                                 Value="@currentCvState.Value"
-                                                 ValueChanged="@(v => DecoderSettings.SetCvValue((ushort)cv, v ?? 0))"
-                                                 FromBit="(int)Bits.Zero"
-                                                 ToBit="(int)Bits.Two"
+                                                 Value="@currentCvState.GetValueInBitRange(Bits.Zero, Bits.Two)"
+                                                 ValueChanged="@(v => DecoderSettings.SetCvValue((ushort)cv, new(Bits.Zero, Bits.Two), v ?? 0))"
                                                  CssClass="form-control form-control-sm"
                                                  Options="@options2" />
                             }
                         </td>
                         <td>
                             @{
-                                var options = meta?.BitDetails.FirstOrDefault(b => b.Key.Item1 == 3 && b.Key.Item2 == 5).Value.Values;
+                                var options = meta?.ContentBits.FirstOrDefault(b => b.Bit == 3 && b.BitTo == 5)?.Values;
                                 <InputCVBitFlags TType="byte"
-                                                 Value="@currentCvState?.Value"
-                                                 ValueChanged="@(v => DecoderSettings.SetCvValue((ushort)cv, v ?? 0))"
-                                                 FromBit="(int)Bits.Three"
-                                                 ToBit="(int)Bits.Five"
+                                                 Value="@currentCvState?.GetValueInBitRange(Bits.Three, Bits.Five)"
+                                                 ValueChanged="@(v => DecoderSettings.SetCvValue((ushort)cv, new(Bits.Three, Bits.Five), v ?? 0))"
                                                  CssClass="form-control form-control-sm"
                                                  Options="@options" />
                             }

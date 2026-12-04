@@ -168,4 +168,25 @@
   <data name="NoFolderSelected" xml:space="preserve">
     <value>Kein Ordner ausgewählt.</value>
   </data>
+  <data name="ShutDownOption" xml:space="preserve">
+    <value>Aktion beim Beenden</value>
+  </data>
+  <data name="ShutDownOption_None" xml:space="preserve">
+    <value>Keine Aktion</value>
+  </data>
+  <data name="ShutDownOption_EmgStop" xml:space="preserve">
+    <value>Notstopp</value>
+  </data>
+  <data name="ShutDownOption_EmgStopSetSpeed0" xml:space="preserve">
+    <value>Notstopp und alle Lokgeschwindigkeiten auf 0 setzen*</value>
+  </data>
+  <data name="ShutDownOption_TrkPwrOff" xml:space="preserve">
+    <value>Gleisspannung ausschalten</value>
+  </data>
+  <data name="ShutDownOption_TrkPwrOffSetSpeed0" xml:space="preserve">
+    <value>Gleisspannung ausschalten und alle Lokgeschwindigkeiten auf 0 setzen*</value>
+  </data>
+  <data name="ShutDownOption_Remark" xml:space="preserve">
+    <value>Mit * gekennzeichnete Optionen können die Geschwindigkeit auf Z21-Zentralen und auf freigeschalteten z21-Zentralen einstellen.</value>
+  </data>
 </root>

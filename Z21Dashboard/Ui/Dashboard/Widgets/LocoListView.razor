@@ -5,23 +5,43 @@
 *@
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.Extensions.Localization
-@using Z21Client.Infrastructure
 @using Z21Client
+@using Z21Client.Infrastructure
 @using Z21Client.Models
 @using Z21Dashboard.Locomotives.Interfaces
 @using Z21Dashboard.Locomotives.Models
-@using Z21Dashboard.Ui.Dashboard.Components
 @using Z21Dashboard.Ui.Components
+@using Z21Dashboard.Ui.Dashboard.Components
+@using Z21Dashboard.Ui.Interfaces
 @inject ILocoOperatingTimeService OperatingTimeService
 @inject ILocoMetadataService LocoMetadataService
-@inject IZ21Client Z21Client
+@inject ISessionStorage SessionStorage
 @inject IStringLocalizer<LocoListViewResources> Localizer
+@inject IZ21Client Z21Client
 @implements IDisposable
 
 <DashboardWidget HeaderTitle="@Localizer["Title"]"
                  OnHeaderMouseDown="OnHeaderMouseDown"
                  OnBringToFront="OnBringToFront">
     <Content>
+        @if (Z21Client.HardwareInfo?.FwVersion.Version < Z21FirmwareVersions.V1_20 && _hideFirmwareWarning is false)
+        {
+            <div class="alert alert-warning py-2 mb-3">
+                <div>@String.Format(Localizer["FirmwareWarning"], Z21Client.HardwareInfo?.FwVersion.Version)</div>
+
+                <div class="form-check small mt-2">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="hideFirmwareWarning"
+                           @bind="_hideFirmwareWarning"
+                           @bind:after="SavePreference" />
+                    <label class="form-check-label" for="hideFirmwareWarning">
+                        @Localizer["DontShowAgain"]
+                    </label>
+                </div>
+            </div>
+        }
+
         <div class="table-container-sticky-header">
             <table class="table table-hover table-bordered table-striped table-sm">
                 <thead class="sticky-top">
@@ -165,11 +185,15 @@
     private NativeSpeedSteps _selectedSpeedSteps;
     private record ProtocolOption(string Value, string DisplayName, LocoMode LocoMode, NativeSpeedSteps SpeedSteps);
     private List<ProtocolOption> _protocolOptions = [];
+    private bool _hideFirmwareWarning = false;
 
     protected override void OnInitialized()
     {
         OperatingTimeService.OnDataUpdated += OnDataUpdated;
         LocoMetadataService.OnMetadataUpdated += OnNamesUpdated;
+
+        var value = SessionStorage.GetBool("LocoListView-FirmwareWarningHide", false);
+        _hideFirmwareWarning = value is true;
     }
 
     private void OpenEditDialog(TrackedLocoTime locoToEdit)
@@ -371,10 +395,12 @@
         return $"{(int)timeSpan.TotalHours:D2}:{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
     }
 
-    public void Dispose()
+    /// <summary>
+    /// Stores the setting in the session storage.
+    /// </summary>
+    private void SavePreference()
     {
-        OperatingTimeService.OnDataUpdated -= OnDataUpdated;
-        LocoMetadataService.OnMetadataUpdated -= OnNamesUpdated;
+        SessionStorage.SetBool("LocoListView-FirmwareWarningHide", _hideFirmwareWarning);
     }
 
     private string GetDisplayName(ushort locoAddress)
@@ -383,4 +409,11 @@
         task.Wait(); // Wait for the task to complete
         return task.Result;  
     }
+
+    public void Dispose()
+    {
+        OperatingTimeService.OnDataUpdated -= OnDataUpdated;
+        LocoMetadataService.OnMetadataUpdated -= OnNamesUpdated;
+    }
+
 }

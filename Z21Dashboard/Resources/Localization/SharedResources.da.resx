@@ -138,6 +138,9 @@
   <data name="CvMetadataNotFound" xml:space="preserve">
     <value>Information om cv-adresse {0} findes ikke. Operation annulleret.</value>
   </data>
+  <data name="CvMetadataBitsNotFound" xml:space="preserve">
+    <value>Information om CV {0}, bit {1} til {2}, blev ikke fundet. Operationen blev afbrudt.</value>
+  </data>
   <data name="CvMetadataValueBitsMissing" xml:space="preserve">
     <value>Information om ValueBits mangler for cv {0}</value>
   </data>
@@ -146,6 +149,9 @@
   </data>
   <data name="CvValueOutsideRange" xml:space="preserve">
     <value>Værdien '{0}' i cv {1} er uden for det tilladte område, som er fra '{2}' til '{3}'</value>
+  </data>
+  <data name="CvValueNotValid" xml:space="preserve">
+    <value>Værdien '{0}' i CV {1} er ikke en gyldig værdi.</value>
   </data>
   <data name="DecoderfileDoesNotExist" xml:space="preserve">
     <value>Dekoderdefinitionsfilen '{0}' findes ikke</value>

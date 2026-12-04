@@ -138,6 +138,9 @@
   <data name="CvMetadataNotFound" xml:space="preserve">
     <value>Les informations sur l'adresse CV {0} n'ont pas été trouvées. Opération annulée</value>
   </data>
+  <data name="CvMetadataBitsNotFound" xml:space="preserve">
+    <value>Les informations sur la CV {0}, bits {1} à {2}, sont introuvables. Opération annulée</value>
+  </data>
   <data name="CvMetadataValueBitsMissing" xml:space="preserve">
     <value>Les informations sur les ValueBits sont manquantes pour la CV {0}</value>
   </data>
@@ -146,6 +149,9 @@
   </data>
   <data name="CvValueOutsideRange" xml:space="preserve">
     <value>La valeur '{0}' de la CV {1} est en dehors de la plage valide '{2}' à '{3}'</value>
+  </data>
+  <data name="CvValueNotValid" xml:space="preserve">
+    <value>La valeur '{0}' de la CV {1} n'est pas valide.</value>
   </data>
   <data name="DecoderfileDoesNotExist" xml:space="preserve">
     <value>Le fichier de définition du décodeur '{0}' n'existe pas</value>

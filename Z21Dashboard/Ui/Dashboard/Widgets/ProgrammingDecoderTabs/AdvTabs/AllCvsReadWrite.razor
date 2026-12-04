@@ -438,14 +438,14 @@
                     Queue<CVBitValue> cvBitQueue = [];
 
                     // Loop over bits in CV 29 and send the ones that are not the short/long address bit (bit 5) to the decoder.
-                    foreach (var entry in DecoderSettings.CvMetadata[Cvs.ConfigurationData1].BitDetails)
+                    foreach (var entry in DecoderSettings.CvMetadata[Cvs.ConfigurationData1].ContentBits)
                     {
-                        if (entry.Key.Bit is not (int)Bits.Five)
+                        if (entry.Bit is not (int)Bits.Five)
                         {
-                            var key = entry.Key.Bit;
+                            var key = entry.Bit;
                             var bitToSet = new CVBitValue(
                                 Cvs.ConfigurationData1,
-                                (Bits)entry.Key.Bit,
+                                (Bits)entry.Bit,
                                 DecoderSettings.CvValues[Cvs.ConfigurationData1]!.Bits[key] ?? false
                                 );
                             cvBitQueue.Enqueue(bitToSet);

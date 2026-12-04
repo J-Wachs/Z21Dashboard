@@ -266,11 +266,7 @@ else
                         {
                             switch (subItem)
                             {
-                                case CvSingleItem csi:
-                                    builder.AddContent(uiObjIndex++, AddCvInputLine(csi.Cv));
-                                    break;
-
-                                case CvWithBitItem cwbi:
+                                case CvWithBitsItem cwbi:
                                     builder.AddContent(uiObjIndex++, AddCvBitInputLine(cwbi));
                                     break;
 
@@ -294,11 +290,7 @@ else
                                 {
                                     switch (subSubItem)
                                     {
-                                        case CvSingleItem csi:
-                                            builder.AddContent(uiObjIndex++, AddCvInputLine(csi.Cv));
-                                            break;
-
-                                        case CvWithBitItem cwbi:
+                                        case CvWithBitsItem cwbi:
                                             builder.AddContent(uiObjIndex++, AddCvBitInputLine(cwbi));
                                             break;
 
@@ -336,14 +328,7 @@ else
                     {
                         switch (subItem)
                         {
-                            case CvSingleItem csi:
-                                if (AddToStorageIfNotAlready(csi.Cv) is false)
-                                {
-                                    atLeastOneCvMissing = true;
-                                }
-                                break;
-
-                            case CvWithBitItem cwbi:
+                            case CvWithBitsItem cwbi:
                                 if (AddToStorageIfNotAlready(cwbi.Cv) is false)
                                 {
                                     atLeastOneCvMissing = true;
@@ -373,14 +358,7 @@ else
                             {
                                 switch (subSubItem)
                                 {
-                                    case CvSingleItem csi:
-                                        if (AddToStorageIfNotAlready(csi.Cv) is false)
-                                        {
-                                            atLeastOneCvMissing = true;
-                                        }
-                                        break;
-
-                                    case CvWithBitItem cwbi:
+                                    case CvWithBitsItem cwbi:
                                         if (AddToStorageIfNotAlready(cwbi.Cv) is false)
                                         {
                                             atLeastOneCvMissing = true;
@@ -421,7 +399,7 @@ else
             if (rule.Bit is null)
             {
                 // We are looking for at Value:
-                return (rule.Value == cvValue.GetValue());
+                return (rule.Value == cvValue.GetWholeValue());
             }
             else
             {
@@ -449,7 +427,7 @@ else
                 ErrorMessages.Add(string.Format(Localizer["CVNotFoundInPage"], cv, _currentPage?.Title));
                 return false;
             }
-            DecoderSettings.CvValues[cv] = new CvState(metadata);
+            DecoderSettings.CvValues[cv] = new CvState();
         }
         return true;
     }
@@ -463,6 +441,7 @@ else
     @<text>
         @{
             var metadata = GetMetadata(cv);
+            var contentBits = metadata?.GetContentBits(Bits.Zero, Bits.Seven);
             var readOnly = metadata?.ReadOnly ?? false;
             string label = GetFormattedName(metadata?.Name, cv);
             string uniqueKey = $"cv_{cv}_9";
@@ -474,10 +453,15 @@ else
                     <label title="CV @cv">@label:</label>
                 </div>
                 <div class="col-2">
-                    <InputNumericValue @bind-Value="@currentCvState.Value"
+                    @{
+                        byte? cvValue = currentCvState.GetValueInBitRange(Bits.Zero, Bits.Seven);
+                    }
+                    <InputNumericValue Value="@cvValue"
+                                       ValueExpression="@(() => cvValue)"
+                                       ValueChanged="@(v => currentCvState.SetValueInBitRange(new (Bits.Zero, Bits.Seven), v))"
                                        class="form-control form-control-sm"
                                        ReadOnly="@readOnly"
-                                       Min="@(metadata?.ValueBits?.Min ?? 0)" Max="@(metadata?.ValueBits?.Max ?? 255)" />
+                                       Min="@(contentBits?.Value?.Min ?? 0)" Max="@(contentBits?.Value?.Max ?? 255)" />
                 </div>
                 <div class="col-5">
                     <span class="text-muted" style="font-size: 0.8rem;">
@@ -499,12 +483,13 @@ else
     /// </summary>
     /// <param name="cwbi">The cv and bit for which to render a input box.</param>
     /// <returns></returns>
-    private RenderFragment AddCvBitInputLine(CvWithBitItem cwbi) =>
+    private RenderFragment AddCvBitInputLine(CvWithBitsItem cwbi) =>
     @<text>
         @{
             var metadata = GetMetadata(cwbi.Cv);
+            var contentBits = metadata?.GetContentBits((Bits)cwbi.Bit, (Bits?)cwbi.BitTo);
             var readOnly = metadata?.ReadOnly == true;
-            CvBitInformation? bitInfo;
+            CvContentBits? bitInfo;
             string label;
             string uniqueKey;
             string title;
@@ -530,7 +515,21 @@ else
                     <label title="@title">@label:</label>
                 </div>
                 <div class="col-7">
-                    @if (cwbi.BitTo is null)
+                    @if (contentBits is null)
+                    {
+                        <strong>@string.Format(Localizer["NoContentBitsForCVBits"], cwbi.Cv, cwbi.Bit, cwbi.BitTo)</strong>
+                    }
+                    else if (contentBits.Values is null)
+                    {
+                        byte? cvValue = currentCvState.GetValueInBitRange((Bits)contentBits.Bit, (Bits)(contentBits.BitTo ?? contentBits.Bit));
+                        <InputNumericValue Value="@cvValue"
+                                           ValueExpression="@(() => cvValue)"
+                                           ValueChanged="@(v => currentCvState.SetValueInBitRange(new ((Bits)contentBits.Bit, (Bits)(contentBits.BitTo ?? contentBits.Bit)), v))"
+                                           class="form-control form-control-sm"
+                                           ReadOnly="@readOnly"
+                                           Min="@(contentBits?.Value?.Min ?? 0)" Max="@(contentBits?.Value?.Max ?? 255)" />
+                    }
+                    else if (cwbi.BitTo is null)
                     {
                         <InputBitFlag Value="@currentCvState.GetBit((Bits)cwbi.Bit)"
                                       ValueChanged="@(v => currentCvState.SetBit((Bits)cwbi.Bit, v))"
@@ -540,11 +539,10 @@ else
                     }
                     else
                     {
-                        //Value="@(currentCvState.GetValue() ?? 0)"
-                        var options = metadata?.BitDetails.FirstOrDefault(b => b.Key.Item1 == cwbi.Bit && b.Key.Item2 == cwbi.BitTo).Value.Values;
+                        var options = metadata?.ContentBits.FirstOrDefault(b => b.Bit == cwbi.Bit && b.BitTo == cwbi.BitTo)?.Values;
                         <InputCVBitFlags TType="byte"
                                          Value="@(currentCvState.GetValueInBitRange((Bits)cwbi.Bit, (Bits)cwbi.BitTo) ?? 0)"
-                                         ValueChanged="@(v => currentCvState.SetValueInBitRange(v, (Bits)cwbi.Bit, (Bits)cwbi.BitTo))"
+                                         ValueChanged="@(v => currentCvState.SetValueInBitRange(new((Bits)cwbi.Bit, (Bits?)cwbi.BitTo), v))"
                                          Options="@options"
                                          ReadOnly="@readOnly"
                                          FromBit="@((int)cwbi.Bit)"
@@ -561,7 +559,7 @@ else
             </div>
         }
     </text>
-    ;
+;
 
     /// <summary>
     /// Gets metadata for a CV.
@@ -579,15 +577,15 @@ else
     /// <param name="info"></param>
     /// <param name="bit"></param>
     /// <returns></returns>
-    private CvBitInformation? GetBitMetadata(CvInformation? info, byte bit)
+    private CvContentBits? GetBitMetadata(CvInformation? info, byte bit)
     {
-        return info?.BitDetails.TryGetValue((bit, null), out var bitInfo) is true ? bitInfo : null;
+        return info?.ContentBits.FirstOrDefault(rec => rec.Bit == bit && rec.BitTo == null);
     }
 
 
-    private CvBitInformation? GetBitRangeMetadata(CvInformation? info, byte bit, byte bitTo)
+    private CvContentBits? GetBitRangeMetadata(CvInformation? info, byte bit, byte bitTo)
     {
-        return info?.BitDetails.TryGetValue((bit, bitTo), out var bitInfo) is true ? bitInfo : null;
+        return info?.ContentBits.FirstOrDefault(rec => rec.Bit == bit && rec.BitTo == bitTo);
     }
 
     /// <summary>

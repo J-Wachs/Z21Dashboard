@@ -187,6 +187,69 @@ namespace Z21Dashboard.Ui.Dashboard.SystemWidgets {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Action on shutdown.
+        /// </summary>
+        internal static string ShutDownOption {
+            get {
+                return ResourceManager.GetString("ShutDownOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emergency stop.
+        /// </summary>
+        internal static string ShutDownOption_EmgStop {
+            get {
+                return ResourceManager.GetString("ShutDownOption_EmgStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emergency stop and set all locomotive speeds to 0*.
+        /// </summary>
+        internal static string ShutDownOption_EmgStopSetSpeed0 {
+            get {
+                return ResourceManager.GetString("ShutDownOption_EmgStopSetSpeed0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do nothing.
+        /// </summary>
+        internal static string ShutDownOption_None {
+            get {
+                return ResourceManager.GetString("ShutDownOption_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Options marked with * can set the speed on Z21 central stations and on z21 central stations that are unlocked..
+        /// </summary>
+        internal static string ShutDownOption_Remark {
+            get {
+                return ResourceManager.GetString("ShutDownOption_Remark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn off track power.
+        /// </summary>
+        internal static string ShutDownOption_TrkPwrOff {
+            get {
+                return ResourceManager.GetString("ShutDownOption_TrkPwrOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn off track power and set all locomotive speeds to 0*.
+        /// </summary>
+        internal static string ShutDownOption_TrkPwrOffSetSpeed0 {
+            get {
+                return ResourceManager.GetString("ShutDownOption_TrkPwrOffSetSpeed0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Temperature scale.
         /// </summary>
         internal static string TempScale {

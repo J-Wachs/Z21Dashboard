@@ -81,7 +81,7 @@
 @if (_showProgDialog)
 {
     <DraggableModal IsOpen="_showProgDialog"
-                    Title="@Localizer[_progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
+                    Title="@Localizer[_progAction is ProgAction.Reading ? "CVReading" : "CVWriting"]"
                     Size="DraggableModal.ModalSize.Default"
                     OnClose="() => ValidateClose()"
                     Backdrop="_backdropScope">
@@ -381,13 +381,13 @@
             var cv17 = 192 + (locoAddress / 256);
             var cv18 = locoAddress % 256;
 
-            DecoderSettings.SetCvValue(Cvs.LongAddressHighByte, (byte?)cv17);
-            DecoderSettings.SetCvValue(Cvs.LongAddressLowByte, (byte?)cv18);
+            DecoderSettings.SetCvValue(Cvs.LongAddressHighByte, new(Bits.Zero, Bits.Seven), (byte?)cv17);
+            DecoderSettings.SetCvValue(Cvs.LongAddressLowByte, new(Bits.Zero, Bits.Seven), (byte?)cv18);
         }
         else
         {
             DecoderSettings.SetCvBitValue(Cvs.ConfigurationData1, Bits.Five, false);
-            DecoderSettings.SetCvValue(Cvs.ShortAddress, (byte?)locoAddress);
+            DecoderSettings.SetCvValue(Cvs.ShortAddress, new(Bits.Zero, Bits.Seven), (byte?)locoAddress);
         }
     }
 

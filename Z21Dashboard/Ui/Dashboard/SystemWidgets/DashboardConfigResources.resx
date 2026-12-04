@@ -168,4 +168,25 @@
   <data name="NoFolderSelected" xml:space="preserve">
     <value>No folder selected.</value>
   </data>
+  <data name="ShutDownOption" xml:space="preserve">
+    <value>Action on shutdown</value>
+  </data>
+  <data name="ShutDownOption_None" xml:space="preserve">
+    <value>Do nothing</value>
+  </data>
+  <data name="ShutDownOption_EmgStop" xml:space="preserve">
+    <value>Emergency stop</value>
+  </data>
+  <data name="ShutDownOption_EmgStopSetSpeed0" xml:space="preserve">
+    <value>Emergency stop and set all locomotive speeds to 0*</value>
+  </data>
+  <data name="ShutDownOption_TrkPwrOff" xml:space="preserve">
+    <value>Turn off track power</value>
+  </data>
+  <data name="ShutDownOption_TrkPwrOffSetSpeed0" xml:space="preserve">
+    <value>Turn off track power and set all locomotive speeds to 0*</value>
+  </data>
+  <data name="ShutDownOption_Remark" xml:space="preserve">
+    <value>Options marked with * can set the speed on Z21 central stations and on z21 central stations that are unlocked.</value>
+  </data>
 </root>

@@ -147,6 +147,12 @@
   <data name="EditSettingsForLoco" xml:space="preserve">
     <value>Modifier les paramètres pour l'adresse loco</value>
   </data>
+  <data name="FirmwareWarning" xml:space="preserve">
+    <value>La centrale Z21 connectée utilise la version de firmware {0}. Cela signifie que le widget ne peut suivre que les locomotives que vous avez commandées avec Z21Dashboard. Pour suivre toutes les locomotives, mettez à jour le firmware vers la dernière version, qui est V1.43 au moment de la rédaction.</value>
+  </data>
+  <data name="DontShowAgain" xml:space="preserve">
+    <value>Ne plus afficher</value>
+  </data>
   <data name="Forward" xml:space="preserve">
     <value>Marche avant</value>
   </data>

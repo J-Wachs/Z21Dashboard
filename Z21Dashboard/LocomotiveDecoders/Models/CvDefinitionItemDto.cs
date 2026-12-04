@@ -16,7 +16,7 @@ namespace Z21Dashboard.LocomotiveDecoders.Models;
 /// </summary>
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(CvSingleDto), "cv_single")]
-[JsonDerivedType(typeof(CvRangeDto), "cv_range")]
+[JsonDerivedType(typeof(CvRangeItemDto), "cv_range")]
 public abstract class CvDefinitionItemDto
 {
     [JsonPropertyName("source")]

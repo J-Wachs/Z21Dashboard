@@ -31,6 +31,8 @@ public class DashboardSettings
     /// </summary>
     public string? LocalLocomotiveFolder { get; set; }
 
+    public ShutDownOption ShutDownOption { get; set; } = ShutDownOption.None;
+
     /// <summary>
     /// Automtic mapping from DashbordSettingsStorage.
     /// </summary>
@@ -42,7 +44,8 @@ public class DashboardSettings
             Scale = storage.Scale,
             TemperatureScale = storage.TemperatureScale,
             LocalLocoDecoderFolder = storage.LocalLocoDecoderFolder,
-            LocalLocomotiveFolder = storage.LocalLocomotiveFolder
+            LocalLocomotiveFolder = storage.LocalLocomotiveFolder,
+            ShutDownOption = storage.ShutDownOption
         };
     }
 
@@ -57,7 +60,8 @@ public class DashboardSettings
             Scale = settings.Scale,
             TemperatureScale = settings.TemperatureScale,
             LocalLocoDecoderFolder = settings.LocalLocoDecoderFolder,
-            LocalLocomotiveFolder= settings.LocalLocomotiveFolder
+            LocalLocomotiveFolder = settings.LocalLocomotiveFolder,
+            ShutDownOption = settings.ShutDownOption
         };
     }
 }
