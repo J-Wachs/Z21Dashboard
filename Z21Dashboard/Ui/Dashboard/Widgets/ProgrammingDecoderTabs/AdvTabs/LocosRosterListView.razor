@@ -49,8 +49,7 @@
 
 <div class="row">
     <div class="col-12">
-        <DataGrid 
-            TItem="LocomotiveListItemDto"
+        <DataGrid TItem="LocomotiveListItemDto"
                   Items="@_locomotivesList"
                   Columns="@_locoColumns"
                   @bind-SelectedItem="@_selectedLocomotive"
@@ -67,7 +66,7 @@
         @if (string.IsNullOrEmpty(_dashboardSettings.LocalLocomotiveFolder) is false)
         {
             <button type="button" class="btn btn-primary"
-                    @onclick="@(async () => await OnAddLoco())" >
+                    @onclick="@(async () => await OnAddLoco())">
                 @Localizer["AddNew"]
             </button>
             <button type="button" class="btn btn-primary" disabled="@_buttonsDisabled"
@@ -431,6 +430,10 @@
             );
             if (result.IsSuccess is false)
             {
+                // Most likely the decoder file no longer exist, and hence
+                // we need the decoder selection, before bailing out.
+                await AddStandardTabPages();
+
                 if (result.Messages.Count > 0)
                 {
                     List<string> lstErrorMessages = [];
