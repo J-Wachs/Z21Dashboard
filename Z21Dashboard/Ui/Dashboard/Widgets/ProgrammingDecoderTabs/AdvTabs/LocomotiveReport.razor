@@ -1,0 +1,82 @@
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.Localization
+@using Microsoft.Extensions.Logging
+@using Microsoft.JSInterop
+@using Z21Dashboard.Locomotives.Models
+@inject IJSRuntime JSRuntime
+@inject ILogger<LocomotiveReport> Logger
+@inject IStringLocalizer<LocomotiveReportResources> Localizer
+
+<div @ref="_reportElement" class="locomotive-report">
+    <h1>@Localizer["LocomotiveReport"]</h1>
+    <table>
+        <tbody>
+            <tr><th scope="row">@Localizer["Name"]</th><td>@Settings.LocomotiveMeta.Name</td></tr>
+            <tr><th scope="row">@Localizer["ShortName"]</th><td>@Settings.LocomotiveMeta.ShortName</td></tr>
+            <tr><th scope="row">@Localizer["Manufacturer"]</th><td>@Settings.LocomotiveMeta.Manufacturer</td></tr>
+            <tr><th scope="row">@Localizer["CatalogueNumber"]</th><td>@Settings.LocomotiveMeta.CatalogueNumber</td></tr>
+            <tr><th scope="row">@Localizer["Class"]</th><td>@Settings.LocomotiveMeta.Class</td></tr>
+            <tr><th scope="row">@Localizer["UnitNumber"]</th><td>@Settings.LocomotiveMeta.UnitNumber</td></tr>
+            <tr><th scope="row">@Localizer["Description"]</th><td>@Settings.LocomotiveMeta.Description</td></tr>
+            <tr><th scope="row">@Localizer["PurchaseDate"]</th><td>@Settings.LocomotiveMeta.Purchased?.ToString("d")</td></tr>
+            <tr><th scope="row">@Localizer["PurchasePrice"]</th><td>@Settings.LocomotiveMeta.PurchasePrice</td></tr>
+            <tr><th scope="row">@Localizer["Modifications"]</th><td>@Settings.LocomotiveMeta.Modifications</td></tr>
+            <tr><th scope="row">@Localizer["Remarks"]</th><td>@Settings.LocomotiveMeta.Remarks</td></tr>
+        </tbody>
+        <tbody>
+            <tr><th colspan="2" scope="rowgroup">@Localizer["Decoder"]</th></tr>
+            <tr><th scope="row">@Localizer["Model"]</th><td>@Settings.DecoderSettings.DecoderModel</td></tr>
+            <tr><th scope="row">@Localizer["Manufacturer"]</th><td>@Settings.DecoderSettings.DecoderMfg</td></tr>
+            <tr><th scope="row">@Localizer["ManufacturerId"]</th><td>@Settings.DecoderSettings.DecoderMfgId</td></tr>
+            <tr><th scope="row">@Localizer["Version"]</th><td>@Settings.DecoderSettings.DecoderDefVersion</td></tr>
+            <tr><th scope="row">@Localizer["Protocols"]</th><td>@Settings.DecoderSettings.DecoderProtocols</td></tr>
+            <tr><th scope="row">@Localizer["DecoderSound"]</th><td>@(Settings.DecoderSettings.DecoderSound switch { true => Localizer["Yes"].Value, false => Localizer["No"].Value, _ => string.Empty })</td></tr>
+            <tr><th scope="row">@Localizer["DecoderFileName"]</th><td>@Path.GetFileName(Settings.DecoderSettings.DecoderFile)</td></tr>
+        </tbody>
+    </table>
+</div>
+
+@if (_printError is not null)
+{
+    <div class="alert alert-danger mt-3" role="alert">@_printError</div>
+}
+<button type="button" class="btn btn-primary mt-3" @onclick="PrintAsync">@Localizer["Print"]</button>
+
+@code {
+    [Parameter, EditorRequired]
+    public required LocomotiveSettings Settings { get; set; }
+
+    private ElementReference _reportElement;
+    private string? _printError;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await PrintAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async Task PrintAsync()
+    {
+        _printError = null;
+        try
+        {
+            _printError = await JSRuntime.InvokeAsync<string?>(
+                "reportPrint.printElement",
+                _reportElement,
+                Localizer["ReportUnavailable"].Value,
+                Localizer["PrintInProgress"].Value);
+            if (_printError is not null)
+            {
+                Logger.LogWarning("{PrintError}", _printError);
+            }
+        }
+        catch (JSException ex)
+        {
+            Logger.LogError(ex, "{PrintError}", Localizer["PrintLogError"].Value);
+            _printError = Localizer["PrintError"];
+        }
+    }
+}

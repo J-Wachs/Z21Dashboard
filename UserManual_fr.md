@@ -555,7 +555,7 @@ canton 2.
 
 Les cantons ne doivent pas nécessairement être directement adjacents.
 
-Dans l’exemple présenté, les cantons B2 et B4 peuvent être utilisés comme
+Dans l’exemple présenté, les cantons B2 et B3 peuvent être utilisés comme
 capteurs.
 
 ![Exemple de cantons](./TwoBlocks.png)
@@ -1103,6 +1103,12 @@ Pour modifier une définition, cliquez dessus dans l’aperçu puis cliquez
 sur « Edit ».
 
 Procédez ensuite comme décrit ci-dessous.
+
+Pour imprimer les informations d’une locomotive, sélectionnez-la dans la liste puis cliquez sur « Imprimer ».
+L’aperçu du rapport et la boîte de dialogue d’impression s’ouvrent automatiquement ; choisissez une destination
+PDF pour l’enregistrer. Le rapport utilise la définition enregistrée, sans les modifications non enregistrées,
+et contient les informations de la locomotive et du décodeur, mais pas les CV. La définition du décodeur associé
+doit être disponible pour charger le rapport.
 
 Pour créer une définition de locomotive, cliquez sur « Add ».
 

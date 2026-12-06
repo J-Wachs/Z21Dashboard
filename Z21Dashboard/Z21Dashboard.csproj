@@ -198,6 +198,11 @@
         <AutoGen>True</AutoGen>
         <DependentUpon>LocoEditInfoResources.resx</DependentUpon>
       </Compile>
+      <Compile Update="Ui\Dashboard\Widgets\ProgrammingDecoderTabs\AdvTabs\LocomotiveReportResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>LocomotiveReportResources.resx</DependentUpon>
+      </Compile>
       <Compile Update="Ui\Dashboard\Widgets\ProgrammingDecoderTabs\AdvTabs\LocomotivesResources.Designer.cs">
         <DesignTime>True</DesignTime>
         <AutoGen>True</AutoGen>
@@ -417,6 +422,10 @@
       <EmbeddedResource Update="Ui\Dashboard\Widgets\ProgrammingDecoderTabs\AdvTabs\LocoEditInfoResources.resx">
         <Generator>ResXFileCodeGenerator</Generator>
         <LastGenOutput>LocoEditInfoResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Ui\Dashboard\Widgets\ProgrammingDecoderTabs\AdvTabs\LocomotiveReportResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>LocomotiveReportResources.Designer.cs</LastGenOutput>
       </EmbeddedResource>
       <EmbeddedResource Update="Ui\Dashboard\Widgets\ProgrammingDecoderTabs\AdvTabs\LocomotivesResources.resx">
         <Generator>ResXFileCodeGenerator</Generator>

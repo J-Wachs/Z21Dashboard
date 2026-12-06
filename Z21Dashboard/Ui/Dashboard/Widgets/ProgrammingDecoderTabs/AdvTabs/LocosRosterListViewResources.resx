@@ -231,4 +231,6 @@
   <data name="FileExists" xml:space="preserve">
     <value>A locomotive file with the name '{0}' already exists. Do you want to overwrite it?</value>
   </data>
+  <data name="Print" xml:space="preserve"><value>Print</value></data>
+  <data name="PrintLoadError" xml:space="preserve"><value>Could not load the selected locomotive for printing.</value></data>
 </root>

@@ -351,7 +351,7 @@ The distance is entered with a maximum of 1 decimal if the measurement system is
 
 The image below shows a section divided into blocks, where the blocks serve as sensors. Note that the distance from  
 the *start* of block 2 to the *start* of block 3 is longer than the distance from the *start* of block 3 to the *start* of block 2.  
-The blocks do not need to be directly adjacent. In the setup shown, blocks B2 and B4 can be used as sensors.
+The blocks do not need to be directly adjacent. In the setup shown, blocks B2 and B3 can be used as sensors.
 
 ![Block example](./TwoBlocks.png)
 
@@ -673,6 +673,11 @@ its original values.
 If you have previously created locomotive definitions, these are displayed in the overview. If you want to edit a
 locomotive definition, click it in the overview and then click the "Edit" button. Then proceed
 as described below.
+
+To print a locomotive's information, select it in the overview and click "Print". The report preview and print
+dialog open automatically; choose a PDF destination to save it as a PDF. The report uses the saved definition,
+not unsaved edits, and contains locomotive and decoder information, but not CVs. The referenced decoder
+definition must be available to load the report.
 
 To create a locomotive definition, click the "Add" button. The tab changes to "Edit locomotive,
 basic". Here you enter the locomotive's name, short name, manufacturer, catalogue number, class and running number. Below you can see

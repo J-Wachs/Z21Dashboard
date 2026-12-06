@@ -231,4 +231,6 @@
   <data name="FileExists" xml:space="preserve">
     <value>Der findes allerede en lokomotivfil med navnet '{0}'. Vil du overskrive den?</value>
   </data>
+  <data name="Print" xml:space="preserve"><value>Udskriv</value></data>
+  <data name="PrintLoadError" xml:space="preserve"><value>Det valgte lokomotiv kunne ikke indlæses til udskrivning.</value></data>
 </root>

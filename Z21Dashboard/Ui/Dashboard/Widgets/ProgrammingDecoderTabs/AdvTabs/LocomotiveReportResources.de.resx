@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LocomotiveReport" xml:space="preserve"><value>Lokomotivbericht</value></data>
+  <data name="Name" xml:space="preserve"><value>Name*</value></data>
+  <data name="ShortName" xml:space="preserve"><value>Kurzname*</value></data>
+  <data name="Manufacturer" xml:space="preserve"><value>Hersteller</value></data>
+  <data name="CatalogueNumber" xml:space="preserve"><value>Katalognummer</value></data>
+  <data name="Class" xml:space="preserve"><value>Baureihe</value></data>
+  <data name="UnitNumber" xml:space="preserve"><value>Betriebsnummer</value></data>
+  <data name="Description" xml:space="preserve"><value>Beschreibung</value></data>
+  <data name="PurchaseDate" xml:space="preserve"><value>Kaufdatum</value></data>
+  <data name="PurchasePrice" xml:space="preserve"><value>Kaufpreis</value></data>
+  <data name="Modifications" xml:space="preserve"><value>Änderungen</value></data>
+  <data name="Remarks" xml:space="preserve"><value>Bemerkungen</value></data>
+  <data name="Decoder" xml:space="preserve"><value>Dekoder</value></data>
+  <data name="Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="ManufacturerId" xml:space="preserve"><value>Hersteller-ID (NMRA)</value></data>
+  <data name="Version" xml:space="preserve"><value>Definitionsversion</value></data>
+  <data name="Protocols" xml:space="preserve"><value>Protokolle</value></data>
+  <data name="DecoderSound" xml:space="preserve"><value>Unterstützt Sound</value></data>
+  <data name="DecoderFileName" xml:space="preserve"><value>Definitionsdateiname</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="No" xml:space="preserve"><value>Nein</value></data>
+  <data name="Print" xml:space="preserve"><value>Drucken</value></data>
+  <data name="PrintError" xml:space="preserve"><value>Der Druckdialog konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.</value></data>
+  <data name="PrintLogError" xml:space="preserve"><value>Der Druckdialog für die Lokomotive konnte nicht geöffnet werden</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Der Bericht steht nicht zum Drucken zur Verfügung.</value></data>
+  <data name="PrintInProgress" xml:space="preserve"><value>Ein Druckvorgang läuft bereits.</value></data>
+</root>

@@ -106,3 +106,44 @@ h1:focus {
         padding-left: env(safe-area-inset-left);
     }
 }
+
+.report-print-root {
+    display: none;
+}
+
+.locomotive-report table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.locomotive-report th,
+.locomotive-report td {
+    border: 1px solid #aaa;
+    padding: 0.4rem;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.locomotive-report th[scope="row"] {
+    width: 30%;
+}
+
+.locomotive-report th[scope="rowgroup"] {
+    text-align: left;
+}
+
+@media print {
+    body.report-print-active > :not(.report-print-root) {
+        display: none !important;
+    }
+
+    body.report-print-active > .report-print-root {
+        display: block;
+    }
+
+    .locomotive-report tr {
+        break-inside: avoid;
+    }
+}

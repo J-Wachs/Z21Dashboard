@@ -30,6 +30,7 @@
 @inject ILocoDefinitionService LocoDefinitionService
 @inject ILogger<LocosRosterListView> Logger
 @inject IStringLocalizer<LocosRosterListViewResources> Localizer
+@inject IStringLocalizer<LocomotiveReportResources> ReportLocalizer
 
 @if (LocomotiveSettings.State is LocomotiveState.New or LocomotiveState.Edit)
 {
@@ -88,8 +89,25 @@
                 @Localizer["Delete"]
             </button>
         }
+        <button type="button" class="btn btn-primary" disabled="@(_selectedLocomotive is null || _isPreparingPrint)"
+                @onclick="OnPrintLocoAsync">
+            @Localizer["Print"]
+        </button>
     </div>
 </div>
+
+<DraggableModal IsOpen="@(_printSettings is not null)"
+                Title="@ReportLocalizer["LocomotiveReport"]"
+                Size="DraggableModal.ModalSize.Large"
+                Height="600px"
+                OnClose="ClosePrintPreview">
+    <Content>
+        @if (_printSettings is not null)
+        {
+            <LocomotiveReport Settings="_printSettings" />
+        }
+    </Content>
+</DraggableModal>
 
 <DraggableModal IsOpen="_displaySaveAs"
                 Title="@Localizer["SaveAs"]"
@@ -153,7 +171,8 @@
     private static readonly JsonSerializerOptions _jsonOptions = new() { WriteIndented = true };
 
     private bool _displaySaveAs = false;
-
+    private bool _isPreparingPrint;
+    private LocomotiveSettings? _printSettings;
 
     protected override async Task OnInitializedAsync()
     {
@@ -270,6 +289,45 @@
         _buttonsDisabled = false;
         await InvokeAsync(StateHasChanged);
     }
+
+    private async Task OnPrintLocoAsync()
+    {
+        var selected = _selectedLocomotive;
+        if (selected is null || _isPreparingPrint)
+        {
+            return;
+        }
+
+        _isPreparingPrint = true;
+        try
+        {
+            await BlankMessagesAsync();
+            LocomotiveSettings settings = new()
+            {
+                LocomotiveMeta = new() { Name = string.Empty },
+                DecoderSettings = new()
+            };
+            var result = await LocoDefinitionService.GetLocomotiveAndSetInfoIntoSettingsAsync(selected.FilePath, settings);
+            if (result.IsFailure)
+            {
+                ErrorMessages.Add(Localizer["PrintLoadError"]);
+                foreach (var fileMessages in result.Messages)
+                {
+                    ErrorMessages.AddRange(fileMessages.Messages);
+                }
+                await ErrorMessagesChanged.InvokeAsync(ErrorMessages);
+                return;
+            }
+
+            _printSettings = settings;
+        }
+        finally
+        {
+            _isPreparingPrint = false;
+        }
+    }
+
+    private void ClosePrintPreview() => _printSettings = null;
 
     /// <summary>
     /// Load locomotive definitions from JSON files in the C:\Trains directory.
@@ -543,6 +601,7 @@
                     await LoadLocomotivesFromFilesAsync();
                     SuccessMessage = Localizer["DeleteSuccess"];
                     await SuccessMessageChanged.InvokeAsync(SuccessMessage);
+                    _selectedLocomotive = null;
                     _buttonsDisabled = true;
                     StateHasChanged();
                 }

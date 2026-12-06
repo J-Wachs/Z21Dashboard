@@ -353,7 +353,7 @@ Afstanden indtastes med maks 1 decimal, hvis målsystemet er metrisk, og 2 decim
 På billedet vises en strækning inddelt i blokke, hvor blokkene fungerer som sensorer. Bemærk, at afstanden fra  
 *start* af blok 2 til *start* af blok 3 er længere end afstanden fra *start* af blok 3 til *start* af blok 2.  
 De to blokke behøver ikke nødvendigvis at støde op til hinanden. Med opsætningen i billedet kan du anvende  
-blok B2 og B4 som sensorer.
+blok B2 og B3 som sensorer.
 
 ![Blok eksempel](./TwoBlocks.png)
 
@@ -674,6 +674,11 @@ sine oprindelige værdier.
 Har du tidligere oprettet lokomotivdefinitioner, vises disse i oversigten på billedet. Vil du rette i en
 lokomotivdefinition, skal du klikke på den i oversigten og herefter klikke på knappen "Rediger". Herefter gør du
 som beskrevet herunder.
+
+For at udskrive et lokomotivs oplysninger skal du vælge det i oversigten og klikke på "Udskriv". Rapporten og
+udskriftsdialogen åbnes automatisk; vælg en PDF-destination for at gemme som PDF. Rapporten bruger den gemte
+definition, ikke ugemte ændringer, og indeholder lokomotiv- og dekoderoplysninger, men ikke CV'er. Den tilknyttede
+dekoderdefinition skal være tilgængelig for at indlæse rapporten.
 
 For at oprette en lokomotivdefinition skal du klikke på knappen "Tilføj". Fanebladet skifter til "Rediger lokomotiv,
 basal". Her angiver du lokomotivets navn, kortnavn, fabrikant, katalognummer, litra og løbenummer. Herunder kan du se

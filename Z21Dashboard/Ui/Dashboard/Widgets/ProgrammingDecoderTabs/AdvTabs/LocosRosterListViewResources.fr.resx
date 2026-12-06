@@ -231,4 +231,6 @@
   <data name="FileExists" xml:space="preserve">
     <value>Un fichier de locomotive avec le nom '{0}' existe déjà. Voulez-vous l'écraser ?</value>
   </data>
+  <data name="Print" xml:space="preserve"><value>Imprimer</value></data>
+  <data name="PrintLoadError" xml:space="preserve"><value>Impossible de charger la locomotive sélectionnée pour l'impression.</value></data>
 </root>

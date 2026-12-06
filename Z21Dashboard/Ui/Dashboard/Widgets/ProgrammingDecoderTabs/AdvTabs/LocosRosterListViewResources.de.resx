@@ -231,4 +231,6 @@
   <data name="FileExists" xml:space="preserve">
     <value>Eine Lokomotivdatei mit dem Namen '{0}' existiert bereits. Möchten Sie sie überschreiben?</value>
   </data>
+  <data name="Print" xml:space="preserve"><value>Drucken</value></data>
+  <data name="PrintLoadError" xml:space="preserve"><value>Die ausgewählte Lokomotive konnte nicht zum Drucken geladen werden.</value></data>
 </root>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LocomotiveReport" xml:space="preserve"><value>Lokomotivrapport</value></data>
+  <data name="Name" xml:space="preserve"><value>Navn*</value></data>
+  <data name="ShortName" xml:space="preserve"><value>Kortnavn*</value></data>
+  <data name="Manufacturer" xml:space="preserve"><value>Fabrikant</value></data>
+  <data name="CatalogueNumber" xml:space="preserve"><value>Katalognummer</value></data>
+  <data name="Class" xml:space="preserve"><value>Litra</value></data>
+  <data name="UnitNumber" xml:space="preserve"><value>Løbenummer</value></data>
+  <data name="Description" xml:space="preserve"><value>Beskrivelse</value></data>
+  <data name="PurchaseDate" xml:space="preserve"><value>Købsdato</value></data>
+  <data name="PurchasePrice" xml:space="preserve"><value>Købspris</value></data>
+  <data name="Modifications" xml:space="preserve"><value>Ændringer</value></data>
+  <data name="Remarks" xml:space="preserve"><value>Bemærkninger</value></data>
+  <data name="Decoder" xml:space="preserve"><value>Dekoder</value></data>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="ManufacturerId" xml:space="preserve"><value>Fabrikant Id (NMRA)</value></data>
+  <data name="Version" xml:space="preserve"><value>Version af definition</value></data>
+  <data name="Protocols" xml:space="preserve"><value>Protokoller</value></data>
+  <data name="DecoderSound" xml:space="preserve"><value>Understøtter lyd</value></data>
+  <data name="DecoderFileName" xml:space="preserve"><value>Definitionsfilens navn</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="No" xml:space="preserve"><value>Nej</value></data>
+  <data name="Print" xml:space="preserve"><value>Udskriv</value></data>
+  <data name="PrintError" xml:space="preserve"><value>Udskriftsdialogen kunne ikke åbnes. Prøv igen.</value></data>
+  <data name="PrintLogError" xml:space="preserve"><value>Udskriftsdialogen for lokomotivet kunne ikke åbnes</value></data>
+  <data name="ReportUnavailable" xml:space="preserve"><value>Rapporten er ikke tilgængelig til udskrivning.</value></data>
+  <data name="PrintInProgress" xml:space="preserve"><value>En udskrivning er allerede i gang.</value></data>
+</root>

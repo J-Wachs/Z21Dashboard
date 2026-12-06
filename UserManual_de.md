@@ -406,7 +406,7 @@ Beachte, dass der Abstand vom *Start* von Block 2 bis zum *Start* von Block 3 l�
 von Block 3 bis zum *Start* von Block 2.
 
 Die beiden Blöcke müssen nicht unbedingt aneinander angrenzen. Mit der im Bild gezeigten Konfiguration kannst du die
-Blöcke B2 und B4 als Sensoren verwenden.
+Blöcke B2 und B3 als Sensoren verwenden.
 
 ![Blockbeispiel](./TwoBlocks.png)
 
@@ -770,6 +770,11 @@ Decoderdefinition behält ihre ursprünglichen Werte bei.
 Wenn Sie bereits Lokomotivdefinitionen erstellt haben, werden diese in der Übersicht angezeigt. Wenn Sie eine
 Lokomotivdefinition bearbeiten möchten, klicken Sie in der Übersicht darauf und anschließend auf die Schaltfläche
 „Bearbeiten“. Danach gehen Sie wie unten beschrieben vor.
+
+Um die Informationen einer Lokomotive zu drucken, wählen Sie sie in der Übersicht aus und klicken auf „Drucken“.
+Die Berichtsvorschau und der Druckdialog öffnen sich automatisch; wählen Sie ein PDF-Ziel zum Speichern als PDF.
+Der Bericht verwendet die gespeicherte Definition, nicht ungespeicherte Änderungen, und enthält Lokomotiv- und
+Decoderinformationen, aber keine CVs. Die zugehörige Decoderdefinition muss zum Laden des Berichts verfügbar sein.
 
 Um eine Lokomotivdefinition zu erstellen, klicken Sie auf die Schaltfläche „Hinzufügen“. Die Registerkarte wechselt
 zu „Lokomotive bearbeiten, Basis“. Hier geben Sie den Namen, den Kurznamen, den Hersteller, die Katalognummer, die
