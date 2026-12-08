@@ -191,14 +191,18 @@ Hvis dashboardvinduet er supermaksimeret når du lukker applikationen, og du sta
 tilstand. Ønsker du herefter at bringe vinduet tilbage til normal størrelse, er du nødt til at gøre det ved at trække i vinduets kanter, da Supermaksimér-
 knappen ikke længere kender den tidligere størrelse på vinduet.
 
+Hvis du synes, at widgets er for små eller for store, kan du zoome ind eller ud ved at holde Ctrl-tasten nede
+samt dreje musehjulet eller trykke på + eller - på det numeriske tastatur. Det ændrer størrelsen på alle widgets
+samt teksten i dem.
+
 ## Flyt rundt på widgets
 
 Det er nemt at flytte en widget:
-1.	Find headeren: Peg med musen på overskriftslinjen i den widget, du vil flytte
-(f.eks. på teksten "Spænding og strøm oversigt"). Din musemarkør vil ændre sig til en "gribe-hånd".
+1.	Find titelbjælken: Peg med musen på titelbjælken i den widget, du vil flytte (f.eks. på
+    teksten "Spænding og strøm oversigt"). Din musemarkør vil ændre sig til en "gribe-hånd".
 2.	Klik og Træk: Klik og hold museknappen nede, og træk widgeten til en ny position på skærmen.
 3.	Slip: Slip museknappen for at placere widgeten. Programmet gemmer automatisk dine widgets' positioner,
-så dit layout ser ens ud, næste gang du starter.
+    så dit layout ser ens ud, næste gang du starter.
 
 ## Tilpas dit dashboard (vis/skjul widgets)
 

@@ -186,6 +186,9 @@
   <data name="ReverseTrim" xml:space="preserve">
     <value>Rückwärts-Trimmung</value>
   </data>
+  <data name="NoContentBitsForCVBits" xml:space="preserve">
+    <value>Es gibt keine Konfiguration für CV {0}, Bits {1}-{2} in der Decoderdefinition.</value>
+  </data>
   <data name="WriteToLocoDecoder" xml:space="preserve">
     <value>Auf Lokdekoder schreiben</value>
   </data>

@@ -198,6 +198,9 @@
   <data name="Simple3Point" xml:space="preserve">
     <value>Simple 3 point</value>
   </data>
+  <data name="NoContentBitsForCVBits" xml:space="preserve">
+    <value>There is no config for CV {0}, bits {1}-{2} in the decoder definition.</value>
+  </data>
   <data name="WriteToLocoDecoder" xml:space="preserve">
     <value>Write to loco decoder</value>
   </data>

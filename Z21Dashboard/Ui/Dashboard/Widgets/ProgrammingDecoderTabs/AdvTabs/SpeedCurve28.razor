@@ -145,10 +145,19 @@
                 <label class="form-label">@Localizer["ForwardTrim"] (CV 66):</label>
             </div>
             <div class="col-md-2">
-                <InputNumericValue Value="@currentCvStateFT.GetValueInBitRange(Bits.Zero, Bits.Seven)"
-                                   ValueChanged="@(v => currentCvStateFT.SetValueInBitRange(new(Bits.Zero, Bits.Seven), v))"
-                                   class="form-control form-control-sm"
-                                   min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                @if (contentBits is null)
+                {
+                    <strong>@string.Format(Localizer["NoContentBitsForCVBits"], Cvs.ForwardTrim, (int)Bits.Zero, (int)Bits.Seven)</strong>
+                }
+                else
+                {
+                    byte? cvValue = currentCvStateFT.GetValueInBitRange((Bits)contentBits.Bit, (Bits)(contentBits.BitTo ?? contentBits.Bit));
+                    <InputNumericValue Value="@cvValue"
+                                       ValueExpression="@(() => cvValue)"
+                                       ValueChanged="@(v => currentCvStateFT.SetValueInBitRange(new((Bits)contentBits.Bit, (Bits?)contentBits.BitTo), v))"
+                                       class="form-control form-control-sm"
+                                       min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                }
             </div>
             <div class="col-md-5">
                 <small class="text-muted">128 = 100%</small>
@@ -172,9 +181,19 @@
                 <label class="form-label">@Localizer["ReverseTrim"] (CV 95):</label>
             </div>
             <div class="col-md-2">
-                <InputNumericValue @bind-Value="@currentCvStateRT.Value"
-                                   class="form-control form-control-sm"
-                                   min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                @if (contentBits is null)
+                {
+                    <strong>@string.Format(Localizer["NoContentBitsForCVBits"], Cvs.ForwardTrim, (int)Bits.Zero, (int)Bits.Seven)</strong>
+                }
+                else
+                {
+                    byte? cvValue = currentCvStateRT.GetValueInBitRange((Bits)contentBits.Bit, (Bits)(contentBits.BitTo ?? contentBits.Bit));
+                    <InputNumericValue Value="@cvValue"
+                                       ValueExpression="@(() => cvValue)"
+                                       ValueChanged="@(v => currentCvStateRT.SetValueInBitRange(new(Bits.Zero, Bits.Seven), v))"
+                                       class="form-control form-control-sm"
+                                       min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                }
             </div>
             <div class="col-md-5">
                 <small class="text-muted">128 = 100%</small>

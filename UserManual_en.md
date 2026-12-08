@@ -202,6 +202,10 @@ dashboard will start in super maximized mode. If you then want to return the win
 so by dragging the edges of the window, since the Super Maximize button no longer knows the previous size of the
 window.
 
+If you think the widgets are too small or too large, you can zoom in or out by holding Ctrl and scrolling the
+mouse wheel, or by holding Ctrl and pressing + or - on the numeric keypad. This changes the size of all widgets
+and their text.
+
 ## Move Windows Around
 
 It is easy to move a window:

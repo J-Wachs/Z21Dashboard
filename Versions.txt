@@ -41,6 +41,8 @@ For developers:
 Bug fixes:
 * Receive RailCom data event was not setup correct for firmware versions less than
   1.29
+* Pressing F5 in the application would restart the the dashboard application.
+  Now it does not
 
 Technical changes:
 * Updated Z21Client to the version from 2026-10-30

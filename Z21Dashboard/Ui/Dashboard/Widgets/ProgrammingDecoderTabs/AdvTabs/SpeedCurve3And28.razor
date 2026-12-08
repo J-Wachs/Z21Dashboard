@@ -163,9 +163,19 @@
                     <label class="form-label">@Localizer["ForwardTrim"] (CV 66):</label>
                 </div>
                 <div class="col-md-2">
-                    <InputNumericValue @bind-Value="@currentCvStateFT.Value"
-                                       class="form-control form-control-sm"
-                                       min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                    @if (contentBits is null)
+                    {
+                        <strong>@string.Format(Localizer["NoContentBitsForCVBits"], Cvs.ForwardTrim, (int)Bits.Zero, (int)Bits.Seven)</strong>
+                    }
+                    else
+                    {
+                        byte? cvValue = currentCvStateFT.GetValueInBitRange((Bits)contentBits.Bit, (Bits)(contentBits.BitTo ?? contentBits.Bit));
+                        <InputNumericValue Value="@cvValue"
+                                           ValueExpression="@(() => cvValue)"
+                                           ValueChanged="@(v => currentCvStateFT.SetValueInBitRange(new((Bits)contentBits.Bit, (Bits?)contentBits.BitTo), v))"
+                                           class="form-control form-control-sm"
+                                           min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                    }
                 </div>
                 <div class="col-md-5">
                     <small class="text-muted">128 = 100%</small>
@@ -189,10 +199,19 @@
                     <label class="form-label">@Localizer["ReverseTrim"] (CV 95):</label>
                 </div>
                 <div class="col-md-2">
-                    <InputNumericValue Value="@currentCvStateRT.GetValueInBitRange(Bits.Zero, Bits.Seven)"
-                                       ValueChanged="@(v => currentCvStateRT.SetValueInBitRange(new(Bits.Zero, Bits.Seven), v))"
-                                       class="form-control form-control-sm"
-                                       min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                    @if (contentBits is null)
+                    {
+                        <strong>@string.Format(Localizer["NoContentBitsForCVBits"], Cvs.ForwardTrim, (int)Bits.Zero, (int)Bits.Seven)</strong>
+                    }
+                    else
+                    {
+                        byte? cvValue = currentCvStateRT.GetValueInBitRange((Bits)contentBits.Bit, (Bits)(contentBits.BitTo ?? contentBits.Bit));
+                        <InputNumericValue Value="@cvValue"
+                                           ValueExpression="@(() => cvValue)"
+                                           ValueChanged="@(v => currentCvStateRT.SetValueInBitRange(new(Bits.Zero, Bits.Seven), v))"
+                                           class="form-control form-control-sm"
+                                           min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                    }
                 </div>
                 <div class="col-md-5">
                     <small class="text-muted">128 = 100%</small>
@@ -222,76 +241,76 @@
 }
 else
 {
-            <div class="row">
-                <div class="col-12 d-flex justify-content-end gap-2">
-                    <button class="btn btn-primary" disabled="@_buttonsDisabled" @onclick="WriteCVs">
-                        @Localizer["WriteToLocoDecoder"]
-                    </button>
-                    <button class="btn btn-primary" disabled="@_buttonsDisabled" @onclick="ReadCVs">
-                        @Localizer["ReadFromLocoDecoder"]
-                    </button>
-                </div>
-            </div>
-    }
+    <div class="row">
+        <div class="col-12 d-flex justify-content-end gap-2">
+            <button class="btn btn-primary" disabled="@_buttonsDisabled" @onclick="WriteCVs">
+                @Localizer["WriteToLocoDecoder"]
+            </button>
+            <button class="btn btn-primary" disabled="@_buttonsDisabled" @onclick="ReadCVs">
+                @Localizer["ReadFromLocoDecoder"]
+            </button>
+        </div>
+    </div>
+}
 
-    @if (_showProgDialog)
-    {
-        <DraggableModal IsOpen="_showProgDialog"
-                        Title="@Localizer[_progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
-                        Size="DraggableModal.ModalSize.Default"
-                        OnClose="() => ValidateClose()"
-                        Backdrop="_backdropScope">
-            <Content>
-                <div class="row">
-                    <div class="col-3">
-                    </div>
-                    <div class="col-6">
-                        <div class="progress border border-secondary" style="height: 30px;">
-                            <div class="progress-bar bg-primary"
-                                 role="progressbar"
-                                 style="@( $"width: {GetProgressPercentage():F0}%" )"
-                                 aria-valuenow="@_currentProgress"
-                                 aria-valuemin="0"
-                                 aria-valuemax="@_maxProgress">
-                            </div>
+@if (_showProgDialog)
+{
+    <DraggableModal IsOpen="_showProgDialog"
+                    Title="@Localizer[_progAction is  ProgAction.Reading ? "CVReading" : "CVWriting"]"
+                    Size="DraggableModal.ModalSize.Default"
+                    OnClose="() => ValidateClose()"
+                    Backdrop="_backdropScope">
+        <Content>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6">
+                    <div class="progress border border-secondary" style="height: 30px;">
+                        <div class="progress-bar bg-primary"
+                             role="progressbar"
+                             style="@( $"width: {GetProgressPercentage():F0}%" )"
+                             aria-valuenow="@_currentProgress"
+                             aria-valuemin="0"
+                             aria-valuemax="@_maxProgress">
                         </div>
                     </div>
-                    <div class="col-3">
-                    </div>
                 </div>
-                <div class="row">
-                    <div class="col-3">
-                    </div>
-                    <div class="col-6 w-100 text-center">
-                        @if (_maxProgress > 0)
-                        {
-                            <text>@_currentProgress @Localizer[_actionText] / @_maxProgress @Localizer["CvsTotal"]</text>
-                        }
-                    </div>
-                    <div class="col-3">
-                    </div>
+                <div class="col-3">
                 </div>
-                <div class="row">
-                    <div class="col-3">
-                    </div>
-                    <div class="col-6 w-100 text-sm-center text-muted" style="font-size: 0.85rem;">
-                        @GetEstimatedTimeRemaining()
-                    </div>
-                    <div class="col-3">
-                    </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
                 </div>
+                <div class="col-6 w-100 text-center">
+                    @if (_maxProgress > 0)
+                    {
+                        <text>@_currentProgress @Localizer[_actionText] / @_maxProgress @Localizer["CvsTotal"]</text>
+                    }
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                </div>
+                <div class="col-6 w-100 text-sm-center text-muted" style="font-size: 0.85rem;">
+                    @GetEstimatedTimeRemaining()
+                </div>
+                <div class="col-3">
+                </div>
+            </div>
 
-            </Content>
-            <FooterContent>
-                <button type="button" class="btn btn-sm btn-warning"
-                        @onclick="CancelOperation" aria-label="Cancel">
-                    @Localizer["Cancel"]
-                </button>
-            </FooterContent>
-        </DraggableModal>
-    }
+        </Content>
+        <FooterContent>
+            <button type="button" class="btn btn-sm btn-warning"
+                    @onclick="CancelOperation" aria-label="Cancel">
+                @Localizer["Cancel"]
+            </button>
+        </FooterContent>
+    </DraggableModal>
+}
 
-    @code {
+@code {
     [CascadingParameter]
     public required ProgrammingTargetAddr ProgTargetAddr { get; set; }
 

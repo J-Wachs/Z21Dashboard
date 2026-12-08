@@ -281,6 +281,10 @@ Si vous souhaitez alors revenir à sa taille normale, vous devez faire
 glisser les bords de la fenêtre, car le bouton « Super Maximize » ne connaît
 plus la taille précédente de la fenêtre.
 
+Si vous trouvez les widgets trop petits ou trop grands, vous pouvez effectuer un zoom avant ou arrière en maintenant
+Ctrl enfoncé et en faisant tourner la molette de la souris, ou en appuyant sur les touches + ou - du pavé numérique.
+Cette opération modifie la taille de tous les widgets ainsi que celle de leur texte.
+
 <a id="toc-12"></a>
 ## Déplacer les fenêtres
 

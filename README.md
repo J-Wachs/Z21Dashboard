@@ -69,9 +69,7 @@ Fejlrettelser:
 
 * Eventen til modtagelse af RailCom-data blev ikke konfigureret korrekt for firmwareversioner
   under 1.29
-* Efter den første forbindelse til Z21 resulterede efterfølgende forbindelser i, at Lokomotivlisten
-  ikke viste hastigheden og knapperne korrekt
-* Lokomotivernes driftstid blev talt med, selv når strømmen til sporet var slået fra
+* Et tryk på F5 ville genstarte dashboard-applikationen. Nu gør det ikke
 
 ## Målgruppe for applikationen
 
@@ -295,10 +293,8 @@ Bug fixes:
 
 * Receive RailCom data event was not setup correct for firmware versions less than
   1.29
-* After initial connect to the Z21, subsequent connects resulted in Locomotive
-  List not displaying the speed and buttons correctly
-* Locomotive operation time was counting even when the track power was
-  switched off
+* Pressing F5 in the application would restart the the dashboard application.
+  Now it does not
 
 ## Target Audience for the Application
 
@@ -556,11 +552,8 @@ Fehlerbehebungen:
 
 * Das Event zum Empfangen von RailCom-Daten wurde für Firmwareversionen unter
   1.29 nicht korrekt eingerichtet.
-* Nach der ersten Verbindung mit der Z21 führte jede weitere Verbindung dazu,
-  dass die Lokomotivliste Geschwindigkeit und Schaltflächen nicht korrekt
-  anzeigte.
-* Die Betriebszeit der Lokomotiven wurde auch dann weitergezählt, wenn die
-  Stromversorgung des Gleises ausgeschaltet war.
+* Durch Drücken von F5 in der Anwendung wurde die Dashboard-Anwendung neu gestartet.
+  Dies ist jetzt nicht mehr der Fall.
 
 ## Zielgruppe der Anwendung
 
@@ -838,11 +831,8 @@ Corrections de bugs :
 
 * L'événement de réception des données RailCom n'était pas configuré
   correctement pour les versions de firmware inférieures à 1.29
-* Après la connexion initiale à la Z21, les connexions suivantes entraînaient
-  un affichage incorrect de la vitesse et des boutons dans la liste des
-  locomotives
-* Le temps de fonctionnement des locomotives continuait d'être comptabilisé
-  même lorsque l'alimentation de la voie était coupée
+* En appuyant sur F5 dans l'application, le tableau de bord redémarrait.
+  Ce n'est désormais plus le cas.
 
 ## Public cible de l'application
 

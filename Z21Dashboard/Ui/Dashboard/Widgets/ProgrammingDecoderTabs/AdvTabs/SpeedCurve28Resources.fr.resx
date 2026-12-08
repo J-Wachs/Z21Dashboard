@@ -186,6 +186,9 @@
   <data name="ReverseTrim" xml:space="preserve">
     <value>Compensation arrière</value>
   </data>
+  <data name="NoContentBitsForCVBits" xml:space="preserve">
+    <value>Il n'y a pas de configuration pour le CV {0}, bits {1}-{2} dans la définition du décodeur.</value>
+  </data>
   <data name="WriteToLocoDecoder" xml:space="preserve">
     <value>Écrire sur le décodeur</value>
   </data>

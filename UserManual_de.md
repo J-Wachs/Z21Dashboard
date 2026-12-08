@@ -211,6 +211,10 @@ das Dashboard wieder im supermaximierten Zustand gestartet. Wenn du das Fenster 
 zurückbringen möchtest, musst du dies durch Ziehen an den Fensterrändern tun, da die Schaltfläche „Super Maximize“
 die vorherige Fenstergröße nicht mehr kennt.
 
+Wenn dir die Widgets zu klein oder zu groß sind, kannst du hinein- oder herauszoomen, indem du Strg gedrückt hältst
+und am Mausrad scrollst oder die Tasten + oder - auf dem Nummernblock drückst. Dadurch wird die Größe aller Widgets
+sowie ihrer Texte geändert.
+
 ## Widgets verschieben
 
 Das Verschieben eines Widgets ist einfach:
