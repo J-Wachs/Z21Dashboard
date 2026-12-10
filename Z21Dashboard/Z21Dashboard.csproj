@@ -118,6 +118,11 @@
         <AutoGen>True</AutoGen>
         <DependentUpon>MainLayoutResources.resx</DependentUpon>
       </Compile>
+      <Compile Update="Ui\Components\ErrorHandlerResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ErrorHandlerResources.resx</DependentUpon>
+      </Compile>
       <Compile Update="Ui\Components\FileSaveAsDialogResources.Designer.cs">
         <DesignTime>True</DesignTime>
         <AutoGen>True</AutoGen>
@@ -366,6 +371,10 @@
       <EmbeddedResource Update="Components\Layout\MainLayoutResources.resx">
         <Generator>ResXFileCodeGenerator</Generator>
         <LastGenOutput>MainLayoutResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Ui\Components\ErrorHandlerResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ErrorHandlerResources.Designer.cs</LastGenOutput>
       </EmbeddedResource>
       <EmbeddedResource Update="Ui\Components\FileSaveAsDialogResources.resx">
         <Generator>ResXFileCodeGenerator</Generator>

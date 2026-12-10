@@ -6,6 +6,7 @@
 *@
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.Extensions.Localization
+@using Z21Dashboard.Ui.Components
 @using Z21Dashboard.Ui.Models
 @inject IStringLocalizer<DashboardWidgetResources> Localizer
 
@@ -35,14 +36,18 @@
         }
     </div>
     <div class="card-body">
-        <!--
-            Cascade a handle to this widget's root element so any nested component
-            (at any depth) can tell a DraggableModal to scope its backdrop and
-            centering to this widget via Backdrop="Widget".
-        -->
-        <CascadingValue Value="_modalContext">
-            @Content
-        </CascadingValue>
+        <ErrorHandler>
+            <Content>
+                @*
+                    Cascade a handle to this widget's root element so any nested component
+                    (at any depth) can tell a DraggableModal to scope its backdrop and
+                    centering to this widget via Backdrop="Widget".
+                *@
+                <CascadingValue Value="_modalContext">
+                    @Content
+                </CascadingValue>
+            </Content>
+        </ErrorHandler>
     </div>
 </div>
 

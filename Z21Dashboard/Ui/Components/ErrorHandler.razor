@@ -1,0 +1,52 @@
+@*
+    ErrorHandler.razor
+    This component wraps its child content displays error information if 
+    and exception occur in the content.
+*@
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<ErrorHandlerResources> Localizer
+
+<ErrorBoundary @ref="_errorBoundary">
+    <ChildContent>
+        @Content
+    </ChildContent>
+    <ErrorContent>
+        <div class="alert alert-danger" role="alert">
+            <div class="row">
+                <div class="col-12">
+                    <span class="fw-bold">@Localizer["ErrorOccurred"]</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <label>@Localizer["ErrorMessage"]:</label>
+                </div>
+                <div class="col-9">
+                    @context.Message
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <label>@Localizer["ErrorCallStack"]:</label>
+                </div>
+                <div class="col-9">
+                    @context.StackTrace
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 d-flex justify-content-end">
+                    <button class="btn btn-primary" @onclick="_ => _errorBoundary?.Recover()">
+                        @Localizer["ClearError"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderFragment Content { get; set; }
+    private ErrorBoundary? _errorBoundary;
+}

@@ -5,6 +5,7 @@
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.Extensions.Localization
 @using Microsoft.JSInterop
+@using Z21Dashboard.Ui.Components
 @using Z21Dashboard.Ui.Models
 @implements IAsyncDisposable
 @inject IStringLocalizer<DraggableModalResources> Localizer
@@ -18,22 +19,22 @@
     window.draggableModal = window.draggableModal || {
         _tracking: null,
 
-        getRect: function (element) {
+        getRect: function(element) {
             if (!element) return null;
             var r = element.getBoundingClientRect();
             return { left: r.left, top: r.top, width: r.width, height: r.height };
         },
 
-        applyRect: function (backdrop, modal, rect) {
+        applyRect: function(backdrop, modal, rect) {
             var s = 'left:' + rect.left + 'px;top:' + rect.top + 'px;width:' + rect.width + 'px;height:' + rect.height + 'px;';
             if (backdrop) backdrop.style.cssText += ';position:fixed;' + s;
             if (modal) modal.style.cssText += ';position:fixed;' + s;
         },
 
-        startTracking: function (widget, backdrop, modal) {
+        startTracking: function(widget, backdrop, modal) {
             var self = this;
             this.stopTracking();
-            var update = function () {
+            var update = function() {
                 var r = self.getRect(widget);
                 if (r) self.applyRect(backdrop, modal, r);
             };
@@ -43,7 +44,7 @@
             this._tracking = update;
         },
 
-        stopTracking: function () {
+        stopTracking: function() {
             if (this._tracking) {
                 window.removeEventListener('resize', this._tracking);
                 window.removeEventListener('scroll', this._tracking, true);
@@ -72,11 +73,15 @@
                          @onmousedown="StartDrag">
                         <h5 class="modal-title user-select-none">@Title</h5>
                         <button type="button" class="btn-close"
-                            @onclick="async () => await CloseAsync()"
-                            @onmousedown:stopPropagation aria-label="@Localizer["Close"]"></button>
+                                @onclick="async () => await CloseAsync()"
+                                @onmousedown:stopPropagation aria-label="@Localizer["Close"]"></button>
                     </div>
                     <div class="modal-body text-break">
-                        @Content
+                        <ErrorHandler>
+                            <Content>
+                                @Content
+                            </Content>
+                        </ErrorHandler>
                     </div>
                     @if (FooterContent != null)
                     {
@@ -105,11 +110,15 @@
                          @onmousedown="StartDrag">
                         <h5 class="modal-title user-select-none">@Title</h5>
                         <button type="button" class="btn-close"
-                            @onclick="async () => await CloseAsync()"
-                            @onmousedown:stopPropagation aria-label="@Localizer["Close"]"></button>
+                                @onclick="async () => await CloseAsync()"
+                                @onmousedown:stopPropagation aria-label="@Localizer["Close"]"></button>
                     </div>
                     <div class="modal-body text-break">
-                        @Content
+                        <ErrorHandler>
+                            <Content>
+                                @Content
+                            </Content>
+                        </ErrorHandler>
                     </div>
                     @if (FooterContent != null)
                     {
