@@ -136,7 +136,7 @@ internal class DecoderProgService(
                         return Result<List<CVValue>>.Failure(string.Format(SharedResources.TimeoutDuringReadProgTrack, cvAddress));
                 }
 
-                await Task.Delay(500);
+                await Task.Delay(400);
             }
             return Results.Success(resultList);
         }
