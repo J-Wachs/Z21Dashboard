@@ -66,9 +66,9 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Content Remove="resources\raw\locodecoders\0-MärklinMotorolaV1.json" />
+      <Content Remove="resources\Raw\locodecoders\0-MärklinMotorolaV1.json" />
       <Content Remove="Resources\Raw\LocoDecoders\0-MärklinMotorolaV2.json" />
-      <Content Remove="resources\raw\locodecoders\0-NMRAMaxStandardDecoder.json" />
+      <Content Remove="resources\Raw\locodecoders\0-NMRAMaxStandardDecoder.json" />
 	  <Content Remove="Resources\Raw\LocoDecoders\0-NMRAMinStandardDecoder.json" />
 	  <Content Remove="Resources\Raw\LocoDecoders\131-Trix612093.json" />
 	  <Content Remove="Resources\Raw\LocoDecoders\145-Zimo-MX633P22.json" />
@@ -84,12 +84,12 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="10.0.12" />
-        <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.12" />
-        <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.16" />
         <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.101" />
         <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="10.0.101" />
-        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
     </ItemGroup>
 
     <ItemGroup>
