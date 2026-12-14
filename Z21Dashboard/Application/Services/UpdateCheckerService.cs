@@ -61,8 +61,7 @@ internal sealed partial class UpdateCheckerService : IUpdateCheckerService
                 return null;
             }
 
-            //return latest > current;
-            return true;
+            return latest > current;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {

@@ -28,7 +28,7 @@
                 {
                     <div class="form-control flex-grow-1 about-status" aria-live="polite"><span class="about-status-text" @key="_statusText">@_statusText</span></div>
                 }
-                <button class="btn btn-secondary text-nowrap ms-auto" @onclick="OnVersionButtonClick" disabled="@_isChecking">@(_newVersionAvailable ? Localizer["GetNewVersion"] : Localizer["CheckForNewVersion"])</button>
+                <button class="btn btn-primary text-nowrap ms-auto" @onclick="OnVersionButtonClick" disabled="@_isChecking">@(_newVersionAvailable ? Localizer["GetNewVersion"] : Localizer["CheckForNewVersion"])</button>
                 <button class="btn btn-primary text-nowrap" @onclick="OpenDialog" aria-label="@Localizer["Acknowledgements"]">@Localizer["Acknowledgements"]</button>
             </div>
         </div>
