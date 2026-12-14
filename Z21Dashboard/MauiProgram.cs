@@ -16,6 +16,7 @@ using Z21Dashboard.Locomotives.Services;
 using Z21Dashboard.Application.Services;
 using Z21Dashboard.Turnouts.Interfaces;
 using Z21Dashboard.Turnouts.Services;
+using Z21Dashboard.Ui.Dashboard.SystemWidgets;
 using Z21Dashboard.Ui.Interfaces;
 using Z21Dashboard.Ui.Services;
 
@@ -209,6 +210,9 @@ public static class MauiProgram
 
         // ShutDown service for handling shutdown options (emergency stop, track power off, etc.)
         builder.Services.AddTransient<IShutDownService, ShutDownService>();
+
+        // Checks GitHub for a newer release of the application
+        builder.Services.AddSingleton<IUpdateCheckerService, UpdateCheckerService>();
 
         // --- END: SERVICE REGISTRATION SECTION ---
 

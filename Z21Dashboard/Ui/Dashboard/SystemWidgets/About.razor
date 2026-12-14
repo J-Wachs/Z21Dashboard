@@ -7,8 +7,10 @@
 @using System.Reflection
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.Extensions.Localization
+@using Z21Dashboard.Application.Interfaces
 @using Z21Dashboard.Ui.Dashboard.Components
 @inject IStringLocalizer<AboutResources> Localizer
+@inject IUpdateCheckerService UpdateChecker
 
 <DashboardWidget HeaderTitle="@Localizer["Title"]"
                  OnHeaderMouseDown="OnHeaderMouseDown"
@@ -21,7 +23,14 @@
             <span>@Localizer["Description"]</span>
         </div>
         <div class="row">
-            <span><button class="btn btn-primary float-end" @onclick="OpenDialog" aria-label="@Localizer["Acknowledgements"]">@Localizer["Acknowledgements"]</button></span>
+            <div class="d-flex align-items-center gap-2">
+                @if (!string.IsNullOrEmpty(_statusText))
+                {
+                    <div class="form-control flex-grow-1 about-status" aria-live="polite"><span class="about-status-text" @key="_statusText">@_statusText</span></div>
+                }
+                <button class="btn btn-secondary text-nowrap ms-auto" @onclick="OnVersionButtonClick" disabled="@_isChecking">@(_newVersionAvailable ? Localizer["GetNewVersion"] : Localizer["CheckForNewVersion"])</button>
+                <button class="btn btn-primary text-nowrap" @onclick="OpenDialog" aria-label="@Localizer["Acknowledgements"]">@Localizer["Acknowledgements"]</button>
+            </div>
         </div>
     </Content>
 </DashboardWidget>
@@ -83,6 +92,37 @@
     {
         var assembly = Assembly.GetExecutingAssembly();
         _appVersion = assembly.GetName().Version?.ToString() ?? "-";
+    }
+
+    private bool _newVersionAvailable = false;
+    private bool _isChecking = false;
+    private string _statusText = string.Empty;
+
+    private async Task OnVersionButtonClick()
+    {
+        if (_newVersionAvailable)
+        {
+            var url = UpdateChecker.GetLatestReleaseUrl();
+            if (url is not null)
+            {
+                await Launcher.Default.OpenAsync(new Uri(url));
+            }
+            return;
+        }
+
+        _isChecking = true;
+        _statusText = string.Empty;
+        StateHasChanged();
+
+        var result = await UpdateChecker.IsNewVersionAvailableAsync(_appVersion);
+        _newVersionAvailable = result == true;
+        _statusText = result switch
+        {
+            true => Localizer["NewVersionAvailable"],
+            false => Localizer["UpToDate"],
+            null => Localizer["CheckFailed"]
+        };
+        _isChecking = false;
     }
 
     private void OpenDialog()

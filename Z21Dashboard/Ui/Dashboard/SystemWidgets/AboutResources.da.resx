@@ -141,4 +141,9 @@
   <data name="Version" xml:space="preserve">
     <value>Version</value>
   </data>
+  <data name="CheckForNewVersion" xml:space="preserve"><value>Søg efter ny version</value></data>
+  <data name="GetNewVersion" xml:space="preserve"><value>Hent ny version</value></data>
+  <data name="NewVersionAvailable" xml:space="preserve"><value>En ny version er tilgængelig.</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Du kører den nyeste version.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Kunne ikke søge efter ny version.</value></data>
 </root>

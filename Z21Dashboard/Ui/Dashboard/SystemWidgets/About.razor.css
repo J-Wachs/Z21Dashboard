@@ -1,0 +1,17 @@
+.about-status {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    container-type: inline-size;
+}
+
+/* Scrolls to the end and back only when the text is wider than the box; otherwise the shift is 0 */
+.about-status-text {
+    display: inline-block;
+    animation: about-status-scroll 6s ease-in-out 1s infinite alternate;
+}
+
+@keyframes about-status-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(min(0px, calc(100cqw - 100%))); }
+}

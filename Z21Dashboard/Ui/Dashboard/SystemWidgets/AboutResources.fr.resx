@@ -141,4 +141,9 @@
   <data name="Version" xml:space="preserve">
     <value>Version</value>
   </data>
+  <data name="CheckForNewVersion" xml:space="preserve"><value>Rechercher une nouvelle version</value></data>
+  <data name="GetNewVersion" xml:space="preserve"><value>Obtenir la nouvelle version</value></data>
+  <data name="NewVersionAvailable" xml:space="preserve"><value>Une nouvelle version est disponible.</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Vous utilisez la dernière version.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Impossible de rechercher une nouvelle version.</value></data>
 </root>
