@@ -348,6 +348,9 @@
   <data name="ErrorLoadNMRAStd" xml:space="preserve">
     <value>Une erreur s'est produite lors du chargement du standard CV NMRA : '{0}'</value>
   </data>
+  <data name="FromBitIsMissingInConfig" xml:space="preserve">
+    <value>Le bit From pour la CV {0} est absent du fichier de définition du décodeur.</value>
+  </data>
   <data name="FromToBitCalculation" xml:space="preserve">
     <value>Lorsque FromBit ou ToBit est défini dans la CV {0}, la valeur maximale doit être calculée à partir de la plage de bits, et non directement à partir de la définition de la CV</value>
   </data>

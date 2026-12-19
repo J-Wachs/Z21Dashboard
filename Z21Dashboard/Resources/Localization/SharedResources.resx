@@ -348,6 +348,9 @@
   <data name="ErrorLoadNMRAStd" xml:space="preserve">
     <value>An error has occurred when loading NMRA CV standard: '{0}'</value>
   </data>
+  <data name="FromBitIsMissingInConfig" xml:space="preserve">
+    <value>The From bit for CV {0} is missing in the decoder definition file.</value>
+  </data>
   <data name="FromToBitCalculation" xml:space="preserve">
     <value>When FromBit or ToBit is set in CV {0}, Max value must be calculated based on bit range, not directly from CV definition</value>
   </data>
@@ -361,7 +364,7 @@
     <value>Address</value>
   </data>
   <data name="PageAllCvsReadWrite" xml:space="preserve">
-    <value>Read/write all Cvs</value>
+    <value>Read/write all CVs</value>
   </data>
   <data name="LocoShortNameRequired" xml:space="preserve">
     <value>Locomotive short name is required</value>

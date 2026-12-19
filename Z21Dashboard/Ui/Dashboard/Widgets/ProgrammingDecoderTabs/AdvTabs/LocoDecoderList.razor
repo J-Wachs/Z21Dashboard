@@ -182,22 +182,20 @@
 @if (_showProgDialog)
 {
     <DraggableModal IsOpen="_showProgDialog"
-    Title="@Localizer["CVReading"]"
-    Size="DraggableModal.ModalSize.Default"
-    OnClose="() => ValidateClose()"
-    Backdrop="_backdropScope">
+                    Title="@Localizer["CVReading"]"
+                    Size="DraggableModal.ModalSize.Default"
+                    OnClose="() => ValidateClose()"
+                    Backdrop="_backdropScope">
         <Content>
             <div class="row">
                 <div class="col-3">
                 </div>
                 <div class="col-6">
                     <div class="progress border border-secondary" style="height: 30px;">
-                        <div class="progress-bar bg-primary"
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
                         role="progressbar"
-                        style="width: 0%"
-                        aria-valuenow="@_currentProgress"
-                        aria-valuemin="0"
-                        aria-valuemax="@_maxProgress">
+                        style="width: 100%"
+                        aria-busy="true">
                         </div>
                     </div>
                 </div>
@@ -1127,7 +1125,6 @@
     /// <returns></returns>
     private async Task<Result> ReadESUDecoderModelAsync()
     {
-        // TODO: Read the decoder ID from the ESU decoder and look up the model in _esuDecoderModels.
         _displayEsuDecoderModel = true;
 
         var readQueue = new Queue<ushort>();

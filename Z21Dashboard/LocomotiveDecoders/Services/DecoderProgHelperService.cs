@@ -77,12 +77,7 @@ internal class DecoderProgHelperService(
             {
                 if (entry.FromBit is null)
                 {
-                    // TODO: Der skal gøres noget her.
-                    //resultSetCv = decoderSettings.SetCvValue(cv.Cv, cv.Value);
-                    //if (resultSetCv.IsFailure)
-                    //{
-                    //    return Result.Failure(resultSetCv.Messages);
-                    //}
+                    return Result.Failure(string.Format(SharedResources.FromBitIsMissingInConfig, cv.Cv));
                 }
                 else if (entry.ToBit is null || entry.ToBit == entry.FromBit)
                 {

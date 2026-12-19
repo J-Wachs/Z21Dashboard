@@ -358,6 +358,15 @@ namespace Z21Dashboard.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The From bit for CV {0} is missing in the decoder definition file..
+        /// </summary>
+        public static string FromBitIsMissingInConfig {
+            get {
+                return ResourceManager.GetString("FromBitIsMissingInConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to When FromBit or ToBit is set in CV {0}, Max value must be calculated based on bit range, not directly from CV definition.
         /// </summary>
         public static string FromToBitCalculation {
@@ -574,7 +583,7 @@ namespace Z21Dashboard.Resources.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Read/write all Cvs.
+        ///   Looks up a localized string similar to Read/write all CVs.
         /// </summary>
         public static string PageAllCvsReadWrite {
             get {

@@ -152,7 +152,6 @@ public class DecoderSettings
         }
         else
         {
-            // TODO: Rewrite this to use the new ContentBits structure instead of ValueBits
             // "Information about ValueBits are missing for cv {0}"
             return Result.Failure(string.Format(SharedResources.CvMetadataValueBitsMissing, cv));
         }

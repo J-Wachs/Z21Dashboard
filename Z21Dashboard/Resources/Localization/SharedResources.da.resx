@@ -348,6 +348,9 @@
   <data name="ErrorLoadNMRAStd" xml:space="preserve">
     <value>Fejl opstået under indlæsning af NMRA CV standarden: '{0}'</value>
   </data>
+  <data name="FromBitIsMissingInConfig" xml:space="preserve">
+    <value>From-bittet for CV {0} mangler i dekoderdefinitionsfilen.</value>
+  </data>
   <data name="FromToBitCalculation" xml:space="preserve">
     <value>Når FromBit eller ToBit er angivet i  CV {0}, Max værdi skal beregnes baseret på bit-området, ikke direkte fra CV definition</value>
   </data>
