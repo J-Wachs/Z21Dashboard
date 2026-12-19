@@ -276,7 +276,6 @@
     private bool _showProgDialog;
     private DraggableModal.BackdropScope _backdropScope = DraggableModal.BackdropScope.Screen;
     private bool _operationInProgress;
-    private int _currentProgress;
     private int _maxProgress;
     private string _actionText = string.Empty;
 
@@ -1245,7 +1244,6 @@
     /// <param name="max">The maximum progress value.</param>
     private void InitializeProgress(int max)
     {
-        _currentProgress = 0;
         _maxProgress = max;
     }
 
