@@ -833,7 +833,9 @@ måtte være nødvendige for Z21 START newGen.
 Ja, det kan du. Det forudsætter dog, at du har sat netværksprotokollen til "Z21" i DR5000'ens indstillinger.
 Du kan ikke bruge Z21Dashboard med DR5000, hvis du har valgt andre protokoller.
 
-Z21Dashboard er afprøvet med en DR5000 med firmware 1.6.3, og det fungerer fint.
+Z21Dashboard er afprøvet med en DR5000 med firmware 1.6.3, og det fungerer fint. Der er dog visse
+informationer som DR5000 ikke returnerer, fx strømforbrug ved kørsel og programmering.
+I systemstatus retunerer DR5000 at der er en intern kortslutning.
 
 Vær opmærksom på, at Z21 centralstationerne er multiprotokol-enheder, og DR5000 er udelukkende en DCC
 centralstation. Da DR5000 firmware 1.6.3, i Z21 protokollen, svarer til at den er en Z21 (i sort kabinet) med

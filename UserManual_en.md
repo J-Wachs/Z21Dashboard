@@ -825,6 +825,9 @@ Yes, you can. However, it requires that you have set the network protocol to "Z2
 You cannot use Z21Dashboard with the DR5000 if you have selected other protocols.
 
 Z21Dashboard has been tested with a DR5000 running firmware 1.6.3, and it works fine.
+However, there is some information that the DR5000 does not return, such as current
+consumption during operation and programming. In the system status, the DR5000 reports
+an internal short circuit.
 
 Please note that the Z21 central stations are multi-protocol devices, and the DR5000 is exclusively a DCC
 central station. Since DR5000 firmware 1.6.3, in the Z21 protocol, corresponds to it being a Z21 (in black cabinet) with

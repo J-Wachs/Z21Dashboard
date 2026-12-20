@@ -959,7 +959,10 @@ eingestellt hast.
 
 Du kannst Z21Dashboard nicht mit der DR5000 verwenden, wenn du andere Protokolle ausgewählt hast.
 
-Z21Dashboard wurde mit einer DR5000 mit Firmware 1.6.3 getestet und funktioniert einwandfrei.
+Z21Dashboard wurde mit einer DR5000 mit der Firmware 1.6.3 getestet und funktioniert
+einwandfrei. Allerdings gibt es einige Informationen, die die DR5000 nicht zurückmeldet, z. B.
+die Stromaufnahme während des Fahrbetriebs und der Programmierung. Im Systemstatus meldet
+die DR5000 einen internen Kurzschluss.
 
 Beachte, dass die Z21-Zentralstationen Multiprotokollgeräte sind, während die DR5000 ausschließlich eine
 DCC-Zentralstation ist.

@@ -1360,28 +1360,24 @@ pour la Z21 START newGen.
 Oui.
 
 Cependant, vous devez avoir sélectionné le protocole réseau « Z21 » dans
-les paramètres du DR5000.
+les paramètres du DR5000. Z21Dashboard ne peut pas être utilisé avec le
+DR5000 si vous avez sélectionné d’autres protocoles.
 
-Z21Dashboard ne peut pas être utilisé avec le DR5000 si vous avez
-sélectionné d’autres protocoles.
-
-Z21Dashboard a été testé avec un DR5000 utilisant le firmware 1.6.3 et
-fonctionne correctement.
+Z21Dashboard a été testé avec une DR5000 équipée du firmware 1.6.3, et
+il fonctionne très bien. Cependant, la DR5000 ne renvoie pas certaines
+informations, comme la consommation de courant en fonctionnement et
+lors de la programmation. Dans l’état du système, la DR5000 signale
+un court-circuit interne.
 
 Notez que les centrales Z21 sont multiprotocoles, tandis que le DR5000
-est exclusivement une centrale DCC.
-
-Depuis le firmware 1.6.3 du DR5000, son protocole Z21 correspond à celui
-d’une Z21 à boîtier noir avec le firmware 1.29.
+est exclusivement une centrale DCC. Depuis le firmware 1.6.3 du DR5000,
+son protocole Z21 correspond à celui d’une Z21 à boîtier noir avec le
+firmware 1.29.
 
 Il n’est donc pas possible d’interroger le DR5000 pour savoir quels
-protocoles sont activés.
-
-Vous verrez donc les protocoles DCC et Märklin Motorola dans
-Z21Dashboard.
-
-Sélectionner le protocole Märklin Motorola pour une locomotive ou un
-aiguillage n’aura aucun effet.
+protocoles sont activés. Vous verrez donc les protocoles DCC et Märklin
+Motorola dans Z21Dashboard. Sélectionner le protocole Märklin Motorola
+pour une locomotive ou un aiguillage n’aura aucun effet.
 
 <a id="toc-42"></a>
 ## J'ai deux centrales Z21. Puis-je me connecter aux deux en même temps ?

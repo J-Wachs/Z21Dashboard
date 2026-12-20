@@ -188,7 +188,9 @@ måtte være nødvendige for Z21 START newGen.
 Ja, det kan du. Det forudsætter dog, at du har sat netværksprotolollen til "Z21" i DR5000'ens indstillinger.
 Du kan ikke bruge Z21Dashboard med DR5000, hvis du har valgt andre protokoller.
 
-Z21Dashboard er afprøvet med en DR5000 med firmware 1.6.3, og det fungerer fint.
+Z21Dashboard er afprøvet med en DR5000 med firmware 1.6.3, og det fungerer fint. Der er dog visse
+informationer som DR5000 ikke returnerer, fx strømforbrug ved kørsel og programmering.
+I systemstatus retunerer DR5000 at der er en intern kortslutning.
 
 Vær opmærksom på, at Z21 centralstationerne er multiprotokol-enheder, og DR5000 er undelukkende en DCC
 centralstation. Da DR5000 firmaware 1.6.3, i Z21 protokollen, svarer at den er en Z21 (i sort kabinet) med
@@ -432,9 +434,12 @@ Yes, you can. However, this requires that you have set the network
 protocol to "Z21" in the DR5000's settings. You cannot use Z21Dashboard
 with the DR5000 if you have selected other protocols.
 
-Z21Dashboard has been tested with a DR5000 running firmware 1.6.3, and
-it works fine.
+Z21Dashboard has been tested with a DR5000 running firmware 1.6.3, and it
+works fine. However, there is some information that the DR5000 does not
+return, such as current consumption during operation and programming.
+In the system status, the DR5000 reports an internal short circuit.
 
+In the system status, the DR5000 reports an internal short circuit.
 Please note that the Z21 command stations are multiprotocol devices,
 whereas the DR5000 is exclusively a DCC command station. Since DR5000
 firmware 1.6.3, when using the Z21 protocol, reports itself as a Z21
@@ -712,8 +717,11 @@ Einstellungen der DR5000 das Netzwerkprotokoll auf "Z21" eingestellt
 haben. Wenn Sie ein anderes Protokoll ausgewählt haben, können Sie
 Z21Dashboard nicht mit der DR5000 verwenden.
 
-Z21Dashboard wurde mit einer DR5000 mit Firmware 1.6.3 getestet und
-funktioniert einwandfrei.
+Z21Dashboard wurde mit einer DR5000 mit der Firmware 1.6.3 getestet und
+funktioniert einwandfrei. Allerdings gibt es einige Informationen, die
+die DR5000 nicht zurückmeldet, z. B. die Stromaufnahme während des
+Fahrbetriebs und der Programmierung. Im Systemstatus meldet die DR5000
+einen internen Kurzschluss.
 
 Bitte beachten Sie, dass die Z21-Zentralen Multiprotokoll-Geräte sind,
 während die DR5000 ausschließlich eine DCC-Zentrale ist. Da sich die
@@ -996,8 +1004,11 @@ réseau sur "Z21" dans les paramètres de la DR5000. Vous ne pouvez pas
 utiliser Z21Dashboard avec la DR5000 si vous avez sélectionné un autre
 protocole.
 
-Z21Dashboard a été testé avec une DR5000 équipée du firmware 1.6.3 et
-fonctionne correctement.
+Z21Dashboard a été testé avec une DR5000 équipée du firmware 1.6.3, et
+il fonctionne très bien. Cependant, la DR5000 ne renvoie pas certaines
+informations, comme la consommation de courant en fonctionnement et
+lors de la programmation. Dans l’état du système, la DR5000 signale
+un court-circuit interne.
 
 Veuillez noter que les centrales Z21 sont des appareils multiprotocoles,
 alors que la DR5000 est exclusivement une centrale DCC. Comme le
