@@ -29,5 +29,5 @@ public class LocomotiveDecoderDto
     /// The specific values for this locomotive, which may be different
     /// from the default values defined in the decoder file, if any.
     /// </summary>
-    public Dictionary<ushort, byte> CvValues { get; set; } = [];
+    public Dictionary<(ushort? IndexHighByte, ushort? IndexLowByte, ushort CVAddr), byte> CvValues { get; set; } = [];
 }

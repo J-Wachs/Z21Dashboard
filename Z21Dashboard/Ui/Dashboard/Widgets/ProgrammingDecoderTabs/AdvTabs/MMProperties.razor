@@ -18,34 +18,39 @@
     @{
         var cv = Cvs.ShortAddress;
         var metadata = GetMetadata(cv);
-        var contentBits = metadata?.ContentBits.FirstOrDefault(b => b.Bit == 0 && b.BitTo == 7);
-        string label = GetFormattedName(metadata?.Name, cv);
+        var contentBits = metadata?.GetContentBits(Bits.Zero, Bits.Seven);
+        string label = GetFormattedName(contentBits?.Name, cv);
         string uniqueKey = $"cv_{cv}";
-    }
-    @if (CvValuesProxy.TryGetValue(cv, out var currentCvState))
-    {
-        <div class="row mb-2 align-items-center" @key="uniqueKey">
-            <div class="col-5">
-                <label title="CV @cv">@label:</label>
-            </div>
-            <div class="col-2">
-                <InputNumericValue Value="@(currentCvState.GetValueInBitRange(Bits.Zero, Bits.Seven))"
-                                   ValueChanged="@(v => currentCvState.SetValueInBitRange(new(Bits.Zero, Bits.Seven), v))"
-                                   class="form-control form-control-sm"
-                                   min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
-            </div>
-            <div class="col-5">
-                <span class="text-muted" style="font-size: 0.8rem;">
-                    @metadata?.Description
-                </span>
-            </div>
-            <div class="row mb-2">
-                <div class="col-5"></div>
-                <div class="col-7">
-                    <ValidationMessage For="@(() => currentCvState.Value)" />
+        
+        if (CvValuesProxy.TryGetValue(cv, out var currentCvState))
+        {
+            <div class="row mb-2 align-items-center" @key="uniqueKey">
+                <div class="col-5">
+                    <label title="CV @cv">@label:</label>
+                </div>
+                <div class="col-2">
+                    @{
+                        var cvValue = currentCvState.GetValueInBitRange(Bits.Zero, Bits.Seven);
+                    }
+                    <InputNumericValue Value="@cvValue"
+                                       ValueExpression="@(() => cvValue)"
+                                       ValueChanged="@(v => currentCvState.SetValueInBitRange(new(Bits.Zero, Bits.Seven), v))"
+                                       class="form-control form-control-sm"
+                                       min="@(contentBits?.Value?.Min ?? 0)" max="@(contentBits?.Value?.Max ?? 255)" />
+                </div>
+                <div class="col-5">
+                    <span class="text-muted" style="font-size: 0.8rem;">
+                        @metadata?.Description
+                    </span>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-5"></div>
+                    <div class="col-7">
+                        <ValidationMessage For="@(() => currentCvState.Value)" />
+                    </div>
                 </div>
             </div>
-        </div>
+        }
     }
 </EditForm>
 

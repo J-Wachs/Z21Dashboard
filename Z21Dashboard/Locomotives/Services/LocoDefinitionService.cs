@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using System.Text.Json;
 using Z21Dashboard.Application.Models;
+using Z21Dashboard.Application.Services;
 using Z21Dashboard.Helpers;
 using Z21Dashboard.LocomotiveDecoders.Interfaces;
 using Z21Dashboard.LocomotiveDecoders.Models;
@@ -14,26 +15,35 @@ namespace Z21Dashboard.Locomotives.Services;
 /// <summary>
 /// Service for the locomotive definitions files.
 /// </summary>
-/// <param name="dashboardStateService"></param>
-/// <param name="decoderDefinitionService"></param>
-/// <param name="logger"></param>
-internal class LocoDefinitionService(
-    IDashboardStateService dashboardStateService,
-    IDecoderDefinitionService decoderDefinitionService,
-    ILogger<LocoDefinitionService> logger
-    ) : ILocoDefinitionService
+internal class LocoDefinitionService : ILocoDefinitionService
 {
-
     private readonly List<LocomotiveListItemDto> _locomotivesList = [];
     private DateTime? _locomotivesLastRead;
+    private readonly IDashboardStateService _dashboardStateService;
+    private readonly IDecoderDefinitionService _decoderDefinitionService;
+    private readonly ILogger<LocoDefinitionService> _logger;
+    private readonly JsonSerializerOptions _jsonOptions;
 
-    private readonly JsonSerializerOptions _jsonOptions = new()
+    public LocoDefinitionService(
+        IDashboardStateService dashboardStateService,
+        IDecoderDefinitionService decoderDefinitionService,
+        ILogger<LocoDefinitionService> logger
+        )
     {
-        PropertyNameCaseInsensitive = true,
-        ReadCommentHandling = JsonCommentHandling.Skip,
-        AllowTrailingCommas = true,
-        WriteIndented = true
-    };
+        _dashboardStateService = dashboardStateService;
+        _decoderDefinitionService = decoderDefinitionService;
+        _logger = logger;
+
+        _jsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true,
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            AllowTrailingCommas = true,
+            WriteIndented = true
+        };
+
+        _jsonOptions.Converters.Add(new CvKeyConverter());
+    }
 
     #region Exposed methods
 
@@ -100,7 +110,7 @@ internal class LocoDefinitionService(
                     Location: locomotive.Decoder.DecoderFileLocation ?? DecoderFileLocation.Application
                     );
 
-                var resultGetLocoDecoderDef = await decoderDefinitionService.GetLocoDecoderDefAndSetCVsIntoSettingsAsync(
+                var resultGetLocoDecoderDef = await _decoderDefinitionService.GetLocoDecoderDefAndSetCVsIntoSettingsAsync(
                     decoder,
                     locomotiveSettings.DecoderSettings
                     );
@@ -111,11 +121,11 @@ internal class LocoDefinitionService(
 
                 foreach (var cvValue in locomotive.Decoder.CvValues)
                 {
-                    // Look at metadata, if contains bits, get whole value
-                    if (locomotiveSettings.DecoderSettings.CvMetadata.ContainsKey(cvValue.Key))
+                    // Look at metadata, if CV present, then store the value
+                    if (locomotiveSettings.DecoderSettings.CvMetadata.ContainsKey(cvValue.Key.CVAddr))
                     {
                         // Save CV, WholeValue
-                        locomotiveSettings.DecoderSettings.SetCvWholeValue(cvValue.Key, cvValue.Value);
+                        locomotiveSettings.DecoderSettings.SetCvWholeValue(cvValue.Key.CVAddr, cvValue.Value);
                     }
                 }
             }
@@ -127,7 +137,7 @@ internal class LocoDefinitionService(
         {
             // "Error reading locomotive  definition file '{0}': {1}"
             var errorMessage = string.Format(SharedResources.ErrorReadingLoco, locoDefFilePath, ex.Message);
-            logger.LogError(ex, errorMessage);
+            _logger.LogError(ex, errorMessage);
             return Result.Failure(errorMessage);
         }
     }
@@ -170,7 +180,7 @@ internal class LocoDefinitionService(
             {
                 _locomotivesList.Clear();
 
-                var settings = await dashboardStateService.GetSettingsAsync();
+                var settings = await _dashboardStateService.GetSettingsAsync();
                 if (string.IsNullOrEmpty(settings.LocalLocomotiveFolder))
                 {
                     // "Locomotives folder not configured"
@@ -212,7 +222,7 @@ internal class LocoDefinitionService(
                     {
                         // "Error loading locomotive from file '{0}': {1}"
                         var errorMessage = string.Format(SharedResources.ErrorGettingLocos, filePath, ex.Message);
-                        logger.LogError(ex, errorMessage);
+                        _logger.LogError(ex, errorMessage);
                         return Result<IReadOnlyList<LocomotiveListItemDto>?>.Failure(errorMessage);
                     }
                 }
@@ -227,7 +237,7 @@ internal class LocoDefinitionService(
         {
             // "Error loading locomotives from directory. The error is: {0}"
             var errorMessage = string.Format(SharedResources.ErrorGettingLocosFolder, ex.Message);
-            logger.LogError(ex, errorMessage);
+            _logger.LogError(ex, errorMessage);
             return Result<IReadOnlyList<LocomotiveListItemDto>?>.Failure(errorMessage);
         }
     }
@@ -297,7 +307,7 @@ internal class LocoDefinitionService(
             if (locoSettings.DecoderSettings.CvMetadata.TryGetValue(cvValue.Key, out var metadata))
             {
                 // Save CV, WholeValue
-                locoDefinition.Decoder.CvValues[cvValue.Key] = cvValue.Value.GetWholeValue() ?? 0;
+                locoDefinition.Decoder.CvValues[(null, null, cvValue.Key)] = cvValue.Value.GetWholeValue() ?? 0;
             }
         }
 
@@ -328,7 +338,7 @@ internal class LocoDefinitionService(
             {
                 // "Locomotive definition file '{0}' is not found"
                 var errorMessage = string.Format(SharedResources.LocoFileNotFoundPath, filePath);
-                logger.LogError(errorMessage);
+                _logger.LogError(errorMessage);
                 return Result<LocomotiveDefinitionDto?>.Failure(errorMessage);
             }
 
@@ -341,7 +351,7 @@ internal class LocoDefinitionService(
         {
             // "Error getting and deserializing locomotive from file {0}. The error is: {1}"
             var errorMessage = string.Format(SharedResources.ErrorGetDesLocoFile, filePath, ex.Message);
-            logger.LogError(ex, errorMessage);
+            _logger.LogError(ex, errorMessage);
             return Result<LocomotiveDefinitionDto?>.Failure(errorMessage);
         }
     }
@@ -367,7 +377,7 @@ internal class LocoDefinitionService(
         {
             // "Error saving locomotive definition file '{0}'. The error is: {1}"
             var errorMessage = string.Format(SharedResources.ErrorSavingLocoDef, locoPathFileName, ex.Message);
-            logger.LogError(ex, errorMessage);
+            _logger.LogError(ex, errorMessage);
             return Result.Failure(errorMessage);
         }
     }
@@ -378,7 +388,7 @@ internal class LocoDefinitionService(
     /// <returns></returns>
     private async Task<DashboardSettings> GetSettingsAsync()
     {
-        var dashboardSettings = await dashboardStateService.GetSettingsAsync();
+        var dashboardSettings = await _dashboardStateService.GetSettingsAsync();
         return dashboardSettings;
     }
 }
