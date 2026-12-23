@@ -243,10 +243,592 @@
       "source": "nmra"
     },
     {
-      "type": "cv_range",
-      "cv_start": 67,
-      "cv_end": 94,
-      "source": "nmra"
+      "type": "cv_single",
+      "cv": 67,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 1",
+            "da": "Hastighedstrin 1",
+            "de": "Fahrstufe 1",
+            "fr": "Cran de vitesse 1"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 68,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 2",
+            "da": "Hastighedstrin 2",
+            "de": "Fahrstufe 2",
+            "fr": "Cran de vitesse 2"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 69,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 3",
+            "da": "Hastighedstrin 3",
+            "de": "Fahrstufe 3",
+            "fr": "Cran de vitesse 3"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 70,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 4",
+            "da": "Hastighedstrin 4",
+            "de": "Fahrstufe 4",
+            "fr": "Cran de vitesse 4"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 71,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 5",
+            "da": "Hastighedstrin 5",
+            "de": "Fahrstufe 5",
+            "fr": "Cran de vitesse 5"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 72,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 6",
+            "da": "Hastighedstrin 6",
+            "de": "Fahrstufe 6",
+            "fr": "Cran de vitesse 6"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 73,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 7",
+            "da": "Hastighedstrin 7",
+            "de": "Fahrstufe 7",
+            "fr": "Cran de vitesse 7"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 74,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 8",
+            "da": "Hastighedstrin 8",
+            "de": "Fahrstufe 8",
+            "fr": "Cran de vitesse 8"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 75,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 9",
+            "da": "Hastighedstrin 9",
+            "de": "Fahrstufe 9",
+            "fr": "Cran de vitesse 9"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 76,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 10",
+            "da": "Hastighedstrin 10",
+            "de": "Fahrstufe 10",
+            "fr": "Cran de vitesse 10"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 77,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 11",
+            "da": "Hastighedstrin 11",
+            "de": "Fahrstufe 11",
+            "fr": "Cran de vitesse 11"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 78,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 12",
+            "da": "Hastighedstrin 12",
+            "de": "Fahrstufe 12",
+            "fr": "Cran de vitesse 12"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 79,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 13",
+            "da": "Hastighedstrin 13",
+            "de": "Fahrstufe 13",
+            "fr": "Cran de vitesse 13"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 80,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 14",
+            "da": "Hastighedstrin 14",
+            "de": "Fahrstufe 14",
+            "fr": "Cran de vitesse 14"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 81,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 15",
+            "da": "Hastighedstrin 15",
+            "de": "Fahrstufe 15",
+            "fr": "Cran de vitesse 15"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 82,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 16",
+            "da": "Hastighedstrin 16",
+            "de": "Fahrstufe 16",
+            "fr": "Cran de vitesse 16"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 83,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 17",
+            "da": "Hastighedstrin 17",
+            "de": "Fahrstufe 17",
+            "fr": "Cran de vitesse 17"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 84,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 18",
+            "da": "Hastighedstrin 18",
+            "de": "Fahrstufe 18",
+            "fr": "Cran de vitesse 18"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 85,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 19",
+            "da": "Hastighedstrin 19",
+            "de": "Fahrstufe 19",
+            "fr": "Cran de vitesse 19"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 86,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 20",
+            "da": "Hastighedstrin 20",
+            "de": "Fahrstufe 20",
+            "fr": "Cran de vitesse 20"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 87,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 21",
+            "da": "Hastighedstrin 21",
+            "de": "Fahrstufe 21",
+            "fr": "Cran de vitesse 21"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 88,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 22",
+            "da": "Hastighedstrin 22",
+            "de": "Fahrstufe 22",
+            "fr": "Cran de vitesse 22"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 89,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 23",
+            "da": "Hastighedstrin 23",
+            "de": "Fahrstufe 23",
+            "fr": "Cran de vitesse 23"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 90,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 24",
+            "da": "Hastighedstrin 24",
+            "de": "Fahrstufe 24",
+            "fr": "Cran de vitesse 24"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 91,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 25",
+            "da": "Hastighedstrin 25",
+            "de": "Fahrstufe 25",
+            "fr": "Cran de vitesse 25"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 92,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 26",
+            "da": "Hastighedstrin 26",
+            "de": "Fahrstufe 26",
+            "fr": "Cran de vitesse 26"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 93,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 27",
+            "da": "Hastighedstrin 27",
+            "de": "Fahrstufe 27",
+            "fr": "Cran de vitesse 27"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
+    },
+    {
+      "type": "cv_single",
+      "cv": 94,
+      "source": "custom",
+      "content_bits": [
+        {
+          "bit": 0,
+          "bit_to": 7,
+          "name": {
+            "en": "Speed step 28",
+            "da": "Hastighedstrin 28",
+            "de": "Fahrstufe 28",
+            "fr": "Cran de vitesse 28"
+          },
+          "value": {
+            "min": 1,
+            "max": 255
+          }
+        }
+      ]
     },
     {
       "type": "cv_single",
@@ -566,9 +1148,172 @@
               "bit_to": 7
             },
             {
-              "type": "cv_range",
-              "cv_start": 67,
-              "cv_end": 94
+              "type": "cv_with_bit",
+              "cv": 67,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 68,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 69,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 70,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 71,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 72,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 73,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 74,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 75,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 76,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 77,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 78,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 79,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 80,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 81,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 82,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 83,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 84,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 85,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 86,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 87,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 88,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 89,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 90,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 91,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 92,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 93,
+              "bit": 0,
+              "bit_to": 7
+            },
+            {
+              "type": "cv_with_bit",
+              "cv": 94,
+              "bit": 0,
+              "bit_to": 7
             },
             {
               "type": "cv_with_bit",

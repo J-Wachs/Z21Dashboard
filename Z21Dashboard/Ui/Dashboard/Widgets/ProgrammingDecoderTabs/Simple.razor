@@ -239,6 +239,10 @@
             _cvValue = cvValue.Value;
         }
 
+        _buttonsDisabled = !(progTarget is ProgrammingTarget.ProgTrack ||
+                           progTarget is ProgrammingTarget.POM && locoAddress is not null and not 0 &&
+                           cvAddress is not null and not 0);
+
         _isLoading = false;
     }
 

@@ -195,4 +195,13 @@
   <data name="HoursRemaining" xml:space="preserve">
     <value>Ca. {0} timer tilbage</value>
   </data>
+  <data name="Set" xml:space="preserve">
+    <value>Sæt</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>Ikke sat</value>
+  </data>
+  <data name="NoChange" xml:space="preserve">
+    <value>Ingen ændring</value>
+  </data>
 </root>

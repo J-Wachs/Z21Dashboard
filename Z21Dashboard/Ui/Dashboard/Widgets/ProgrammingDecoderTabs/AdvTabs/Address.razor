@@ -47,7 +47,14 @@
 {
     <div class="alert alert-warning py-2 mb-3">
         <div>@Localizer["AddressWarning"]</div>
-        <div>@_addressLocoName</div>
+        <div>
+            <ul>
+                @foreach (var locoName in _addressLocoNames)
+                {
+                    <li>@locoName</li>
+                }
+            </ul>
+        </div>
     </div>
 }
 
@@ -179,7 +186,7 @@
     private int _maxProgress;
     private string _actionText = string.Empty;
     private bool _addressWarning;
-    private string _addressLocoName = string.Empty;
+    private List<string> _addressLocoNames = [];
 
     protected async override Task OnInitializedAsync()
     {
@@ -426,8 +433,7 @@
                 var listOfLocomotives = resultGetLocomotiveByAddress.Data!.Where(rec => rec.FilePath != LocomotiveSettings.LocomotiveFilePath);
                 if (listOfLocomotives.Any())
                 {
-                    _addressLocoName = string.Join($"{System.Globalization.CultureInfo.CurrentCulture.TextInfo.ListSeparator} ", listOfLocomotives
-                        .Select(loco => "\"" + loco.Name + "\""));
+                    _addressLocoNames = listOfLocomotives.Select(loco => loco.Name).ToList();
                     return true;
                 }
             }

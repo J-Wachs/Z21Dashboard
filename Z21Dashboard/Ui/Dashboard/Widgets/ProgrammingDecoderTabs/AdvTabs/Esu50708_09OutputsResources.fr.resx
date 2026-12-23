@@ -180,4 +180,13 @@
   <data name="HoursRemaining" xml:space="preserve">
     <value>Environ {0} heures restantes</value>
   </data>
+  <data name="Set" xml:space="preserve">
+    <value>Défini</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>Non défini</value>
+  </data>
+  <data name="NoChange" xml:space="preserve">
+    <value>Aucun changement</value>
+  </data>
 </root>
