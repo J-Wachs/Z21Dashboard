@@ -2,53 +2,60 @@ Version 1.30 of ????-??-??
 --------------------------
 For users:
 * Added German and French localization
-* Caption on buttons on the log widget is now localized (was in English)
-* New widget "Programming locomotive decoders" that allows to create a
-  locomotive roster and program the locomotives and decoders. The
-  functionality is quite comprehensive. The widget only supports CVs
-  that are not indexed
-* Added large section to user manual about CV programming and locomotive
-  programming
-* Removed manual polling of RailCom data from Z21. Now only RailCom data
-  that is sent by the Z21 as a result of an event is received
-* Now the "Track power on" buttons (in widgets "Connection" and "Loco
-  Controller") will be displayed in a lighter green colour when the
-  Emergency Stop is activated. This is to indicate that the track power
-  is on, and the Emergency Stop is activated
-* Added a new settings in the dashboard configuration to let the user choose
-  what shall happen when Z21Dashboard is disconnected from the Z21 central station
-  either by clicking on the button "Disconnect" or by closing the application by
-  clicking on the "X" in the top right corner of the window. The five options are:
+* The captions on the buttons in the log widget are now localized
+  (previously in English)
+* New widget "Programming locomotive decoders" that allows users to
+  create a locomotive roster and program locomotives and decoders.
+  The functionality is quite comprehensive. The widget only supports
+  non-indexed CVs
+* Added a large section to the user manual about CV programming and
+  locomotive programming
+* The "Track Power On" buttons (in the "Connection" and "Loco
+  Controller" widgets) are now displayed in a lighter shade of green
+  when Emergency Stop is activated. This indicates that track power
+  is on and Emergency Stop is activated
+* Added a new setting to the dashboard configuration that allows the
+  user to choose what happens when Z21Dashboard disconnects from the
+  Z21 central station, either by clicking the "Disconnect" button or
+  by closing the application using the "X" in the top-right corner
+  of the window. The five options are:
     1. Do nothing (default)
-    2. Send Emergency Stop command to the Z21
-    3. Send Emergency Stop and then set speed to 0 for all locomotives that are 
-       running (speed > 0)
-    4. Track power off
-    5. Track power off and then set speed to 0 for all locomotives that are running
-       (speed > 0)
+    2. Send an Emergency Stop command to the Z21
+    3. Send an Emergency Stop command and then set the speed to 0
+       for all locomotives that are running (speed > 0)
+    4. Turn off track power
+    5. Turn off track power and then set the speed to 0 for all
+       locomotives that are running (speed > 0)
+* The locomotive controls now feature a vertical throttle on the
+  right side of the widget
 
 For developers:
-* Added method GetStatusAsync() to send command LAN_GET_STATUS to the Z21 and
-  return the response as a StatusResponse object in an event
-* Restructured the code in the Z21Dasboard project to separate the code into
-  folders for each type of functionality (e.g. widgets, services, etc.)
-* Info: There is currently a bug in MAUI that prevents adding the project to a
-  test project using xUnit. Hence no unit tests are included in this release
-* If you have cloned the LocoControl.razor component to create your own locomotive
-  controller, you must update your component with the code added to display 
-  the "Track Power On" button in light green in case of Emergency Stop activated
+* Restructured the code in the Z21Dashboard project by separating it
+  into folders for each type of functionality (e.g. widgets,
+  services, etc.)
+* If you have cloned the LocoControl.razor component to create your
+  own locomotive controller, you must update your component with
+  the code that displays the "Track Power On" button in light green
+  when Emergency Stop is activated
+* Info: There is currently a bug in MAUI that prevents the project
+  from being added to a test project using xUnit. Therefore, no
+  unit tests are included in this release
 
 Bug fixes:
-* Receive RailCom data event was not setup correct for firmware versions less than
-  1.29
-* Pressing F5 in the application would restart the the dashboard application.
-  Now it does not
+* The event for receiving RailCom data was not set up correctly for
+  firmware versions below 1.29
+* Pressing F5 in the application would restart the dashboard
+  application. This no longer happens
+
 
 Technical changes:
-* Updated Z21Client to the version from 2026-10-30
-* Changed the class that keeps track of the running time for locomotives, so that
-  data is now stored when the button "Disconnect" is clicked and, as previously,
-  when the application is closed.
+* Updated Z21Client to the version from 2026-12-14
+* Changed the class that tracks locomotive running time so that
+  data is now stored when the "Disconnect" button is clicked and,
+  as before, when the application is closed
+* Removed manual polling of RailCom data from the Z21. Only RailCom
+  data sent by the Z21 as a result of an event is now received
+
 
 Version 1.21 of 2026-10-03
 --------------------------

@@ -51,32 +51,65 @@ og styre din modeljernbane via din Roco/Fleischmann Z21 centralstation.
 
 ## Nyheder i version 1.30
 
-For brugere:
+Til brugere:
 
 * Tilføjet tysk og fransk lokalisering
-* Teksterne på knapperne i log-widget'en er nu lokaliseret (de var tidligere på engelsk)
-* Ny widget: "Programmering af lokomotivdekodere", som gør det muligt at oprette et lokomotivregister
-  samt programmere lokomotiver og dekodere. Funktionaliteten er ganske omfattende. Widgeten
-  understøtter udelukkende CV'er der ikke er indekserede
-* Tilføjet et større afsnit til brugermanualen om CV-programmering og programmering af lokomotiver
+* Knapteksterne i log-widgetten er nu oversat (var tidligere på
+  engelsk)
+* Ny widget "Programmering af lokomotivdekodere", som gør det muligt
+  at oprette en lokomotivliste og programmere lokomotiver og
+  dekodere. Funktionaliteten er ganske omfattende. Widgetten
+  understøtter kun ikke-indekserede CV'er
+* Tilføjet et større afsnit i brugermanualen om CV-programmering og
+  lokomotivprogrammering
+* Knapperne "Sporstrøm til" (i widgetterne "Forbindelse" og
+  "Lokomotivstyring") vises nu i en lysere grøn farve, når nødstop
+  er aktiveret. Dette angiver, at sporstrømmen er til, og at
+  nødstop er aktiveret
+* Tilføjet en ny indstilling i dashboardets konfiguration, som gør
+  det muligt for brugeren at vælge, hvad der skal ske, når
+  Z21Dashboard afbryder forbindelsen til Z21-centralen, enten ved
+  at klikke på knappen "Afbryd forbindelse" eller ved at lukke
+  programmet via "X" i vinduets øverste højre hjørne. De fem
+  valgmuligheder er:
+    1. Gør ingenting (standard)
+    2. Send en nødstopkommando til Z21
+    3. Send en nødstopkommando, og sæt derefter hastigheden til 0
+       for alle lokomotiver, der kører (hastighed > 0)
+    4. Sluk for sporstrømmen
+    5. Sluk for sporstrømmen, og sæt derefter hastigheden til 0
+       for alle lokomotiver, der kører (hastighed > 0)
+* Lokomotivstyringen har nu en lodret hastighedsregulator i højre
+  side af widgetten
 
-For udviklere:
+Til udviklere:
 
-* Tilføjet metoden GetStatusAsync(), som sender kommandoen LAN_GET_STATUS til Z21 og returnerer
-  svaret som et StatusResponse-objekt i en event
-* Koden i Z21Dasboard-projektet er omstruktureret, så koden er opdelt i mapper efter funktionalitetstype
-  (f.eks. widgets, services osv.)
-* Bemærk: Der er i øjeblikket en fejl i MAUI, som forhindrer projektet i at blive tilføjet til et
-  testprojekt ved hjælp af xUnit. Derfor er der ingen unit tests inkluderet i denne release
+* Omstruktureret koden i Z21Dashboard-projektet ved at opdele den i
+  mapper for hver type funktionalitet (f.eks. widgets, services osv.)
+* Hvis du har klonet komponenten LocoControl.razor for at oprette
+  din egen lokomotivstyring, skal du opdatere din komponent med
+  den kode, der viser knappen "Sporstrøm til" i lysegrøn, når
+  nødstop er aktiveret
+* Info: Der er i øjeblikket en fejl i MAUI, som forhindrer, at
+  projektet kan tilføjes til et testprojekt med xUnit. Derfor er
+  der ingen enhedstests med i denne udgivelse
 
 Fejlrettelser:
 
-* Eventen til modtagelse af RailCom-data blev ikke konfigureret korrekt for firmwareversioner
-  under 1.29
-* Efter den første forbindelse til Z21 resulterede efterfølgende forbindelser i, at Lokomotivlisten
-  ikke viste hastigheden og knapperne korrekt
-* Lokomotivernes driftstid blev talt med, selv når strømmen til sporet var slået fra
+* Hændelsen til modtagelse af RailCom-data var ikke konfigureret
+  korrekt for firmwareversioner under 1.29
+* Hvis man trykkede på F5 i programmet, blev dashboardprogrammet
+  genstartet. Det sker ikke længere
 
+Tekniske ændringer:
+
+* Opdateret Z21Client til versionen fra 2026-12-14
+* Ændret den klasse, der holder styr på lokomotivernes køretid, så
+  data nu gemmes, når der klikkes på knappen "Afbryd forbindelse",
+  og som hidtil, når programmet lukkes
+* Fjernet manuel polling af RailCom-data fra Z21. Der modtages nu
+  kun RailCom-data, som Z21 sender som følge af en hændelse
+  
 ## Hvorfor Z21Dashboard?
 
 Z21Dashboard startede som et "for sjov projekt". Jeg er IT-udvikler, og syntes det kunne være sjovt at

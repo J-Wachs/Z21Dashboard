@@ -66,37 +66,68 @@ erreurs linguistiques mineures peuvent subsister.
 
 Pour les utilisateurs :
 
-* Ajout de la localisation allemande et française
-* Les textes des boutons du widget de journalisation sont désormais localisés
-  (ils étaient auparavant en anglais)
-* Nouveau widget : « Programmation des décodeurs de locomotives », permettant
-  de créer un registre de locomotives ainsi que de programmer les locomotives
-  et les décodeurs. Les fonctionnalités sont assez étendues. Le widget prend
-  uniquement en charge les CV qui ne sont pas indexés
-* Ajout d'une section plus importante au manuel d'utilisation sur la
-  programmation des CV et la programmation des locomotives
+* Ajout de la localisation en allemand et en français
+* Les libellés des boutons du widget de journal sont désormais
+  traduits (ils étaient auparavant en anglais)
+* Nouveau widget « Programmation des décodeurs de locomotives »
+  permettant de créer un parc de locomotives et de programmer les
+  locomotives et leurs décodeurs. Les fonctionnalités sont assez
+  complètes. Le widget ne prend en charge que les CV non indexées
+* Ajout d'une section importante au manuel d'utilisation sur la
+  programmation des CV et des locomotives
+* Les boutons « Alimentation de la voie activée » (dans les widgets
+  « Connexion » et « Commande de locomotive ») s'affichent désormais
+  dans un vert plus clair lorsque l'arrêt d'urgence est activé.
+  Cela indique que l'alimentation de la voie est active et que
+  l'arrêt d'urgence est activé
+* Ajout d'un nouveau paramètre dans la configuration du tableau de
+  bord permettant à l'utilisateur de choisir ce qui se passe lorsque
+  Z21Dashboard se déconnecte de la centrale Z21, soit en cliquant
+  sur le bouton « Déconnexion », soit en fermant l'application à
+  l'aide du « X » dans le coin supérieur droit de la fenêtre.
+  Les cinq options sont :
+    1. Ne rien faire (par défaut)
+    2. Envoyer une commande d'arrêt d'urgence à la Z21
+    3. Envoyer une commande d'arrêt d'urgence, puis régler la vitesse
+       à 0 pour toutes les locomotives en marche (vitesse > 0)
+    4. Couper l'alimentation de la voie
+    5. Couper l'alimentation de la voie, puis régler la vitesse à 0
+       pour toutes les locomotives en marche (vitesse > 0)
+* La commande de locomotive comporte désormais un régulateur de
+  vitesse vertical sur le côté droit du widget
 
 Pour les développeurs :
 
-* Ajout de la méthode GetStatusAsync(), qui envoie la commande LAN_GET_STATUS
-  à Z21 et retourne la réponse sous forme d'un objet StatusResponse dans un
-  événement
-* Le code du projet Z21Dasboard a été restructuré afin de répartir le code
-  dans des dossiers selon le type de fonctionnalité (par exemple, widgets,
+* Restructuration du code du projet Z21Dashboard en le répartissant
+  dans des dossiers selon le type de fonctionnalité (widgets,
   services, etc.)
-* Remarque : il existe actuellement un problème dans MAUI qui empêche
-  d'ajouter le projet à un projet de test à l'aide de xUnit. Par conséquent,
-  aucun test unitaire n'est inclus dans cette version
+* Si vous avez cloné le composant LocoControl.razor pour créer
+  votre propre commande de locomotive, vous devez mettre à jour
+  votre composant avec le code qui affiche le bouton « Alimentation
+  de la voie activée » en vert clair lorsque l'arrêt d'urgence
+  est activé
+* Info : Il existe actuellement un bogue dans MAUI qui empêche
+  l'ajout du projet à un projet de test utilisant xUnit. Par
+  conséquent, aucun test unitaire n'est inclus dans cette version
 
-Corrections de bugs :
+Corrections de bogues :
 
-* L'événement de réception des données RailCom n'était pas configuré
-  correctement pour les versions du firmware antérieures à la 1.29
-* Après la première connexion à Z21, les connexions suivantes entraînaient un
-  affichage incorrect de la vitesse et des boutons dans la liste des
-  locomotives
-* Le temps de fonctionnement des locomotives était comptabilisé même lorsque
-  l'alimentation de la voie était coupée
+* L'événement de réception des données RailCom n'était pas
+  correctement configuré pour les versions du firmware inférieures
+  à 1.29
+* Appuyer sur F5 dans l'application provoquait le redémarrage du
+  tableau de bord. Ce n'est plus le cas
+
+Modifications techniques :
+
+* Mise à jour de Z21Client vers la version du 2026-12-14
+* Modification de la classe qui suit le temps de fonctionnement
+  des locomotives afin que les données soient désormais enregistrées
+  lorsque l'utilisateur clique sur le bouton « Déconnexion » et,
+  comme auparavant, à la fermeture de l'application
+* Suppression de l'interrogation manuelle des données RailCom de
+  la Z21. Seules les données RailCom envoyées par la Z21 à la suite
+  d'un événement sont désormais reçues
 
 <a id="toc-03"></a>
 ## Pourquoi Z21Dashboard ?

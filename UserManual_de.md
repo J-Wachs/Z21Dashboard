@@ -58,35 +58,64 @@ sorgfältig erstellt wurde, können vereinzelt Ungenauigkeiten oder kleinere spr
 Für Benutzer:
 
 * Deutsche und französische Lokalisierung hinzugefügt
-* Die Texte auf den Schaltflächen im Log-Widget sind jetzt lokalisiert
-  (zuvor waren sie auf Englisch)
-* Neues Widget: „Programmierung von Lokomotivdecodern“, mit dem ein
-  Lokomotivregister erstellt und Lokomotiven und Decoder programmiert werden
-  können. Die Funktionalität ist sehr umfangreich. Das Widget unterstützt
-  ausschließlich nicht indizierte CVs
-* Einen größeren Abschnitt zur CV-Programmierung und zur Programmierung von
-  Lokomotiven zum Benutzerhandbuch hinzugefügt
+* Die Schaltflächenbeschriftungen im Log-Widget sind jetzt
+  lokalisiert (bisher auf Englisch)
+* Neues Widget „Programmierung von Lokomotivdecodern“, mit dem
+  ein Lokomotivbestand angelegt und Lokomotiven sowie Decoder
+  programmiert werden können. Der Funktionsumfang ist recht
+  umfassend. Das Widget unterstützt nur nicht indizierte CVs
+* Einen umfangreichen Abschnitt zur CV-Programmierung und zur
+  Lokomotivprogrammierung im Benutzerhandbuch hinzugefügt
+* Die Schaltflächen „Gleisspannung ein“ (in den Widgets „Verbindung“
+  und „Loksteuerung“) werden jetzt bei aktiviertem Notstopp in einem
+  helleren Grün angezeigt. Dies signalisiert, dass die
+  Gleisspannung eingeschaltet und der Notstopp aktiviert ist
+* Eine neue Einstellung in der Dashboard-Konfiguration hinzugefügt,
+  mit der der Benutzer festlegen kann, was geschieht, wenn
+  Z21Dashboard die Verbindung zur Z21-Zentrale trennt. Dies kann
+  entweder durch Klicken auf die Schaltfläche „Trennen“ oder durch
+  Schließen der Anwendung über das „X“ in der oberen rechten Ecke
+  des Fensters erfolgen. Die fünf Optionen sind:
+    1. Nichts tun (Standard)
+    2. Einen Notstopp-Befehl an die Z21 senden
+    3. Einen Notstopp-Befehl senden und anschließend die
+       Geschwindigkeit aller fahrenden Lokomotiven auf 0 setzen
+       (Geschwindigkeit > 0)
+    4. Gleisspannung ausschalten
+    5. Gleisspannung ausschalten und anschließend die Geschwindigkeit
+       aller fahrenden Lokomotiven auf 0 setzen (Geschwindigkeit > 0)
+* Die Loksteuerung verfügt jetzt über einen vertikalen
+  Geschwindigkeitsregler auf der rechten Seite des Widgets
 
 Für Entwickler:
 
-* Die Methode GetStatusAsync() hinzugefügt, die den Befehl LAN_GET_STATUS an
-  Z21 sendet und die Antwort als StatusResponse-Objekt in einem Event
-  zurückgibt
-* Der Code im Z21Dasboard-Projekt wurde umstrukturiert, sodass der Code nach
-  Funktionalitätstyp in Ordner aufgeteilt ist (z. B. Widgets, Services usw.)
-* Hinweis: Derzeit gibt es einen Fehler in MAUI, der verhindert, dass das
-  Projekt mithilfe von xUnit zu einem Testprojekt hinzugefügt werden kann.
-  Daher sind in diesem Release keine Unit-Tests enthalten
+* Den Code im Z21Dashboard-Projekt umstrukturiert und nach
+  Funktionsbereichen in separate Ordner aufgeteilt (z. B. Widgets,
+  Dienste usw.)
+* Wenn du die Komponente LocoControl.razor geklont hast, um deine
+  eigene Loksteuerung zu erstellen, musst du deine Komponente um
+  den Code ergänzen, der die Schaltfläche „Gleisspannung ein“ bei
+  aktiviertem Notstopp in Hellgrün anzeigt
+* Info: Derzeit gibt es einen Fehler in MAUI, der verhindert, dass
+  das Projekt einem Testprojekt mit xUnit hinzugefügt werden kann.
+  Daher sind in dieser Version keine Unit-Tests enthalten
 
 Fehlerbehebungen:
 
-* Das Event zum Empfangen von RailCom-Daten wurde für Firmwareversionen unter
-  1.29 nicht korrekt konfiguriert
-* Nach der ersten Verbindung mit Z21 führten nachfolgende Verbindungen dazu,
-  dass die Lokomotivliste Geschwindigkeit und Schaltflächen nicht korrekt
-  anzeigte
-* Die Betriebszeit der Lokomotiven wurde auch dann gezählt, wenn die
-  Stromversorgung des Gleises ausgeschaltet war
+* Das Ereignis für den Empfang von RailCom-Daten wurde für
+  Firmwareversionen unter 1.29 nicht korrekt eingerichtet
+* Das Drücken von F5 in der Anwendung führte zu einem Neustart
+  des Dashboards. Dies geschieht nun nicht mehr
+
+Technische Änderungen:
+
+* Z21Client auf die Version vom 2026-12-14 aktualisiert
+* Die Klasse zur Erfassung der Lokomotivlaufzeit so geändert, dass
+  die Daten jetzt beim Klicken auf die Schaltfläche „Trennen“ und
+  wie bisher beim Schließen der Anwendung gespeichert werden
+* Die manuelle Abfrage von RailCom-Daten von der Z21 entfernt.
+  Es werden jetzt nur noch RailCom-Daten empfangen, die von der
+  Z21 als Folge eines Ereignisses gesendet werden
 
 ## Warum Z21Dashboard?
 

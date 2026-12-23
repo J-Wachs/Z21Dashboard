@@ -24,52 +24,64 @@ Z21Dashboard (og Z21Client) er udvikler efter "AI Pair Programming" metoden.
 
 Version 1.3:
 
-For brugere:
+Til brugere:
 
 * Tilføjet tysk og fransk lokalisering
-* Teksterne på knapperne i log-widget'en er nu lokaliseret (de var tidligere på engelsk)
-* Ny widget: "Programmering af lokomotivdekodere", som gør det muligt at oprette et lokomotivregister
-  samt programmere lokomotiver og dekodere. Funktionaliteten er ganske omfattende. Widgeten
-  understøtter udelukkende CV'er der ikke er indekserede
-* Tilføjet et større afsnit til brugermanualen om CV-programmering og programmering af lokomotiver
-* Knapperne "Tænd sporet" i widgets "Forbindelse" og "Lokomotivstyring" vises nu
-  med en lysere grøn farve, når Nødstop er aktiveret. Dette angiver, at sporet
-  er tændt, og at Nødstop er aktiveret
-* Tilføjet en ny indstilling i dashboardkonfigurationen, som lader brugeren vælge,
-  hvad der skal ske, når Z21Dashboard afbrydes fra Z21-centralstationen, enten ved
-  at klikke på knappen "Afbryd" eller ved at lukke applikationen med "X" øverst til
-  højre i vinduet. De fem muligheder er:
+* Knapteksterne i log-widgetten er nu oversat (var tidligere på
+  engelsk)
+* Ny widget "Programmering af lokomotivdekodere", som gør det muligt
+  at oprette en lokomotivliste og programmere lokomotiver og
+  dekodere. Funktionaliteten er ganske omfattende. Widgetten
+  understøtter kun ikke-indekserede CV'er
+* Tilføjet et større afsnit i brugermanualen om CV-programmering og
+  lokomotivprogrammering
+* Knapperne "Sporstrøm til" (i widgetterne "Forbindelse" og
+  "Lokomotivstyring") vises nu i en lysere grøn farve, når nødstop
+  er aktiveret. Dette angiver, at sporstrømmen er til, og at
+  nødstop er aktiveret
+* Tilføjet en ny indstilling i dashboardets konfiguration, som gør
+  det muligt for brugeren at vælge, hvad der skal ske, når
+  Z21Dashboard afbryder forbindelsen til Z21-centralen, enten ved
+  at klikke på knappen "Afbryd forbindelse" eller ved at lukke
+  programmet via "X" i vinduets øverste højre hjørne. De fem
+  valgmuligheder er:
     1. Gør ingenting (standard)
-    2. Send Nødstop-kommando til Z21
-    3. Send Nødstop, og sæt derefter hastigheden til 0 for alle lokomotiver, der
-       kører (hastighed > 0)
-    4. Sluk for sporet
-    5. Sluk for sporet, og sæt derefter hastigheden til 0 for alle lokomotiver,
-       der kører (hastighed > 0)
+    2. Send en nødstopkommando til Z21
+    3. Send en nødstopkommando, og sæt derefter hastigheden til 0
+       for alle lokomotiver, der kører (hastighed > 0)
+    4. Sluk for sporstrømmen
+    5. Sluk for sporstrømmen, og sæt derefter hastigheden til 0
+       for alle lokomotiver, der kører (hastighed > 0)
+* Lokomotivstyringen har nu en lodret hastighedsregulator i højre
+  side af widgetten
 
-For udviklere:
+Til udviklere:
 
-* Tilføjet metoden GetStatusAsync(), som sender kommandoen LAN_GET_STATUS til Z21 og returnerer
-  svaret som et StatusResponse-objekt i en event
-* Koden i Z21Dasboard-projektet er omstruktureret, så koden er opdelt i mapper efter funktionalitetstype
-  (f.eks. widgets, services osv.)
-* Bemærk: Der er i øjeblikket en fejl i MAUI, som forhindrer projektet i at blive tilføjet til et
-  testprojekt ved hjælp af xUnit. Derfor er der ingen unit tests inkluderet i denne release
-* Hvis du har klonet LocoControl.razor-komponenten for at oprette din egen lokomotivstyring,
-  skal du opdatere komponenten med koden, der viser knappen "Tænd sporet" med lys grøn
-  farve, når Nødstop er aktiveret
-
-Tekniske ænderinger:
-
-* Opdateret Z21Client til version af 30-10-2026.
-* Klassen, der holder styr på lokomotivernes driftstid, er ændret, så data nu gemmes,
-  når knappen "Afbryd" klikkes, og som tidligere når applikationen lukkes.
+* Omstruktureret koden i Z21Dashboard-projektet ved at opdele den i
+  mapper for hver type funktionalitet (f.eks. widgets, services osv.)
+* Hvis du har klonet komponenten LocoControl.razor for at oprette
+  din egen lokomotivstyring, skal du opdatere din komponent med
+  den kode, der viser knappen "Sporstrøm til" i lysegrøn, når
+  nødstop er aktiveret
+* Info: Der er i øjeblikket en fejl i MAUI, som forhindrer, at
+  projektet kan tilføjes til et testprojekt med xUnit. Derfor er
+  der ingen enhedstests med i denne udgivelse
 
 Fejlrettelser:
 
-* Eventen til modtagelse af RailCom-data blev ikke konfigureret korrekt for firmwareversioner
-  under 1.29
-* Et tryk på F5 ville genstarte dashboard-applikationen. Nu gør det ikke
+* Hændelsen til modtagelse af RailCom-data var ikke konfigureret
+  korrekt for firmwareversioner under 1.29
+* Hvis man trykkede på F5 i programmet, blev dashboardprogrammet
+  genstartet. Det sker ikke længere
+
+Tekniske ændringer:
+
+* Opdateret Z21Client til versionen fra 2026-12-14
+* Ændret den klasse, der holder styr på lokomotivernes køretid, så
+  data nu gemmes, når der klikkes på knappen "Afbryd forbindelse",
+  og som hidtil, når programmet lukkes
+* Fjernet manuel polling af RailCom-data fra Z21. Der modtages nu
+  kun RailCom-data, som Z21 sender som følge af en hændelse
 
 ## Målgruppe for applikationen
 
@@ -249,54 +261,61 @@ Version 1.3:
 For users:
 
 * Added German and French localization
-* Caption on buttons on the log widget is now localized (was in English)
-* New widget "Programming locomotive decoders" that allows to create a
-  locomotive roster and program the locomotives, and decoders. The
-  functionality is quite comprehensive. The widget only supports CVs
-  that are not indexed
-* Added large section to user manual about CV programming and locomotive
-  programming
-* Now the "Track power on" buttons (in widgets "Connection" and "Loco
-  Controller") will be displayed in a lighter green colour when the
-  Emergency Stop is activated. This is to indicate that the track power
-  is on, and the Emergency Stop is activated
-* Added a new settings in the dashboard configuration to let the user choose
-  what shall happen when Z21Dashboard is disconnected from the Z21 central station
-  either by clicking on the button "Disconnect" or by closing the application by
-  clicking on the "X" in the top right corner of the window. The five options are:
+* The captions on the buttons in the log widget are now localized
+  (previously in English)
+* New widget "Programming locomotive decoders" that allows users to
+  create a locomotive roster and program locomotives and decoders.
+  The functionality is quite comprehensive. The widget only supports
+  non-indexed CVs
+* Added a large section to the user manual about CV programming and
+  locomotive programming
+* The "Track Power On" buttons (in the "Connection" and "Loco
+  Controller" widgets) are now displayed in a lighter shade of green
+  when Emergency Stop is activated. This indicates that track power
+  is on and Emergency Stop is activated
+* Added a new setting to the dashboard configuration that allows the
+  user to choose what happens when Z21Dashboard disconnects from the
+  Z21 central station, either by clicking the "Disconnect" button or
+  by closing the application using the "X" in the top-right corner
+  of the window. The five options are:
     1. Do nothing (default)
-    2. Send Emergency Stop command to the Z21
-    3. Send Emergency Stop and then set speed to 0 for all locomotives that are 
-       running (speed > 0)
-    4. Track power off
-    5. Track power off and then set speed to 0 for all locomotives that are running
-       (speed > 0)
+    2. Send an Emergency Stop command to the Z21
+    3. Send an Emergency Stop command and then set the speed to 0
+       for all locomotives that are running (speed > 0)
+    4. Turn off track power
+    5. Turn off track power and then set the speed to 0 for all
+       locomotives that are running (speed > 0)
+* The locomotive controls now feature a vertical throttle on the
+  right side of the widget
 
 For developers:
 
-* Added method GetStatusAsync() to send command LAN_GET_STATUS to the Z21 and
-  return the response as a StatusResponse object in a event
-* Restructured the code in the Z21Dasboard project to separate the code into
-  folders for each type of functionality (e.g. widgets, services, etc.)
-* Info: There is currectly a bug in MAUI that prevent the add the project to a
-  testproject using xUnit. Hence no unit tests are included in this release
-* If you have cloned the LocoControl.razor component to create your own locomotive
-  controller, you must update your component with the code added to display 
-  the "Track Power On" button in light green in case of Emergency Stop activated
-
-Technical changes:
-
-* Updated Z21Client to the version from 2026-10-30
-* Changed the class that keeps track of the running time for locomotives, so that
-  data is now stored when the button "Disconnect" is clicked and, as previously,
-  when the application is closed.
+* Restructured the code in the Z21Dashboard project by separating it
+  into folders for each type of functionality (e.g. widgets,
+  services, etc.)
+* If you have cloned the LocoControl.razor component to create your
+  own locomotive controller, you must update your component with
+  the code that displays the "Track Power On" button in light green
+  when Emergency Stop is activated
+* Info: There is currently a bug in MAUI that prevents the project
+  from being added to a test project using xUnit. Therefore, no
+  unit tests are included in this release
 
 Bug fixes:
 
-* Receive RailCom data event was not setup correct for firmware versions less than
-  1.29
-* Pressing F5 in the application would restart the the dashboard application.
-  Now it does not
+* The event for receiving RailCom data was not set up correctly for
+  firmware versions below 1.29
+* Pressing F5 in the application would restart the dashboard
+  application. This no longer happens
+
+Technical changes:
+
+* Updated Z21Client to the version from 2026-12-14
+* Changed the class that tracks locomotive running time so that
+  data is now stored when the "Disconnect" button is clicked and,
+  as before, when the application is closed
+* Removed manual polling of RailCom data from the Z21. Only RailCom
+  data sent by the Z21 as a result of an event is now received
 
 ## Target Audience for the Application
 
@@ -505,60 +524,64 @@ Version 1.3:
 Für Benutzer:
 
 * Deutsche und französische Lokalisierung hinzugefügt
-* Die Beschriftungen der Schaltflächen im Log-Widget sind jetzt lokalisiert
-  (zuvor waren sie auf Englisch)
-* Neues Widget „Lokomotivdecoder programmieren“, mit dem eine
-  Lokomotivliste erstellt und Lokomotiven sowie Decoder programmiert werden
-  können. Der Funktionsumfang ist recht umfassend. Das Widget unterstützt
-  ausschließlich nicht indizierte Lebensläufe
-* Ein umfangreicher Abschnitt über CV-Programmierung und
-  Lokomotivprogrammierung wurde dem Benutzerhandbuch hinzugefügt
-* Die Schaltflächen "Gleisspannung ein" in den Widgets "Verbindung" und
-  "Lokomotivsteuerung" werden jetzt bei aktiviertem Nothalt in einem helleren
-  Grünton angezeigt. Dadurch wird angezeigt, dass die Gleisspannung eingeschaltet
-  und der Nothalt aktiviert ist.
-* Eine neue Einstellung in der Dashboard-Konfiguration ermöglicht es dem Benutzer,
-  festzulegen, was geschehen soll, wenn Z21Dashboard von der Z21-Zentrale getrennt
-  wird, entweder durch Klicken auf "Trennen" oder durch Schließen der Anwendung
-  mit dem "X" oben rechts im Fenster. Die fünf Optionen sind:
+* Die Schaltflächenbeschriftungen im Log-Widget sind jetzt
+  lokalisiert (bisher auf Englisch)
+* Neues Widget „Programmierung von Lokomotivdecodern“, mit dem
+  ein Lokomotivbestand angelegt und Lokomotiven sowie Decoder
+  programmiert werden können. Der Funktionsumfang ist recht
+  umfassend. Das Widget unterstützt nur nicht indizierte CVs
+* Einen umfangreichen Abschnitt zur CV-Programmierung und zur
+  Lokomotivprogrammierung im Benutzerhandbuch hinzugefügt
+* Die Schaltflächen „Gleisspannung ein“ (in den Widgets „Verbindung“
+  und „Loksteuerung“) werden jetzt bei aktiviertem Notstopp in einem
+  helleren Grün angezeigt. Dies signalisiert, dass die
+  Gleisspannung eingeschaltet und der Notstopp aktiviert ist
+* Eine neue Einstellung in der Dashboard-Konfiguration hinzugefügt,
+  mit der der Benutzer festlegen kann, was geschieht, wenn
+  Z21Dashboard die Verbindung zur Z21-Zentrale trennt. Dies kann
+  entweder durch Klicken auf die Schaltfläche „Trennen“ oder durch
+  Schließen der Anwendung über das „X“ in der oberen rechten Ecke
+  des Fensters erfolgen. Die fünf Optionen sind:
     1. Nichts tun (Standard)
-    2. Nothalt-Befehl an die Z21 senden
-    3. Nothalt senden und anschließend die Geschwindigkeit aller fahrenden
-       Lokomotiven auf 0 setzen (Geschwindigkeit > 0)
+    2. Einen Notstopp-Befehl an die Z21 senden
+    3. Einen Notstopp-Befehl senden und anschließend die
+       Geschwindigkeit aller fahrenden Lokomotiven auf 0 setzen
+       (Geschwindigkeit > 0)
     4. Gleisspannung ausschalten
-    5. Gleisspannung ausschalten und anschließend die Geschwindigkeit aller
-       fahrenden Lokomotiven auf 0 setzen (Geschwindigkeit > 0)
+    5. Gleisspannung ausschalten und anschließend die Geschwindigkeit
+       aller fahrenden Lokomotiven auf 0 setzen (Geschwindigkeit > 0)
+* Die Loksteuerung verfügt jetzt über einen vertikalen
+  Geschwindigkeitsregler auf der rechten Seite des Widgets
 
 Für Entwickler:
 
-* Die Methode `GetStatusAsync()` wurde hinzugefügt. Sie sendet den Befehl
-  `LAN_GET_STATUS` an die Z21 und gibt die Antwort als `StatusResponse`-Objekt
-  in einem Event zurück.
-* Der Code im Projekt `Z21Dasboard` wurde neu strukturiert. Der Code ist nun
-  nach Funktionalität in verschiedene Ordner aufgeteilt (z. B. Widgets,
-  Services usw.).
-* Hinweis: In MAUI gibt es derzeit einen Fehler, der verhindert, dass das
-  Projekt mithilfe von xUnit zu einem Testprojekt hinzugefügt werden kann.
-  Daher enthält diese Version keine Unit-Tests.
-
-* Wenn Sie LocoControl.razor kopiert haben, um eine eigene Lokomotivsteuerung zu erstellen,
-  müssen Sie Ihre Komponente mit dem Code aktualisieren, der die Schaltfläche
-  "Gleisspannung ein" bei aktiviertem Nothalt hellgrün anzeigt.
-
-Technische Änderungen:
-
-* Z21Client auf die Version vom 30.10.2026 aktualisiert.
-* Die Klasse zur Erfassung der Betriebszeit der Lokomotiven wurde geändert, sodass die Daten jetzt beim Klicken auf "Trennen" und wie bisher beim Schließen der Anwendung gespeichert werden.
-* Die Klasse zur Erfassung der Betriebszeit der Lokomotiven wurde geändert,
-  sodass die Daten jetzt beim Klicken auf "Trennen" und wie bisher beim Schließen
-  der Anwendung gespeichert werden.
+* Den Code im Z21Dashboard-Projekt umstrukturiert und nach
+  Funktionsbereichen in separate Ordner aufgeteilt (z. B. Widgets,
+  Dienste usw.)
+* Wenn du die Komponente LocoControl.razor geklont hast, um deine
+  eigene Loksteuerung zu erstellen, musst du deine Komponente um
+  den Code ergänzen, der die Schaltfläche „Gleisspannung ein“ bei
+  aktiviertem Notstopp in Hellgrün anzeigt
+* Info: Derzeit gibt es einen Fehler in MAUI, der verhindert, dass
+  das Projekt einem Testprojekt mit xUnit hinzugefügt werden kann.
+  Daher sind in dieser Version keine Unit-Tests enthalten
 
 Fehlerbehebungen:
 
-* Das Event zum Empfangen von RailCom-Daten wurde für Firmwareversionen unter
-  1.29 nicht korrekt eingerichtet.
-* Durch Drücken von F5 in der Anwendung wurde die Dashboard-Anwendung neu gestartet.
-  Dies ist jetzt nicht mehr der Fall.
+* Das Ereignis für den Empfang von RailCom-Daten wurde für
+  Firmwareversionen unter 1.29 nicht korrekt eingerichtet
+* Das Drücken von F5 in der Anwendung führte zu einem Neustart
+  des Dashboards. Dies geschieht nun nicht mehr
+
+Technische Änderungen:
+
+* Z21Client auf die Version vom 2026-12-14 aktualisiert
+* Die Klasse zur Erfassung der Lokomotivlaufzeit so geändert, dass
+  die Daten jetzt beim Klicken auf die Schaltfläche „Trennen“ und
+  wie bisher beim Schließen der Anwendung gespeichert werden
+* Die manuelle Abfrage von RailCom-Daten von der Z21 entfernt.
+  Es werden jetzt nur noch RailCom-Daten empfangen, die von der
+  Z21 als Folge eines Ereignisses gesendet werden
 
 ## Zielgruppe der Anwendung
 
@@ -792,55 +815,68 @@ Version 1.3 :
 
 Pour les utilisateurs :
 
-* Ajout de la localisation allemande et française
-* Les légendes des boutons du widget de journal sont maintenant localisées
-  (elles étaient auparavant en anglais)
-* Nouveau widget « Programmation des décodeurs de locomotives » permettant de
-  créer un registre de locomotives et de programmer les locomotives et les
-  décodeurs. Les fonctionnalités sont assez complètes. Le widget prend
-  uniquement en charge les CV qui ne sont pas indexés
-* Ajout d'une section importante au manuel utilisateur concernant la
+* Ajout de la localisation en allemand et en français
+* Les libellés des boutons du widget de journal sont désormais
+  traduits (ils étaient auparavant en anglais)
+* Nouveau widget « Programmation des décodeurs de locomotives »
+  permettant de créer un parc de locomotives et de programmer les
+  locomotives et leurs décodeurs. Les fonctionnalités sont assez
+  complètes. Le widget ne prend en charge que les CV non indexées
+* Ajout d'une section importante au manuel d'utilisation sur la
   programmation des CV et des locomotives
-* Les boutons "Alimentation de la voie activee" des widgets "Connexion" et
-  "Controle de locomotive" sont maintenant affiches dans une teinte de vert plus claire
-  lorsque l'arret d'urgence est active. Cela indique que la voie est sous tension et
-  que l'arret d'urgence est active.
-* Ajout d'un nouveau parametre dans la configuration du tableau de bord permettant a
-  l'utilisateur de choisir ce qui doit se passer lorsque Z21Dashboard est deconnecte,
-  soit en cliquant sur "Deconnecter", soit en fermant l'application avec le X en haut
-  a droite. Les cinq options sont :
-    1. Ne rien faire (par defaut)
-    2. Envoyer une commande d'arret d'urgence a la Z21
-    3. Envoyer un arret d'urgence, puis regler la vitesse a 0 pour toutes les locomotives en mouvement
+* Les boutons « Alimentation de la voie activée » (dans les widgets
+  « Connexion » et « Commande de locomotive ») s'affichent désormais
+  dans un vert plus clair lorsque l'arrêt d'urgence est activé.
+  Cela indique que l'alimentation de la voie est active et que
+  l'arrêt d'urgence est activé
+* Ajout d'un nouveau paramètre dans la configuration du tableau de
+  bord permettant à l'utilisateur de choisir ce qui se passe lorsque
+  Z21Dashboard se déconnecte de la centrale Z21, soit en cliquant
+  sur le bouton « Déconnexion », soit en fermant l'application à
+  l'aide du « X » dans le coin supérieur droit de la fenêtre.
+  Les cinq options sont :
+    1. Ne rien faire (par défaut)
+    2. Envoyer une commande d'arrêt d'urgence à la Z21
+    3. Envoyer une commande d'arrêt d'urgence, puis régler la vitesse
+       à 0 pour toutes les locomotives en marche (vitesse > 0)
     4. Couper l'alimentation de la voie
-    5. Couper l'alimentation de la voie, puis regler la vitesse a 0 pour toutes les locomotives en mouvement
+    5. Couper l'alimentation de la voie, puis régler la vitesse à 0
+       pour toutes les locomotives en marche (vitesse > 0)
+* La commande de locomotive comporte désormais un régulateur de
+  vitesse vertical sur le côté droit du widget
 
 Pour les développeurs :
 
-* Ajout de la méthode `GetStatusAsync()` pour envoyer la commande
-  `LAN_GET_STATUS` à la Z21 et retourner la réponse sous forme d'objet
-  `StatusResponse` dans un événement
-* Restructuration du code du projet `Z21Dasboard` afin de séparer le code dans
-  des dossiers correspondant à chaque type de fonctionnalité (par exemple,
-  widgets, services, etc.)
-* Information : il existe actuellement un problème dans MAUI qui empêche
-  d'ajouter le projet à un projet de test utilisant xUnit. Par conséquent,
-  aucun test unitaire n'est inclus dans cette version.
-* Si vous avez cloné le composant LocoControl.razor pour créer votre propre contrôleur de locomotive,
-  vous devez mettre à jour votre composant avec le code ajouté pour afficher le bouton
-  "Alimentation de la voie activée" en vert clair lorsque l'arrêt d'urgence est activé.
+* Restructuration du code du projet Z21Dashboard en le répartissant
+  dans des dossiers selon le type de fonctionnalité (widgets,
+  services, etc.)
+* Si vous avez cloné le composant LocoControl.razor pour créer
+  votre propre commande de locomotive, vous devez mettre à jour
+  votre composant avec le code qui affiche le bouton « Alimentation
+  de la voie activée » en vert clair lorsque l'arrêt d'urgence
+  est activé
+* Info : Il existe actuellement un bogue dans MAUI qui empêche
+  l'ajout du projet à un projet de test utilisant xUnit. Par
+  conséquent, aucun test unitaire n'est inclus dans cette version
+
+Corrections de bogues :
+
+* L'événement de réception des données RailCom n'était pas
+  correctement configuré pour les versions du firmware inférieures
+  à 1.29
+* Appuyer sur F5 dans l'application provoquait le redémarrage du
+  tableau de bord. Ce n'est plus le cas
 
 Modifications techniques :
 
-* Mise à jour de Z21Client vers la version du 30-10-2026.
-* La classe qui suit le temps de fonctionnement des locomotives a ete modifiee, afin que les donnees soient enregistrees lors du clic sur "Deconnecter" et, comme auparavant, lors de la fermeture de l application.
-
-Corrections de bugs :
-
-* L'événement de réception des données RailCom n'était pas configuré
-  correctement pour les versions de firmware inférieures à 1.29
-* En appuyant sur F5 dans l'application, le tableau de bord redémarrait.
-  Ce n'est désormais plus le cas.
+* Mise à jour de Z21Client vers la version du 2026-12-14
+* Modification de la classe qui suit le temps de fonctionnement
+  des locomotives afin que les données soient désormais enregistrées
+  lorsque l'utilisateur clique sur le bouton « Déconnexion » et,
+  comme auparavant, à la fermeture de l'application
+* Suppression de l'interrogation manuelle des données RailCom de
+  la Z21. Seules les données RailCom envoyées par la Z21 à la suite
+  d'un événement sont désormais reçues
 
 ## Public cible de l'application
 
