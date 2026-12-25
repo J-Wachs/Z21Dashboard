@@ -892,18 +892,29 @@ måtte være nødvendige for Z21 START newGen.
 <a id="toc-21"></a>
 ## Kan jeg bruge Z21Dashboard med min Digikeijs DR5000?
 
-Ja, det kan du. Det forudsætter dog, at du har sat netværksprotokollen til "Z21" i DR5000'ens indstillinger.
-Du kan ikke bruge Z21Dashboard med DR5000, hvis du har valgt andre protokoller.
+Ja, det kan du. Det forudsætter dog, at du har sat netværksprotokollen til "Z21"
+i DR5000'ens netværksindstillinger. Du kan ikke bruge Z21Dashboard med en DR5000,
+hvis du har valgt en anden protokol.
 
-Z21Dashboard er afprøvet med en DR5000 med firmware 1.6.3, og det fungerer fint. Der er dog visse
-informationer som DR5000 ikke returnerer, fx strømforbrug ved kørsel og programmering.
-I systemstatus retunerer DR5000 at der er en intern kortslutning.
+Z21Dashboard er afprøvet med en DR5000 med firmware 1.6.3, og det fungerer fint.
+Der er dog visse informationer, som DR5000 ikke returnerer, f.eks. strømforbrug
+ved kørsel og programmering. I systemstatus angiver DR5000, at der er en intern
+kortslutning. Desuden fungerer tilbagemeldinger fra Digikeijs DR5000 (i hvert
+fald med firmware 1.6.3) til Z21Dashboard kun, når Z21Dashboard er den eneste
+forbindelse via LAN-forbindelsen. Hvis der er tilsluttet flere klienter på samme
+tid (fx Z21Dashboard, Z21 App® eller WLANmaus®), er det den sidst anvendte klient,
+der modtager tilbagemeldinger (f.eks. lokomotivhastighed, F-taster, retning osv.).
 
-Vær opmærksom på, at Z21 centralstationerne er multiprotokol-enheder, og DR5000 er udelukkende en DCC
-centralstation. Da DR5000 firmware 1.6.3, i Z21 protokollen, svarer til at den er en Z21 (i sort kabinet) med
-firmware-version 1.29, kan den ikke forespørges om hvilke protokoller der er aktiveret.
-DCC og Märklin Motorola protokoller i Z21Dashboard. Valg af Märklin Motorola protokollen til lokomotiver eller
-sporskifter vil ikke have nogen effekt.
+Vær opmærksom på, at Z21-centralstationerne er multiprotokol-enheder, mens DR5000
+udelukkende er en DCC-centralstation.
+
+Da DR5000 med firmware 1.6.3 og Z21-protokollen svarer til en Z21 (i sort kabinet)
+med firmwareversion 1.29, kan den ikke forespørges om, hvilke protokoller der er
+aktiveret.
+
+DCC- og Märklin Motorola-protokollerne kan vælges i Z21Dashboard. Valg af Märklin
+Motorola-protokollen til lokomotiver eller sporskifter vil dog ikke have nogen
+effekt.
 
 <a id="toc-42"></a>
 ## Jeg har to Z21-centralstationer. Kan jeg forbinde til dem begge på samme tid?

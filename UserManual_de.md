@@ -1012,24 +1012,32 @@ die für die Z21 START newGen möglicherweise erforderlich sind.
 <a id="toc-21"></a>
 ## Kann ich Z21Dashboard mit meiner Digikeijs DR5000 verwenden?
 
-Ja, das kannst du. Voraussetzung ist jedoch, dass du das Netzwerkprotokoll in den Einstellungen der DR5000 auf „Z21“
-eingestellt hast.
+Ja, das ist möglich. Voraussetzung dafür ist allerdings, dass du in den
+Netzwerkeinstellungen der DR5000 das Netzwerkprotokoll auf „Z21“ eingestellt
+hast. Wenn du ein anderes Protokoll ausgewählt hast, kannst du Z21Dashboard
+nicht mit einer DR5000 verwenden.
 
-Du kannst Z21Dashboard nicht mit der DR5000 verwenden, wenn du andere Protokolle ausgewählt hast.
+Z21Dashboard wurde mit einer DR5000 mit Firmware 1.6.3 getestet und
+funktioniert einwandfrei. Allerdings liefert die DR5000 einige Informationen
+nicht zurück, beispielsweise den Stromverbrauch beim Fahren und Programmieren.
+Im Systemstatus meldet die DR5000 einen internen Kurzschluss. Außerdem
+funktionieren Rückmeldungen von der Digikeijs DR5000 (zumindest mit
+Firmware 1.6.3) an Z21Dashboard nur dann, wenn Z21Dashboard die einzige
+Verbindung über die LAN-Verbindung ist. Wenn mehrere Clients gleichzeitig
+verbunden sind (z. B. Z21Dashboard, Z21 App® oder WLANmaus®), werden
+Rückmeldungen (z. B. Lokgeschwindigkeit, Funktionstasten, Fahrtrichtung usw.)
+nur an den zuletzt verwendeten Client gesendet.
 
-Z21Dashboard wurde mit einer DR5000 mit der Firmware 1.6.3 getestet und funktioniert
-einwandfrei. Allerdings gibt es einige Informationen, die die DR5000 nicht zurückmeldet, z. B.
-die Stromaufnahme während des Fahrbetriebs und der Programmierung. Im Systemstatus meldet
-die DR5000 einen internen Kurzschluss.
+Bitte beachte, dass die Z21-Zentralen Multiprotokoll-Zentralen sind, während
+die DR5000 ausschließlich eine DCC-Zentrale ist.
 
-Beachte, dass die Z21-Zentralstationen Multiprotokollgeräte sind, während die DR5000 ausschließlich eine
-DCC-Zentralstation ist.
+Da sich die DR5000 mit Firmware 1.6.3 und dem Z21-Protokoll wie eine Z21
+(im schwarzen Gehäuse) mit der Firmwareversion 1.29 verhält, kann sie nicht
+abgefragt werden, um festzustellen, welche Protokolle aktiviert sind.
 
-Da die DR5000-Firmware 1.6.3 im Z21-Protokoll einer Z21 (schwarzes Gehäuse) mit Firmware-Version 1.29 entspricht,
-kann sie nicht abgefragt werden, welche Protokolle aktiviert sind.
-
-DCC- und Märklin-Motorola-Protokolle können in Z21Dashboard ausgewählt werden. Die Auswahl des
-Märklin-Motorola-Protokolls für Lokomotiven oder Weichen hat jedoch keine Wirkung.
+Die DCC- und Märklin-Motorola-Protokolle können in Z21Dashboard ausgewählt
+werden. Die Auswahl des Märklin-Motorola-Protokolls für Lokomotiven oder
+Weichen hat jedoch keine Auswirkungen.
 
 <a id="toc-42"></a>
 ## Ich habe zwei Z21-Zentralen. Kann ich mich gleichzeitig mit beiden verbinden?

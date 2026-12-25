@@ -877,19 +877,30 @@ may be necessary for Z21 START newGen.
 <a id="toc-21"></a>
 ## Can I use Z21Dashboard with my Digikeijs DR5000?
 
-Yes, you can. However, it requires that you have set the network protocol to "Z21" in the DR5000's settings.
-You cannot use Z21Dashboard with the DR5000 if you have selected other protocols.
+Yes, you can. However, this requires that you have set the network protocol to
+"Z21" in the DR5000's network settings. You cannot use Z21Dashboard with a
+DR5000 if you have selected a different protocol.
 
-Z21Dashboard has been tested with a DR5000 running firmware 1.6.3, and it works fine.
-However, there is some information that the DR5000 does not return, such as current
-consumption during operation and programming. In the system status, the DR5000 reports
-an internal short circuit.
+Z21Dashboard has been tested with a DR5000 running firmware 1.6.3, and it works
+fine. However, there is some information that the DR5000 does not return, such
+as power consumption during operation and programming. In the system status,
+the DR5000 reports an internal short circuit. Furthermore, feedback from the
+Digikeijs DR5000 (at least with firmware 1.6.3) to Z21Dashboard only works when
+Z21Dashboard is the only connection via the LAN connection. If several clients
+are connected at the same time (e.g. Z21Dashboard, Z21 App® or WLANmaus®),
+feedback (e.g. locomotive speed, function keys, direction, etc.) is only sent
+to the client used most recently.
 
-Please note that the Z21 central stations are multi-protocol devices, and the DR5000 is exclusively a DCC
-central station. Since DR5000 firmware 1.6.3, in the Z21 protocol, corresponds to it being a Z21 (in black cabinet) with
-firmware version 1.29, it cannot be queried about which protocols are enabled. You will therefore see both
-DCC and Märklin Motorola protocols in Z21Dashboard. Selecting the Märklin Motorola protocol for locomotives or
-turnouts will have no effect.
+Please note that the Z21 command stations are multiprotocol devices, whereas
+the DR5000 is exclusively a DCC command station.
+
+Since the DR5000 with firmware 1.6.3 and the Z21 protocol behaves like a Z21
+(in the black casing) running firmware version 1.29, it cannot be queried to
+determine which protocols are enabled.
+
+The DCC and Märklin Motorola protocols can be selected in Z21Dashboard.
+However, selecting the Märklin Motorola protocol for locomotives or turnouts
+will have no effect.
 
 <a id="toc-42"></a>
 ## I have two Z21 command stations. Can I connect to both at the same time?
