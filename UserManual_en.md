@@ -50,6 +50,9 @@
 Welcome to Z21Dashboard. This guide helps you get started with using the program to monitor and control your
 model railway via your Roco/Fleischmann Z21 central station.
 
+The application is not endorsed or affiliated by Modeleisenbahn GmbH (manufacturer of brands
+Z21, Roco and Fleischmann).
+
 **Translation Notice:**
 This manual has been translated from Danish into English with the assistance of artificial intelligence (AI).
 Although the translation has been carefully prepared, occasional inaccuracies or minor linguistic errors may 

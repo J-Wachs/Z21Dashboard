@@ -49,6 +49,8 @@
 
 Willkommen bei Z21Dashboard. Dieses Handbuch hilft dir dabei, mit dem Programm zu beginnen, um deine Modelleisenbahn über deine Roco/Fleischmann Z21-Zentralstation zu überwachen und zu steuern.
 
+Die Anwendung wird weder von der Modeleisenbahn GmbH (Hersteller der Marken Z21, Roco und Fleischmann als Hersteller) unterstützt noch verbunden.
+
 **Hinweis:**
 
 Diese Anleitung wurde mithilfe von KI aus dem Dänischen ins Deutsche übersetzt. Auch wenn die Übersetzung

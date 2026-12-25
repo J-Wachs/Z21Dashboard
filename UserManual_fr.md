@@ -53,6 +53,9 @@ Bienvenue dans Z21Dashboard. Ce guide vous aide à commencer à utiliser le
 programme pour surveiller et commander votre réseau ferroviaire miniature
 via votre centrale Z21 Roco/Fleischmann.
 
+L'application Z21Dashboard n'est ni approuvée ni affiliée par Modeleisenbahn GmbH
+(fabricant des marques Z21, Roco et Fleischmann).
+
 **Avis concernant la traduction** :
 
 Ce manuel a été traduit du danois vers le français avec l’aide de

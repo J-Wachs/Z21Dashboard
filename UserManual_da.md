@@ -50,6 +50,9 @@
 Velkommen til Z21Dashboard. Denne vejledning hjælper dig med at komme i gang med at bruge programmet til at overvåge
 og styre din modeljernbane via din Roco/Fleischmann Z21 centralstation.
 
+Z21Dashboard applikationen er ikke godkendt, støttet eller tilknyttet Modeleisenbahn GmbH
+(producent af mærkerne Z21, Roco og Fleischmann).
+
 <a id="toc-02"></a>
 ## Nyheder i version 1.30
 
