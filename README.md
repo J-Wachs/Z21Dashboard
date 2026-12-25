@@ -1,3 +1,4 @@
+<a id="z21dashboard-readme"></a>
 [Click here for English version](#z21dashboard-application-for-windows)<br />
 [Für die deutsche Version hier klicken](#z21dashboard-anwendung-für-windows)<br />
 [Pour la version française, cliquez ici](#application-z21dashboard-pour-windows)
