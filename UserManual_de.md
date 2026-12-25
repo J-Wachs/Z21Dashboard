@@ -1,49 +1,50 @@
-# Benutzerhandbuch für Z21Dashboard
+﻿# Benutzerhandbuch für Z21Dashboard
 
 # Inhaltsverzeichnis
-*   [Einleitung](#einleitung)
-    *   [Neuigkeiten in Version 1.30](#neuigkeiten-in-version-1.30)
-    *   [Warum Z21Dashboard?](#warum-z21dashboard)
-    *   [Zielgruppe der Anwendung](#zielgruppe-der-anwendung)
-    *   [Etwas über die Technik](#etwas-über-die-technik)
-*   [Die Z21-Familie der Zentralstationen](#die-z21-familie-der-zentralstationen)
-    *   [Verwendung von Protokollen](#verwendung-von-protokollen)
-    *   [z21/z21start und gesperrt oder nicht](#z21z21start-und-gesperrt-oder-nicht)
-*   [Erster Start](#erster-start)
-*   [Das Dashboard](#das-dashboard)
-    *   [Dashboard supermaximieren](#dashboard-supermaximieren)
-    *   [Widgets verschieben](#widgets-verschieben)
-    *   [Dashboard anpassen (Widgets anzeigen/ausblenden)](#dashboard-anpassen-widgets-anzeigenausblenden)
-    *   [Widgets erklärt](#widgets-erklärt)
-*   [Das Widget „Programmierung von Lokomotivdecodern“](#das-widget-programmierung-von-lokomotivdecodern)
-    *   [Einführung in die CV-Programmierung](#einführung-in-die-cv-programmierung)
-    *   [In der Anwendung definierte Decoder](#in-der-anwendung-definierte-decoder)
-    *   [Gespeicherte Definitionen](#gespeicherte-definitionen)
-    *   [Gute Ratschläge](#gute-ratschläge)
-    *   [Fehler bei der Programmierung](#fehler-bei-der-programmierung)
-    *   [Warnung](#warnung)
-    *   [Einrichtung](#einrichtung)
-    *   [Verwendung des Widgets](#verwendung-des-widgets)
-*   [Bekannte Probleme](#bekannte-probleme)
-    *   [Z21Dashboard wird in einer virtuellen Windows-Maschine in VirtualBox ausgeführt, aber bestimmte Widgets werden nicht korrekt angezeigt](#z21dashboard-wird-in-einer-virtuellen-windows-maschine-in-virtualbox-ausgeführt-aber-bestimmte-widgets-werden-nicht-korrekt-angezeigt)
-*   [Einschränkungen der Z21](#einschränkungen-der-z21)
-*   [FAQ (Häufig gestellte Fragen)](#faq-häufig-gestellte-fragen)
-    *   [Funktioniert Z21Dashboard mit Z21 START newGen?](#funktioniert-z21dashboard-mit-z21-start-newgen)
-    *   [Kann ich Z21Dashboard mit meiner Digikeijs DR5000 verwenden?](#kann-ich-z21dashboard-mit-meiner-digikeijs-dr5000-verwenden)
-    *   [Ich habe zwei Z21-Zentralen. Kann ich mich gleichzeitig mit beiden verbinden?](#ich-habe-zwei-z21-zentralen-kann-ich-mich-gleichzeitig-mit-beiden-verbinden)
-    *   [Meine Digikeijs DR5000 kann CV-Adressen auf dem Hauptgleis nicht lesen](#meine-digikeijs-dr5000-kann-cv-adressen-auf-dem-hauptgleis-nicht-lesen)
-    *   [Meine Lokomotive ist mit einem Märklin mLD3/mSD3-Decoder ausgestattet und kann auf dem Hauptgleis nicht ausgelesen werden](#meine-lokomotive-ist-mit-einem-märklin-mld3-msd3-decoder-ausgestattet-und-kann-auf-dem-hauptgleis-nicht-ausgelesen-werden)
-    *   [Timeout-Fehler beim Auslesen von CVs meiner Lokomotive mit einem Märklin mLD3/mSD3-Decoder](#timeout-fehler-beim-auslesen-von-cvs-meiner-lokomotive-mit-einem-märklin-mld3-msd3-decoder)
-    *   [Beim Schreiben wird eine Fehlermeldung angezeigt, dass „NACK“ empfangen wurde](#beim-schreiben-wird-eine-fehlermeldung-angezeigt-dass-nack-empfangen-wurde)
-    *   [Meine Z21 wird nicht angezeigt, wenn ich auf die Suchschaltfläche klicke](#meine-z21-wird-nicht-angezeigt-wenn-ich-auf-die-suchschaltfläche-klicke)
-    *   [Was bedeutet „Gesperrt“ (Locked)?](#was-bedeutet-gesperrt-locked)
-    *   [Können Namen und Adressen von meiner multiMAUS oder der Z21-App auf Z21Dashboard übertragen werden?](#können-namen-und-adressen-von-meiner-multimaus-oder-der-z21-app-auf-z21dashboard-übertragen-werden)
-    *   [Z21Dashboard kann keine Verbindung zu meiner Z21 herstellen](#z21dashboard-kann-keine-verbindung-zu-meiner-z21-herstellen)
-    *   [Wirst du Widgets für LocoNet- und CAN-Bus-Funktionalität implementieren?](#wirst-du-widgets-für-loconet--und-can-bus-funktionalität-implementieren)
-    * [Ich habe einen Fehler in Z21Dashboard gefunden. Was soll ich tun?](#ich-habe-einen-fehler-in-z21dashboard-gefunden-was-soll-ich-tun)
-    * [Ich habe kein GitHub-Konto](#ich-habe-kein-github-konto)
-    * [Ich finde Z21Dashboard praktisch, bin aber nicht besonders gut mit Netzwerken usw. – was soll ich tun?](#ich-finde-z21dashboard-praktisch-bin-aber-nicht-besonders-gut-mit-netzwerken-usw--was-soll-ich-tun)
+*   [Einleitung](#toc-01)
+    *   [Neuigkeiten in Version 1.30](#toc-02)
+    *   [Warum Z21Dashboard?](#toc-03)
+    *   [Zielgruppe der Anwendung](#toc-04)
+    *   [Etwas über die Technik](#toc-05)
+*   [Die Z21-Familie der Zentralstationen](#toc-06)
+    *   [Verwendung von Protokollen](#toc-07)
+    *   [z21/z21start und gesperrt oder nicht](#toc-08)
+*   [Erster Start](#toc-09)
+*   [Das Dashboard](#toc-10)
+    *   [Dashboard supermaximieren](#toc-11)
+    *   [Widgets verschieben](#toc-12)
+    *   [Dashboard anpassen (Widgets anzeigen/ausblenden)](#toc-13)
+    *   [Widgets erklärt](#toc-14)
+*   [Das Widget „Programmierung von Lokomotivdecodern“](#toc-15)
+    *   [Einführung in die CV-Programmierung](#toc-34)
+    *   [In der Anwendung definierte Decoder](#toc-35)
+    *   [Gespeicherte Definitionen](#toc-36)
+    *   [Gute Ratschläge](#toc-37)
+    *   [Fehler bei der Programmierung](#toc-38)
+    *   [Warnung](#toc-39)
+    *   [Einrichtung](#toc-40)
+    *   [Verwendung des Widgets](#toc-41)
+*   [Bekannte Probleme](#toc-16)
+    *   [Z21Dashboard wird in einer virtuellen Windows-Maschine in VirtualBox ausgeführt, aber bestimmte Widgets werden nicht korrekt angezeigt](#toc-17)
+*   [Einschränkungen der Z21](#toc-18)
+*   [FAQ (Häufig gestellte Fragen)](#toc-19)
+    *   [Funktioniert Z21Dashboard mit Z21 START newGen?](#toc-20)
+    *   [Kann ich Z21Dashboard mit meiner Digikeijs DR5000 verwenden?](#toc-21)
+    *   [Ich habe zwei Z21-Zentralen. Kann ich mich gleichzeitig mit beiden verbinden?](#toc-42)
+    *   [Meine Digikeijs DR5000 kann CV-Adressen auf dem Hauptgleis nicht lesen](#toc-22)
+    *   [Meine Lokomotive ist mit einem Märklin mLD3/mSD3-Decoder ausgestattet und kann auf dem Hauptgleis nicht ausgelesen werden](#toc-23)
+    *   [Timeout-Fehler beim Auslesen von CVs meiner Lokomotive mit einem Märklin mLD3/mSD3-Decoder](#toc-24)
+    *   [Beim Schreiben wird eine Fehlermeldung angezeigt, dass „NACK“ empfangen wurde](#toc-25)
+    *   [Meine Z21 wird nicht angezeigt, wenn ich auf die Suchschaltfläche klicke](#toc-26)
+    *   [Was bedeutet „Gesperrt“ (Locked)?](#toc-27)
+    *   [Können Namen und Adressen von meiner multiMAUS oder der Z21-App auf Z21Dashboard übertragen werden?](#toc-28)
+    *   [Z21Dashboard kann keine Verbindung zu meiner Z21 herstellen](#toc-29)
+    *   [Wirst du Widgets für LocoNet- und CAN-Bus-Funktionalität implementieren?](#toc-30)
+    * [Ich habe einen Fehler in Z21Dashboard gefunden. Was soll ich tun?](#toc-31)
+    * [Ich habe kein GitHub-Konto](#toc-32)
+    * [Ich finde Z21Dashboard praktisch, bin aber nicht besonders gut mit Netzwerken usw. – was soll ich tun?](#toc-33)
 
+<a id="toc-01"></a>
 # Einleitung
 
 Willkommen bei Z21Dashboard. Dieses Handbuch hilft dir dabei, mit dem Programm zu beginnen, um deine Modelleisenbahn über deine Roco/Fleischmann Z21-Zentralstation zu überwachen und zu steuern.
@@ -53,6 +54,7 @@ Willkommen bei Z21Dashboard. Dieses Handbuch hilft dir dabei, mit dem Programm z
 Diese Anleitung wurde mithilfe von KI aus dem Dänischen ins Deutsche übersetzt. Auch wenn die Übersetzung
 sorgfältig erstellt wurde, können vereinzelt Ungenauigkeiten oder kleinere sprachliche Fehler vorkommen 😉
 
+<a id="toc-02"></a>
 ## Neuigkeiten in Version 1.30
 
 Für Benutzer:
@@ -117,6 +119,7 @@ Technische Änderungen:
   Es werden jetzt nur noch RailCom-Daten empfangen, die von der
   Z21 als Folge eines Ereignisses gesendet werden
 
+<a id="toc-03"></a>
 ## Warum Z21Dashboard?
 
 Z21Dashboard begann als ein „Projekt zum Spaß“. Ich bin IT-Entwickler und fand es interessant, ein Programm für meine
@@ -124,6 +127,7 @@ z21start zu schreiben, damit ich sehen konnte, welche Lokomotiven und Weichen ic
 
 Dann kamen all die Ideen hinzu, und so wurde Z21Dashboard daraus.
 
+<a id="toc-04"></a>
 ## Zielgruppe der Anwendung
 
 Es gibt zwei Zielgruppen für Z21Dashboard:
@@ -136,6 +140,7 @@ Es gibt zwei Zielgruppen für Z21Dashboard:
  kann. Ein möglicher Wunsch wäre, die Z21-Zentralstationen (Modelle mit schwarzem Gehäuse) um CAN-Bus- und
  LocoNet-Funktionalität zu erweitern.
 
+<a id="toc-05"></a>
 ## Etwas über die Technik
 
 Z21Dashboard ist Open-Source-Software und befindet sich in meinem GitHub-Repository, in dem sowohl der Quellcode als
@@ -143,6 +148,7 @@ auch die Binärdateien verfügbar sind.
 
 Z21Dashboard wurde in C# und .NET 10 entwickelt. Es handelt sich um eine .NET-MAUI-Blazor-Hybrid-Windows-Desktopanwendung.
 
+<a id="toc-06"></a>
 # Die Z21-Familie der Zentralstationen
 
 Du kannst Z21Dashboard mit der gesamten Familie der Z21-Zentralstationen von Roco verbinden:
@@ -157,6 +163,7 @@ sowie mit Zentralstationen anderer Hersteller, die das Z21-Protokoll unterstütz
 In diesem Handbuch wird der Begriff „Z21“ für alle diese Geräte verwendet, sofern es nicht um etwas Besonderes bei
 einem bestimmten Modell geht.
 
+<a id="toc-07"></a>
 ## Verwendung von Protokollen
 
 Normalerweise werden Z21-Zentralstationen zur Steuerung von Zweischienen-Modellbahnanlagen mit dem Protokoll DCC
@@ -172,6 +179,7 @@ Firmware-Version deiner Z21), kann dadurch die Einstellung in der Z21 nicht übe
 beispielsweise so eingestellt ist, dass nur DCC verwendet wird, ändert die Auswahl von Märklin Motorola in
 Z21Dashboard nicht das Protokoll für eine Lokomotive oder Weiche.
 
+<a id="toc-08"></a>
 ## z21/z21start und gesperrt oder nicht
 
 Generell ist die z21 (weißes Gehäuse, auf der Vorderseite steht „z21“, beachte das kleine „z“) entsperrt. Allerdings
@@ -188,6 +196,7 @@ gefahren hast. Ab Firmware-Version 1.20 kannst du alle Lokomotiven sehen, unabh�
 z21start eine Firmware-Version vor 1.20 verwendet, wird daher empfohlen, die Firmware auf eine neuere Version zu
 aktualisieren.
 
+<a id="toc-09"></a>
 # Erster Start
 
 Beim Start von Z21Dashboard wird das Widget „Verbindung“ angezeigt, über das du eine Verbindung zu deiner
@@ -216,11 +225,13 @@ Sie sind etwas versetzt angeordnet. Du kannst zunächst die Widgets verschieben 
 oben rechts klicken, um die Übersicht der Widgets anzuzeigen. Hier kannst du die Widgets ausblenden, die du nicht
 sehen möchtest.
 
+<a id="toc-10"></a>
 # Das Dashboard
 
 Der gesamte Bildschirm ist deine persönliche Arbeitsfläche. Hier kannst du die verschiedenen Informations- und
 Steuerungswidgets genau so anordnen, wie du es möchtest.
 
+<a id="toc-11"></a>
 ## Dashboard supermaximieren
 
 In der Titelleiste des Dashboards oben links befinden sich vier Schaltflächen:
@@ -244,6 +255,7 @@ Wenn dir die Widgets zu klein oder zu groß sind, kannst du hinein- oder herausz
 und am Mausrad scrollst oder die Tasten + oder - auf dem Nummernblock drückst. Dadurch wird die Größe aller Widgets
 sowie ihrer Texte geändert.
 
+<a id="toc-12"></a>
 ## Widgets verschieben
 
 Das Verschieben eines Widgets ist einfach:
@@ -255,6 +267,7 @@ Das Verschieben eines Widgets ist einfach:
 3. **Loslassen:** Lasse die Maustaste los, um das Widget zu platzieren. Das Programm speichert die Positionen deiner
    Widgets automatisch, sodass dein Layout beim nächsten Start gleich aussieht.
 
+<a id="toc-13"></a>
 ## Dashboard anpassen (Widgets anzeigen/ausblenden)
 
 Du musst nicht alle Widgets gleichzeitig anzeigen. Du kannst die Widgets, die du benötigst, einfach ein- und
@@ -267,6 +280,7 @@ ausschalten.
    deinem Dashboard vorgenommen.
 3. **Einstellungen schließen:** Klicke auf „Schließen“ oder auf das X, um das Einstellungsmenü zu schließen.
 
+<a id="toc-14"></a>
 ## Widgets erklärt
 
 ### Verbindungs-Widget
@@ -502,6 +516,7 @@ Lokomotiven.
 
 Weitere Informationen zu diesem Widget findest du im Kapitel „Das Widget ‚Programmierung von Lokomotivdecodern‘“.
 
+<a id="toc-15"></a>
 # Das Widget „Programmierung von Lokomotivdecodern“
 
 Dieses Kapitel beschreibt, wie dieses Widget zur Programmierung eines Decoders verwendet wird. Die CV-Programmierung
@@ -515,6 +530,7 @@ Bitte beachten Sie, dass dieses Widget ausschließlich nicht indizierte
 CVs unterstützt. Indizierte CVs sind CVs, bei denen es erforderlich ist,
 die Indexadresse in CV 31 bzw. CV 32 einzustellen.
 
+<a id="toc-34"></a>
 ## Einführung in die CV-Programmierung
 
 Dieses Kapitel richtet sich an dich, wenn du noch nicht über große Erfahrung mit CV-Programmierung verfügst.
@@ -643,6 +659,7 @@ Um Beschreibungen für CV-Adressen und Bits anzuzeigen, enthält die Anwendung d
 sie im Dokument „NMRA Standards S-9.2.2“ vom Juli 2012 definiert wurden. Weitere Informationen zu DCC- und
 CV-Standards findest du auf der Website der NMRA: https://www.nmra.org.
 
+<a id="toc-35"></a>
 ## In der Anwendung definierte Decoder
 
 Die Anwendung enthält eine Reihe von Decoderdefinitionen, die auf den Decodern basieren, die ich selbst verwende.
@@ -678,6 +695,7 @@ Auf allen Seiten, auf denen unter der Registerkarte „Lokomotivdecoder“ Werte
 Mauszeiger über die Beschreibung des Wertes bewegen. Ein Tooltip wird angezeigt, in dem die CV-Adresse und
 gegebenenfalls das Bit angezeigt werden.
 
+<a id="toc-36"></a>
 ## Gespeicherte Definitionen
 
 Das Programm kann die Einstellungen eines Decoders als Decoderdefinitionsdatei oder Lokomotivdefinitionsdatei
@@ -692,6 +710,7 @@ Ein Profil kann verwendet werden für:
 
 Es wird immer empfohlen, vor größeren Änderungen ein Profil zu speichern.
 
+<a id="toc-37"></a>
 ## Gute Ratschläge
 
 Bevor du einen Decoder/eine Lokomotive programmierst, wird empfohlen:
@@ -709,6 +728,7 @@ Du musst nicht alle CV-Adressen oder deren technischen Aufbau kennen. Das Progra
 erforderlichen CV-Werte und unterstützt dich bei der Programmierung. Die fortgeschritteneren Themen wie Bitfelder,
 herstellerspezifische Funktionen und spezielle Decodereinstellungen werden später in der Anleitung beschrieben.
 
+<a id="toc-38"></a>
 ## Fehler bei der Programmierung
 
 Wenn eine Programmierung fehlschlägt, kann die Ursache unter anderem sein:
@@ -723,6 +743,7 @@ Das Programm zeigt normalerweise eine Fehlermeldung an, wenn eine CV nicht geles
 Einige Decoder benötigen eine Last, damit die Werte gelesen werden können. Weitere Informationen dazu findest du im
 Handbuch des Decoders.
 
+<a id="toc-39"></a>
 ## Warnung
 
 Durch das Ändern von Werten in CV-Adressen können dem Decoder und damit der Lokomotive neue Funktionen gegeben oder
@@ -745,12 +766,14 @@ Wenn du eine z21 (weißes Gehäuse) hast und im „Service-Modus“ programmiere
 sich nur die Lokomotive, die du ändern möchtest, auf den Schienen befindet. Wenn sich mehrere Lokomotiven auf den
 Schienen befinden und du im „Service-Modus“ programmierst, werden alle Lokomotiven gleichzeitig programmiert!
 
+<a id="toc-40"></a>
 ## Einrichtung
 
 In den Einstellungen von Z21Dashboard (Zahnrad oben rechts im Anwendungsfenster) musst du auf der Registerkarte
 „Einstellungen“ angeben, welche Ordner zum Speichern der Lokomotiv- bzw. Decoderdefinitionsdateien verwendet werden
 sollen.
 
+<a id="toc-41"></a>
 ## Verwendung des Widgets
 
 Das Widget „Programmierung von Lokdecodern“ verfügt über drei Registerkarten, die jeweils eine Möglichkeit bieten,
@@ -941,8 +964,10 @@ Ihres Decoders, welche Adressen ihm tatsächlich zugewiesen werden können.
 
 Beachten Sie, dass Märklin-Motorola-Decoder nicht mithilfe von CV-Adressen und Werten programmiert werden können.
 
+<a id="toc-16"></a>
 # Bekannte Probleme
 
+<a id="toc-17"></a>
 ## Z21Dashboard wird in einer virtuellen Windows-Maschine in VirtualBox ausgeführt, aber bestimmte Widgets werden nicht korrekt angezeigt
 
 Typischerweise sind die beiden Lokomotiv-Widgets und das Weichen-Protokollauswahl-Widget betroffen. Es wird ein sich
@@ -953,6 +978,7 @@ ausgewählt ist.
 
 Ändere dies auf „PS/2 Mouse“ und versuche es erneut.
 
+<a id="toc-18"></a>
 # Einschränkungen der Z21
 
 Die vollständigen Einschränkungen der Z21-Zentralstationen müssen den verschiedenen Handbüchern von Roco entnommen
@@ -971,8 +997,10 @@ Hier sind einige Einschränkungen aufgeführt, die für Z21Dashboard relevant si
 | RailCom | Lokomotiven im RailCom-Widget anzeigen | Bei Firmware-Versionen unter V1.29, V1.29 nicht eingeschlossen, können nur die Lokomotiven angezeigt werden, die du selbst gefahren hast. Ab Firmware-Version V1.29 kannst du alle Lokomotiven sehen, unabhängig davon, wer sie fährt. Voraussetzung ist, dass die Decoder relevante RailCom-Daten senden, die von der Z21 empfangen werden können. |
 | F-Tasten | Z21-Firmware vor 1.42 konnte F0 bis F28 verarbeiten. Ab Firmware V1.42 können F0–F31 verwendet werden. | In Z21Dashboard kannst du F0–F28/F31 für DCC-Lokomotiven auswählen. Für Märklin Motorola Version 1 kannst du nur F0 auswählen, und für Märklin Motorola Version 2 kannst du F0–F4 auswählen. |
 
+<a id="toc-19"></a>
 # FAQ (Häufig gestellte Fragen)
 
+<a id="toc-20"></a>
 ## Funktioniert Z21Dashboard mit Z21 START newGen?
 
 Derzeit hatte ich noch keine Möglichkeit, Z21Dashboard mit der Z21 START newGen zu testen. Daher kann ich nicht sagen,
@@ -981,6 +1009,7 @@ ob Z21Dashboard mit der Z21 START newGen funktioniert.
 Auch das Handbuch „Z21 LAN Protocol“ wurde noch nicht aktualisiert, um die Änderungen am Z21-Protokoll aufzunehmen,
 die für die Z21 START newGen möglicherweise erforderlich sind.
 
+<a id="toc-21"></a>
 ## Kann ich Z21Dashboard mit meiner Digikeijs DR5000 verwenden?
 
 Ja, das kannst du. Voraussetzung ist jedoch, dass du das Netzwerkprotokoll in den Einstellungen der DR5000 auf „Z21“
@@ -1002,6 +1031,7 @@ kann sie nicht abgefragt werden, welche Protokolle aktiviert sind.
 DCC- und Märklin-Motorola-Protokolle können in Z21Dashboard ausgewählt werden. Die Auswahl des
 Märklin-Motorola-Protokolls für Lokomotiven oder Weichen hat jedoch keine Wirkung.
 
+<a id="toc-42"></a>
 ## Ich habe zwei Z21-Zentralen. Kann ich mich gleichzeitig mit beiden verbinden?
 
 Nein, das ist nicht möglich. Z21Dashboard kann immer nur eine
@@ -1047,6 +1077,7 @@ Wenn Sie zwei oder mehr Anlagen haben und dies zu Problemen
 führt, können Sie gerne einen entsprechenden Hinweis im
 Bereich "Issues" des Projekt-Repositories hinterlassen.
 
+<a id="toc-22"></a>
 ## Meine Digikeijs DR5000 kann CV-Adressen auf dem Hauptgleis nicht lesen
 
 Eine der Voraussetzungen dafür, CV-Adressen auf dem Hauptgleis lesen zu können, ist, dass die Zentralstation mit
@@ -1063,6 +1094,7 @@ Ich besitze keinen DR5088 und hatte daher keine Möglichkeit zu testen, ob dies 
 Auf YouTube gibt es mehrere Videos, die zeigen, wie DR5000 und DR5088 miteinander verbunden werden, damit CV-Adressen
 gelesen werden können.
 
+<a id="toc-23"></a>
 ## Meine Lokomotive ist mit einem Märklin mLD3/mSD3-Decoder ausgestattet und kann auf dem Hauptgleis nicht ausgelesen werden
 
 Die mLD3- und mSD3-Decoder von Märklin können auf dem Hauptgleis nicht ausgelesen werden, da sie
@@ -1070,6 +1102,7 @@ RailCom nicht unterstützen. Sie müssen die Lokomotive auf das Programmiergleis
 auslesen zu können. Wählen Sie anschließend im Z21Dashboard "Programmiergleis", bevor Sie auf die Schaltfläche
 "Aus Lokdecoder lesen" klicken.
 
+<a id="toc-24"></a>
 ## Timeout-Fehler beim Auslesen von CVs meiner Lokomotive mit einem Märklin mLD3/mSD3-Decoder
 
 Möglicherweise gibt es ein Timing-Problem zwischen der Z21-Zentrale und dem Märklin mLD3/mSD3-Decoder.
@@ -1077,6 +1110,7 @@ Es kann helfen, das Timing in der Roco-Anwendung "Maintenance Tool" anzupassen. 
 Tool" zunächst "Settings" und anschließend "Advanced settings". Hier können Sie den "ACK threshold" anpassen.
 Dies wird im Handbuch von Roco für die Anwendung "Maintenance Tool" beschrieben.
 
+<a id="toc-25"></a>
 ## Beim Schreiben wird eine Fehlermeldung angezeigt, dass „NACK“ empfangen wurde
 
 Ich konnte keine Decoderdefinition finden, die zu dem in meiner
@@ -1098,6 +1132,7 @@ auf die Schaltfläche „Aus Lokdecoder lesen“. Sobald Sie den Wert
 ausgelesen haben, klicken Sie auf die Schaltfläche
 „In Lokdecoder schreiben“.
 
+<a id="toc-26"></a>
 ## Meine Z21 wird nicht angezeigt, wenn ich auf die Suchschaltfläche klicke
 
 Die von der Methode zurückgegebene Liste ist leer und du erhältst keine Fehlermeldung.
@@ -1132,6 +1167,7 @@ dadurch behoben wird.
 
 Wenn dies funktioniert, ist es wahrscheinlich, dass dein Access Point oder Router UDP-Broadcasts im WLAN blockiert.
 
+<a id="toc-27"></a>
 ## Was bedeutet „Gesperrt“ (Locked)?
 
 Wenn du eine z21start (das weiße Modell) hast, kann diese ab Werk „gesperrt“ sein. Das bedeutet, dass sie das Fahren
@@ -1145,10 +1181,12 @@ und Schalten von Weichen über das Netzwerk nicht erlaubt.
 
 Um deine z21start zu entsperren, benötigst du einen Freischaltcode von Roco (Artikelnummer 10814 oder 10818).
 
+<a id="toc-28"></a>
 ## Können Namen und Adressen von meiner multiMAUS oder der Z21-App auf Z21Dashboard übertragen werden?
 
 Leider ist dies nicht möglich.
 
+<a id="toc-29"></a>
 ## Z21Dashboard kann keine Verbindung zu meiner Z21 herstellen
 
 Das Offensichtliche zuerst: Überprüfe, ob die IP-Adresse korrekt angegeben ist.
@@ -1165,6 +1203,7 @@ Dies muss mit „Ja“ beantwortet werden.
 Wenn du „Nein“ gewählt hast, musst du in der Windows-Firewall eine Erlaubnis erteilen, damit Z21Dashboard von deinem
 PC aus kommunizieren darf.
 
+<a id="toc-30"></a>
 ## Wirst du Widgets für LocoNet- und CAN-Bus-Funktionalität implementieren?
 
 Die kurze Antwort lautet nein.
@@ -1172,16 +1211,29 @@ Die kurze Antwort lautet nein.
 Die lange Antwort ist, dass ich eine z21start besitze und daher keinen Bedarf für solche Widgets habe und die
 Funktionalität nicht testen kann.
 
+<a id="toc-31"></a>
 ## Ich habe einen Fehler in Z21Dashboard gefunden. Was soll ich tun?
 
 Gehe in das Repository und erstelle ein Issue.
 
+<a id="toc-32"></a>
 ## Ich habe kein GitHub-Konto
 
 Derzeit befindet sich das Projekt in meinem GitHub-Repository. Dort soll auch die Kommunikation über Z21Dashboard
 stattfinden.
 
+<a id="toc-33"></a>
 ## Ich finde Z21Dashboard praktisch, bin aber nicht besonders gut mit Netzwerken usw. – was soll ich tun?
 
-Du musst einen Freund oder gegebenenfalls deinen Modelleisenbahnverein um Hilfe bitten, um die notwendige
-Unterstützung bei der Einrichtung des Netzwerks und gegebenenfalls deines Routers zu erhalten.
+Netzwerke sind ein komplexes Thema. Deshalb hat <a href="https://digitaltog.dk">Digitaltog.dk</a>
+einen Artikel (auf Dänisch) geschrieben, in dem erklärt wird,
+wie Sie Ihre Z21-Zentrale mit Ihrem Netzwerk verbinden können.
+
+Sie können den Artikel über den folgenden Link aufrufen:
+
+https://digitaltog.dk/wordpress/roco-z21-paa-hjemmenetvaerket/
+
+Alternativ können Sie einen Freund oder jemanden in Ihrem
+Modelleisenbahnverein um Hilfe bitten, um die notwendige
+Unterstützung bei der Einrichtung Ihres Netzwerks und
+gegebenenfalls bei der Konfiguration Ihres Routers zu erhalten.

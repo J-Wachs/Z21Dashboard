@@ -1629,6 +1629,16 @@ Z21Dashboard.
 <a id="toc-33"></a>
 ## Je trouve Z21Dashboard génial, mais je ne suis pas à l’aise avec les réseaux, etc. Que dois-je faire ?
 
-Vous devez demander de l’aide à un ami ou éventuellement à votre club de
-modélisme ferroviaire afin d’obtenir l’aide nécessaire pour configurer le
-réseau et, si nécessaire, votre routeur.
+Les réseaux informatiques sont un sujet complexe. C'est pourquoi
+<a href="https://digitaltog.dk">Digitaltog.dk</a> a rédigé un article (en
+danois) expliquant comment connecter votre centrale numérique Z21 à votre
+réseau.
+
+Vous pouvez lire cet article en cliquant sur le lien ci-dessous :
+
+https://digitaltog.dk/wordpress/roco-z21-paa-hjemmenetvaerket/
+
+Vous pouvez également demander de l'aide à un ami ou à un membre
+de votre club de modélisme ferroviaire afin d'obtenir l'assistance
+nécessaire pour configurer votre réseau et, si nécessaire,
+votre routeur.

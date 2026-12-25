@@ -1,54 +1,56 @@
 ﻿# Brugervejledning til Z21Dashboard
 
 # Indholdsfortegnelse
-*   [Indledning](#indledning)
-    *   [Nyheder i version 1.30](#nyheder-i-version-1.30)
-    *   [Hvorfor Z21Dashboard?](#hvorfor-z21dashboard)
-    *   [Målgruppen for applikationen](#målgruppen-for-applikationen)
-    *   [Lidt om teknikken](#lidt-om-teknikken)
-*   [Z21 familien af centralstationer](#z21-familien-af-centralstationer)
-    *   [Brug af protokol](#brug-af-protokol)
-    *   [z21/z21start og låst eller ej](#z21z21start-og-låst-eller-ej)
-*   [Første gang du starter](#første-gang-du-starter)
-*   [Dashboardet](#dashboardet)
-    *   [Supermaksimer af dashboardet](#supermaksimer-af-dashboardet)
-    *   [Flyt rundt på widgets](#flyt-rundt-på-widgets)
-    *   [Tilpas dit dashboard (vis/skjul widgets)](#tilpas-dit-dashboard-visskjul-widgets)
-    *   [Widgets forklaret](#widgets-forklaret)
-*   [Widgeten Programmering af lokomotivdekodere](#widgeten-programmering-af-lokomotivdekodere)
-    *   [Introduktion til CV-programmering](#introduktion-til-cv-programmering)
-    *   [Dekodere defineret i applikationen](#dekodere-defineret-i-applikationen)
-    *   [Gemte definitioner](#gemte-definitioner)
-    *   [Gode råd](#gode-råd)
-    *   [Fejl under programmering](#fejl-under-programmering)
-    *   [Advarsel](#advarsel)
-    *   [Opsætning](#opsætning)
-    *   [Sådan bruger du widget’en](#sådan-bruger-du-widgeten)
-*   [Kendte problemer](#kendte-problemer)
-    *   [Z21Dashboard afvikles i en virtuel Windows maskine i VirtualBox, men visse widgets vises ikke korrekt](#z21dashboard-afvikles-i-en-virtuel-windows-maskine-i-virtualbox-men-visse-widgets-vises-ikke-korrekt)
-*   [Z21s begrænsninger](#z21s-begrænsninger)
-*   [FAQ (Ofte stillede spørgsmål)](#faq-ofte-stillede-spørgsmål)
-    *   [Vil Z21Dashboard fungere med Z21 START newGen?](#vil-z21dashboard-fungere-med-z21-start-newgen)
-    *   [Kan jeg bruge Z21Dashboard med min Digikeijs DR5000?](#kan-jeg-bruge-z21dashboard-med-min-digikeijs-dr5000)
-    *   [Jeg har to Z21 centralstationer. Kan jeg forbinde til dem begge på samme tid?](#jeg-har-to-z21-centralstationer-kan-jeg-forbinde-til-dem-begge-på-samme-tid)
-    *   [Min Digikeijs DR5000 vil ikke læse CV adresser på hovedsporet](#min-digikeijs-dr5000-vil-ikke-læse-cv-adresser-på-hovedsporet)
-    *   [Mit lokomotiv er udstyret med en Märklin mLD3/mSD3 dekoder, den kan ikke læses på hovedsporet](#mit-lokomotiv-er-udstyret-med-en-märklin-mld3msd3-dekoder-den-kan-ikke-læses-på-hovedsporet)
-    *   [Timeout fejl når jeg vil læse CVer fra mit lokomotiv med Märklin mLD3/mSD3 dekoder](#timeout-fejl-når-jeg-vil-læse-cver-fra-mit-lokomotiv-med-märklin-mld3msd3-dekoder)
-    *   [Der vises en fejlmeddelelse om, at der er modtaget "NACK" under skrivning](#der-vises-en-fejlmeddelelse-om-at-der-er-modtaget-nack-under-skrivning)
-    *   [Når jeg klikker på knappen for at søge vises min Z21 ikke](#når-jeg-klikker-på-knappen-for-at-søge-vises-min-z21-ikke)
-    *   [Hvad betyder "Låst" (Locked)?](#hvad-betyder-låst-locked)
-    *   [Kan navne og adresser fra min multiMAUS eller Z21 app overføres til Z21Dashboard?](#kan-navne-og-adresser-fra-min-multimaus-eller-z21-app-overføres-til-z21dashboard)
-    *   [Z21Dashboard kan ikke forbinde til min Z21](#z21dashboard-kan-ikke-forbinde-til-min-z21)
-    *   [Vil du implementere widgets til LocoNet- og CAN-bus-funktionalitet?](#vil-du-implementere-widgets-til-loconet--og-can-bus-funktionalitet)
-    *   [Jeg har fundet en fejl i Z21Dashboard, hvad gør jeg?](#jeg-har-fundet-en-fejl-i-z21dashboard-hvad-gør-jeg)
-    *   [Jeg har ikke en konto på GitHub](#jeg-har-ikke-en-konto-på-github)
-    *   [Jeg synes Z21Dashboard er smart men jeg er ikke stærk i netværk etc. så hvad gør jeg?](#jeg-synes-z21dashboard-er-smart-men-jeg-er-ikke-stærk-i-netværk-etc-så-hvad-gør-jeg)
+*   [Indledning](#toc-01)
+    *   [Nyheder i version 1.30](#toc-02)
+    *   [Hvorfor Z21Dashboard?](#toc-03)
+    *   [Målgruppen for applikationen](#toc-04)
+    *   [Lidt om teknikken](#toc-05)
+*   [Z21 familien af centralstationer](#toc-06)
+    *   [Brug af protokol](#toc-07)
+    *   [z21/z21start og låst eller ej](#toc-08)
+*   [Første gang du starter](#toc-09)
+*   [Dashboardet](#toc-10)
+    *   [Supermaksimer af dashboardet](#toc-11)
+    *   [Flyt rundt på widgets](#toc-12)
+    *   [Tilpas dit dashboard (vis/skjul widgets)](#toc-13)
+    *   [Widgets forklaret](#toc-14)
+*   [Widgeten Programmering af lokomotivdekodere](#toc-15)
+    *   [Introduktion til CV-programmering](#toc-34)
+    *   [Dekodere defineret i applikationen](#toc-35)
+    *   [Gemte definitioner](#toc-36)
+    *   [Gode råd](#toc-37)
+    *   [Fejl under programmering](#toc-38)
+    *   [Advarsel](#toc-39)
+    *   [Opsætning](#toc-40)
+    *   [Sådan bruger du widget’en](#toc-41)
+*   [Kendte problemer](#toc-16)
+    *   [Z21Dashboard afvikles i en virtuel Windows maskine i VirtualBox, men visse widgets vises ikke korrekt](#toc-17)
+*   [Z21s begrænsninger](#toc-18)
+*   [FAQ (Ofte stillede spørgsmål)](#toc-19)
+    *   [Vil Z21Dashboard fungere med Z21 START newGen?](#toc-20)
+    *   [Kan jeg bruge Z21Dashboard med min Digikeijs DR5000?](#toc-21)
+    *   [Jeg har to Z21 centralstationer. Kan jeg forbinde til dem begge på samme tid?](#toc-42)
+    *   [Min Digikeijs DR5000 vil ikke læse CV adresser på hovedsporet](#toc-22)
+    *   [Mit lokomotiv er udstyret med en Märklin mLD3/mSD3 dekoder, den kan ikke læses på hovedsporet](#toc-23)
+    *   [Timeout fejl når jeg vil læse CVer fra mit lokomotiv med Märklin mLD3/mSD3 dekoder](#toc-24)
+    *   [Der vises en fejlmeddelelse om, at der er modtaget "NACK" under skrivning](#toc-25)
+    *   [Når jeg klikker på knappen for at søge vises min Z21 ikke](#toc-26)
+    *   [Hvad betyder "Låst" (Locked)?](#toc-27)
+    *   [Kan navne og adresser fra min multiMAUS eller Z21 app overføres til Z21Dashboard?](#toc-28)
+    *   [Z21Dashboard kan ikke forbinde til min Z21](#toc-29)
+    *   [Vil du implementere widgets til LocoNet- og CAN-bus-funktionalitet?](#toc-30)
+    *   [Jeg har fundet en fejl i Z21Dashboard, hvad gør jeg?](#toc-31)
+    *   [Jeg har ikke en konto på GitHub](#toc-32)
+    *   [Jeg synes Z21Dashboard er smart men jeg er ikke stærk i netværk etc. så hvad gør jeg?](#toc-33)
 
+<a id="toc-01"></a>
 # Indledning
 
 Velkommen til Z21Dashboard. Denne vejledning hjælper dig med at komme i gang med at bruge programmet til at overvåge
 og styre din modeljernbane via din Roco/Fleischmann Z21 centralstation.
 
+<a id="toc-02"></a>
 ## Nyheder i version 1.30
 
 Til brugere:
@@ -110,6 +112,7 @@ Tekniske ændringer:
 * Fjernet manuel polling af RailCom-data fra Z21. Der modtages nu
   kun RailCom-data, som Z21 sender som følge af en hændelse
   
+<a id="toc-03"></a>
 ## Hvorfor Z21Dashboard?
 
 Z21Dashboard startede som et "for sjov projekt". Jeg er IT-udvikler, og syntes det kunne være sjovt at
@@ -118,6 +121,7 @@ min togbane.
 
 Så kom alle idéerne og så blev Z21Dashboard til.
 
+<a id="toc-04"></a>
 ## Målgruppen for applikationen
 
 Der er to målgrupper for Z21Dashboard:
@@ -129,6 +133,7 @@ Der er to målgrupper for Z21Dashboard:
   i Z21Dashboard eller bruge Z21Dashboard som afsæt til en ny applikation. Et ønske kunne være at udvide med CAN-bus
   og LocoNet-funktionalitet til Z21 (modeller i sort kabinet) centralstationerne.
 
+<a id="toc-05"></a>
 ## Lidt om teknikken
 
 Z21Dashboard er Open Source software, og det findes i mit GitHub repository, hvor både kildekode og
@@ -137,6 +142,7 @@ binære filer er tilgængelige.
 Z21Dashboard er udviklet i C# og .NET 10. Det er udviklet som en .NET MAUI Blazor Hybrid Windows desktop
 applikation.
 
+<a id="toc-06"></a>
 # Z21 familien af centralstationer
 
 Du kan forbinde Z21Dashboard til hele familien af Z21 centralstationer fra Roco:
@@ -150,6 +156,7 @@ samt til andre fabrikanters centralstationer, der understøtter Z21 protokollen,
 
 I denne vejledning bruges termen "Z21" om dem alle, med mindre der er noget særligt for en specifik model.
 
+<a id="toc-07"></a>
 ## Brug af protokol
 
 Normalt forbindes Z21 centralstationerne med styring af 2-skinne modeltogsbaner og protokollen
@@ -164,6 +171,7 @@ Selvom du kan skifte mellem protokoller i visse af Z21Dashboards indstillinger (
 din Z21 har installeret), kan dette ikke overskrive indstillingen i Z21. Dvs. hvis Z21 er indstillet til kun DCC, så
 ændrer det ikke protokollen for et lokomotiv eller sporskifte, at du vælger Märklin Motorola i Z21Dashboard.
 
+<a id="toc-08"></a>
 ## z21/z21start og låst eller ej
 
 Generelt er z21 (hvid kasse, hvor teksten på fronten er "z21", bemærk det lille "z") låst op, dog blev der
@@ -180,6 +188,7 @@ man selv har kørt med. Fra og med firmware-version 1.20, vil du kunne se alle l
 kører dem. Derfor, hvis din z21start benytter firmware-version før 1.20, anbefales det, at du opgraderer
 firmwaren til en nyere version.
 
+<a id="toc-09"></a>
 # Første gang du starter
 
 Når Z21Dashboard startes vises widget'en ”Forbindelse”, som lader dig forbinde til din Z21 centralstation. Første gang
@@ -203,11 +212,13 @@ Når du første gang får forbindelse til din Z21 centralstation, vil Z21Dashboa
 for hinanden. Du kan starte med at flytte rundt på dem, og herefter klikke på tandhjulsikonet øverst til højre for at få
 vist oversigten med widgets. Her kan du skjule de widgets, du ikke ønsker at se.
 
+<a id="toc-10"></a>
 # Dashboardet
 
 Hele skærmbilledet er dit personlige lærred. Her kan du arrangere de forskellige informations- og
 kontrolwidgets, præcis som du ønsker det.
 
+<a id="toc-11"></a>
 ## Supermaksimer af dashboardet
 I dashboardets titellinje, øverst til venstre, er der fire knapper:
 
@@ -228,6 +239,7 @@ Hvis du synes, at widgets er for små eller for store, kan du zoome ind eller ud
 samt dreje musehjulet eller trykke på + eller - på det numeriske tastatur. Det ændrer størrelsen på alle widgets
 samt teksten i dem.
 
+<a id="toc-12"></a>
 ## Flyt rundt på widgets
 
 Det er nemt at flytte en widget:
@@ -237,6 +249,7 @@ Det er nemt at flytte en widget:
 3.	Slip: Slip museknappen for at placere widgeten. Programmet gemmer automatisk dine widgets' positioner,
     så dit layout ser ens ud, næste gang du starter.
 
+<a id="toc-13"></a>
 ## Tilpas dit dashboard (vis/skjul widgets)
 
 Du behøver ikke have alle widgets vist på én gang. Du kan nemt tænde og slukke for dem, du har brug for.
@@ -246,6 +259,7 @@ Du behøver ikke have alle widgets vist på én gang. Du kan nemt tænde og sluk
     på knappen for at vise eller skjule en widget. Ændringen sker med det samme på dit dashboard i baggrunden.
 3.	Luk Indstillinger: Klik på "Luk" eller krydset for at lukke indstillingsmenuen.
 
+<a id="toc-14"></a>
 ## Widgets forklaret
 
 ### Forbindelses-widgeten
@@ -444,6 +458,7 @@ over dine lokomotiver.
 
 Læs mere om denne widget i kapitlet "Widgeten Programmering af lokomotivdekodere".
 
+<a id="toc-15"></a>
 # Widgeten Programmering af lokomotivdekodere
 Kapitlet beskriver hvordan denne widget skal bruges for at programmere en dekoder. CV-programmering
 er rettet mod DCC og multiprotokol dekodere, idet Märklin Motorola dekodere, som udgangspunkt, ikke
@@ -456,6 +471,7 @@ Bemærk, at denne widget udelukkende understøtter ikke-indekserede CV'er.
 Indekserede CV'er er CV'er, hvor det er nødvendigt at angive en
 indeksadresse i henholdsvis CV 31 og CV 32 før der læses og skrives til den specifikke CV.
 
+<a id="toc-34"></a>
 ## Introduktion til CV-programmering
 Dette kapitel er for dig, der ikke har (den store) erfaring med CV programmering
 
@@ -573,6 +589,7 @@ indeholder applikationen beskrivelserne af CV-adresser, som defineret i dokument
 S-9.2.2” fra juli 2012. Du kan læse mere om DCC- og CV-standarder på NMRAs
 hjemmeside: https://www.nmra.org.
 
+<a id="toc-35"></a>
 ## Dekodere defineret i applikationen
 Applikationen indeholder et antal dekoderdefinitioner, som tager afsæt i de dekodere jeg selv
 bruger. Disse er gemt i selve applikationen og ændringer af CV-værdier kan ikke gemmes i selve
@@ -600,6 +617,7 @@ programmeringen lettere og reducerer risikoen for fejl. På alle sider hvor der 
 værdier, under fanebladet ”Lokomotivdekodere”, kan du holde musen hen over beskrivelsen af
 værdien. Et tooltip vises, hvor CV-adresse og evt. bit vises.
 
+<a id="toc-36"></a>
 ## Gemte definitioner
 Programmet kan gemme dekoderens indstillinger som en dekoderdefinitionsfil eller en
 lokomotivdefinitionsfil.
@@ -612,6 +630,7 @@ En profil kan bruges til:
 
 Det anbefales altid at gemme en profil, inden større ændringer foretages.
 
+<a id="toc-37"></a>
 ## Gode råd
 Før du programmerer en dekoder/lokomotiv, anbefales det at:
 *	Læse de aktuelle CV-værdier
@@ -628,6 +647,7 @@ valg til de nødvendige CV-værdier og hjælper dig gennem programmeringen. De m
 såsom bitfelter, producent-specifikke funktioner og særlige dekoderindstillinger, beskrives senere
 i vejledningen.
 
+<a id="toc-38"></a>
 ## Fejl under programmering
 Hvis en programmering mislykkes, kan årsagen blandt andet være:
 *	Dårlig kontakt mellem hjul og skinner
@@ -640,6 +660,7 @@ Programmet vil normalt vise en fejlmeddelelse, hvis en CV ikke kan læses eller 
 dekodere kræver, at der sættes en belastning på dem, for at det er muligt at læse værdierne.
 vil stå i dekoderens manual.
 
+<a id="toc-39"></a>
 ## Advarsel
 Ved at ændre værdier i CV-adresser kan man give dekoder og dermed lokomotivet nye funktioner eller
 ændre egenskaber så lokomotivet opfører sig mere naturtro eller opfylder ens ønsker til funktioner
@@ -659,11 +680,13 @@ Har du en z21 eller z21Start (hvidt kabinet) og vælger du at programmere på pr
 så skal du sikre dig, at der kun står dét lokomotiv du vil ændre, på skinnerne. Hvis der står flere
 lokomotiver, og du programmerer på programmeringssporet, programmerer du alle lokomotiver på en gang!
 
+<a id="toc-40"></a>
 ## Opsætning
 I Z21Dashboards indstillinger (tandhjul øverst til højre i applikationens vindue), skal du under 
 fanebladet ”Indstillinger” angive hvilke foldere der skal bruges til at gemme henholdsvis
 lokomotiv- og dekoderdefinitionsfiler. 
 
+<a id="toc-41"></a>
 ## Sådan bruger du widget’en
 
 ”Programmering af lokomotivdekodere”-widget’en har tre faneblade, der hver giver dig en måde at
@@ -825,8 +848,10 @@ er muligt at tildele den.
 Bemærk, at Märklin Motorola-dekodere ikke kan programmeres ved hjælp af
 CV-adresser og -værdier.
 
+<a id="toc-16"></a>
 # Kendte problemer
 
+<a id="toc-17"></a>
 ## Z21Dashboard afvikles i en virtuel Windows maskine i Virtualbox, men visse widgets vises ikke korrekt
 Typisk er det de to lokomotiv-widgets og sporskifteprotokol-widget, der ikke vises korrekt. Der vises en pil der drejer
 samt teksten "Kontrollerer Z21 låsningstilstand".
@@ -834,6 +859,7 @@ samt teksten "Kontrollerer Z21 låsningstilstand".
 Dette kan skyldes at der er valgt at "Pointing device" på fanen "System" i Virtualbox er sat til "USB Tablet".
 Ændr det til "PS/2 Mouse" og prøv igen.
 
+<a id="toc-18"></a>
 # Z21s begrænsninger
 
 De samlede begrænsninger for Z21 centralstationerne skal findes i forskellige manualer fra Roco.
@@ -851,8 +877,10 @@ Her er et par af de begrænsninger, der er relevante for Z21Dashboard:
 | RailCom | Se lokomotiver i RailCom widget | I firmware-versioner under, ikke inkluderende V1.29 kan man kun se de lokomotiver som man selv har kørt med. Fra og med firmware-version V1.29 kan du se alle lokomotiver, uanset hvem der kører dem. Der kræves at dekoderne udsender relevante RailCom data som Z21 kan modtage. |
 | F-taster | Z21 firmware før 1.42 kunne håndtere F0 til F28. Fra og med firmware V1.42 kan F0-F31 benyttes | I Z21Dashboard kan du vælge F0-F28/F31 for DCC lokomotiver. For Märklin Motorola version 1 kan du kun vælge F0, og for Märklin Motorola version 2 kan du vælge F0-F4. |
 
+<a id="toc-19"></a>
 # FAQ (Ofte stillede spørgsmål)
 
+<a id="toc-20"></a>
 ## Vil Z21Dashboard fungere med Z21 START newGen?
 
 På nuværende tidspunkt har jeg ikke haft mulighed for at teste Z21Dashboard med Z21 START newGen, og jeg kan 
@@ -861,6 +889,7 @@ derfor ikke svare på om Z21Dashboard virker med Z21 START newGen.
 Ej heller er manualen "Z21 LAN Protocol" opdateret til at inkludere de ændringer i Z21 protokollen, der
 måtte være nødvendige for Z21 START newGen.
 
+<a id="toc-21"></a>
 ## Kan jeg bruge Z21Dashboard med min Digikeijs DR5000?
 
 Ja, det kan du. Det forudsætter dog, at du har sat netværksprotokollen til "Z21" i DR5000'ens indstillinger.
@@ -876,6 +905,7 @@ firmware-version 1.29, kan den ikke forespørges om hvilke protokoller der er ak
 DCC og Märklin Motorola protokoller i Z21Dashboard. Valg af Märklin Motorola protokollen til lokomotiver eller
 sporskifter vil ikke have nogen effekt.
 
+<a id="toc-42"></a>
 ## Jeg har to Z21-centralstationer. Kan jeg forbinde til dem begge på samme tid?
 
 Nej, det kan du ikke. Z21Dashboard kan kun forbinde til én Z21-
@@ -913,7 +943,10 @@ er at give et af sporskifterne en anden adresse, så de ikke
 har samme adresse.
 
 Skriv gerne en besked i projektets repository under "Issues",
-hvis du har to eller flere baner, og dette giver dig udfordringer.## Min Digikeijs DR5000 vil ikke læse CV adresser på hovedsporet
+hvis du har to eller flere baner, og dette giver dig udfordringer.
+
+<a id="toc-22"></a>
+## Min Digikeijs DR5000 vil ikke læse CV adresser på hovedsporet
 
 En af forudsætningerne for at kunne læse CV adresser på hovedsporet er, at centralstationen kan kommunikere
 med RailCom. Det kan DR5000 ikke, da selve DR5000 ikke understøtter RailCom. Har du tilsluttet en booster af
@@ -923,12 +956,14 @@ strækning som DR5088 leverer strøm til.
 Jeg har ikke en DR5088, og har derfor ikke haft mulighed for at teste om det rent faktisk kan lade sig gøre.
 Der er flere videoer på YouTube der viser hvordan DR5000 og DR5088 sættes sammen, så man kan læse CV adresser.
 
+<a id="toc-23"></a>
 ## Mit lokomotiv er udstyret med en Märklin mLD3/mSD3 dekoder, den kan ikke læses på hovedsporet
 
 Märklins dekodere mLD3 og mSD3 kan ikke læses på hovedsporet, da de ikke understøtter RailCom. Du skal placere
 lokomotivet på programmeringssporet for at kunne læse CV adresserne. Vælg herefter "Programmeringsspor" i
 Z21Dashboard, inden du klikker på knappen "Læs fra lokomotivdekoder".
 
+<a id="toc-24"></a>
 ## Timeout fejl når jeg vil læse CVer fra mit lokomotiv med Märklin mLD3/mSD3 dekoder
 
 Der kan være et timing problem mellem Z21 centralstationen og Märklin mLD3/mSD3 dekoderen. Det kan hjælpe at
@@ -936,6 +971,7 @@ Der kan være et timing problem mellem Z21 centralstationen og Märklin mLD3/mSD
 og herefter "Advanced settings". Her kan du ændre på "ACK threshold". Dette er beskrevet i Roco's manual for
 "Maintenance Tool" applikationen.
 
+<a id="toc-25"></a>
 ## Der vises en fejlmeddelelse om, at der er modtaget "NACK" under skrivning
 
 Jeg kunne ikke finde en dekoderdefinition, der passede til den dekoder, jeg havde i lokomotivet. Jeg valgte derfor
@@ -950,6 +986,7 @@ fejlbeskeden igen, så skyldes det højst sandsynligt, at den valgte CV-adresse 
 men ikke skrives til den. Og dermed betyder det også, at den valgte dekoderdefinition ikke passer til den dekoder,
 der er i lokomotivet.
 
+<a id="toc-26"></a>
 ## Når jeg klikker på knappen for at søge vises min Z21 ikke
 
 Listen som metoden returnerer er tom, og du får ingen fejl. Du kan forbinde med Z21Client til din Z21 centralstation
@@ -967,6 +1004,7 @@ blokerer for UDP-broadcasts på det trådløse net som standard. I dette tilfæl
 netværket med kabel for at se, om det løser problemet. Hvis det gør det, er det sandsynligt, at dit access point
 eller router blokerer for UDP-broadcasts på det trådløse net.
 
+<a id="toc-27"></a>
 ## Hvad betyder "Låst" (Locked)?
 
 Hvis du har en z21start (den hvide model), kan den være "låst" fra fabrikken. Det betyder, at
@@ -979,10 +1017,12 @@ direkte
 
 For at låse din z21start op, skal du bruge en oplåsningskode fra Roco (varenummer 10814 eller 10818).
 
+<a id="toc-28"></a>
 ## Kan navne og adresser fra min multiMAUS eller Z21 app overføres til Z21Dashboard?
 
 Det kan desværre ikke lade sig gøre.
 
+<a id="toc-29"></a>
 ## Z21Dashboard kan ikke forbinde til min Z21
 
 Det åbenlyse, tjek at IP-adressen er korrekt angivet. Åbn en kommandoprompt i Windows, og
@@ -993,21 +1033,34 @@ Første gang du starter Z21Dashboard, vil Windows' firewall spørge om det er ok
 kommunikerer ud på netværket. Dette skal der svares Ja til. Fik du svaret Nej, så må du ind i 
 Windows firewall og give tilladelse til, at Z21Dashboard må kommunikere ud af din pc.
 
+<a id="toc-30"></a>
 ## Vil du implementere widgets til LocoNet- og CAN-bus-funktionalitet?
 
 Det korte svar er nej. Det lange svar er, at jeg ejer en z21start, og derfor har jeg ikke behovet for sådanne
 widgets, og jeg kan ikke teste funktionaliteten.
 
+<a id="toc-31"></a>
 ## Jeg har fundet en fejl i Z21Dashboard, hvad gør jeg?
 
 Gå ind på repositoriet, og opret et Issue.
 
+<a id="toc-32"></a>
 ## Jeg har ikke en konto på GitHub
 
 På nuværende tidspunkt er projektets hjemsted mit repository på GitHub, og det er her
 dialogen om Z21Dashboard skal være.
 
+<a id="toc-33"></a>
 ## Jeg synes Z21Dashboard er smart men jeg er ikke stærk i netværk etc. så hvad gør jeg?
 
-Du må søge hjælp hos en ven eller eventuelt i din modeltogsklub, for at få den nødvendige hjælp
-til at opsætte netværk og eventuelt din router.
+Netværk er et kompliceret område, og derfor har <a href="https://digitaltog.dk">Digitaltog.dk</a> skrevet en
+artikel (på dansk), der forklarer, hvordan du kan få din Z21-centralstation
+tilsluttet dit netværk.
+
+Du kan læse artiklen ved at klikke på linket herunder:
+
+https://digitaltog.dk/wordpress/roco-z21-paa-hjemmenetvaerket/
+
+Alternativt kan du søge hjælp hos en ven eller eventuelt i din modeltogsklub
+for at få den nødvendige hjælp til at opsætte netværket og eventuelt
+konfigurere din router.
